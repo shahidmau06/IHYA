@@ -1,0 +1,3421 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دار إحياء تراث علماء الهند | Institute for Ihya of Indian Ulama Heritage</title>
+
+  <!-- Google Fonts: Amiri & Noto Naskh Arabic for Arabic Heritage, Playfair Display & Inter for English -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Tailwind Custom Design Tokens -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDeep: '#0B3B2E',
+            emeraldForest: '#145341',
+            antiqueGold: '#B8924A',
+            antiqueGoldLight: '#D1AF68',
+            ivoryBg: '#FBF9F4',
+            parchment: '#F3EDE0',
+            borderSubtle: '#E5DEC9',
+            slateDeep: '#1E293B',
+            slateMuted: '#526071'
+          },
+          fontFamily: {
+            arabicBody: ['"Noto Naskh Arabic"', 'Amiri', 'serif'],
+            arabicHeading: ['Amiri', '"Noto Naskh Arabic"', 'serif'],
+            latinBody: ['Inter', 'sans-serif'],
+            latinHeading: ['"Playfair Display"', 'Georgia', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base Typography Adaptation for RTL (Arabic) and LTR (English) */
+    html[dir="rtl"] body {
+      font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+    }
+    html[dir="rtl"] .font-heading {
+      font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+    }
+    html[dir="ltr"] body {
+      font-family: 'Inter', sans-serif;
+    }
+    html[dir="ltr"] .font-heading {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Subtle Geometric Heritage Background Pattern */
+    .heritage-pattern {
+      background-color: #0B3B2E;
+      background-image:
+        radial-gradient(rgba(209, 175, 104, 0.14) 1px, transparent 1px),
+        radial-gradient(rgba(209, 175, 104, 0.08) 1px, #0B3B2E 1px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+
+    /* Parchment Folio Texture for Digital Manuscript Reader */
+    .folio-paper {
+      background: linear-gradient(135deg, #FBF6E8 0%, #F2E5C6 52%, #EBD9B2 100%);
+      box-shadow: inset 0 0 38px rgba(139, 98, 38, 0.18), 0 12px 28px rgba(0, 0, 0, 0.28);
+    }
+
+    /* Smooth View Transitions */
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Clean Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F3EDE0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBBBA0;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B8924A;
+    }
+  </style>
+</head>
+<body class="bg-ivoryBg text-slateDeep min-h-screen flex flex-col antialiased selection:bg-antiqueGold/25 selection:text-emeraldDeep">
+
+  <!-- ===================================================================== -->
+  <!-- STICKY HEADER & NAVIGATION BAR                                        -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-ivoryBg/95 backdrop-blur-md border-b border-borderSubtle shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-3">
+        <!-- Brand Logo & Bilingual Title -->
+        <button onclick="navigate('home')" class="flex items-center gap-3 text-start group focus:outline-none">
+          <div class="w-11 h-11 rounded-xl bg-emeraldDeep text-antiqueGoldLight flex items-center justify-center shadow-sm border border-antiqueGold/50 shrink-0 group-hover:scale-105 transition">
+            <!-- Custom Geometric Arch + Book SVG Emblem -->
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2L4 7v10l8 5 8-5V7l-8-5z" opacity="0.35"></path>
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              <path d="M9 7h6M9 11h6"></path>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <div id="brand-title" class="font-heading text-lg sm:text-xl font-bold text-emeraldDeep">دار إحياء تراث علماء الهند</div>
+            <div id="brand-subtitle" class="text-[11px] sm:text-xs text-slateMuted font-medium">Institute for Ihya of Indian Ulama Heritage</div>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation Tabs -->
+        <nav class="hidden lg:flex items-center gap-1" id="desktop-nav">
+          <button data-nav="home" onclick="navigate('home')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition"></button>
+          <button data-nav="about" onclick="navigate('about')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition"></button>
+          <button data-nav="manuscripts" onclick="navigate('manuscripts')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition"></button>
+          <button data-nav="scholars" onclick="navigate('scholars')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition"></button>
+          <button data-nav="repositories" onclick="navigate('repositories')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition"></button>
+          <button data-nav="order" onclick="navigate('order')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition"></button>
+        </nav>
+
+        <!-- Right Controls: JSON Data Bridge + Bilingual Toggle + Mobile Menu -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="openJsonModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-borderSubtle bg-parchment/80 hover:bg-parchment text-emeraldDeep text-xs font-semibold transition">
+            <i data-lucide="database" class="w-4 h-4 text-antiqueGold"></i>
+            <span id="header-json-label">استيراد البيانات</span>
+          </button>
+
+          <button onclick="toggleLanguage()" id="lang-toggle-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emeraldDeep hover:bg-emeraldForest text-white text-xs font-semibold shadow-sm transition">
+            <i data-lucide="languages" class="w-4 h-4 text-antiqueGoldLight"></i>
+            <span id="lang-toggle-label">English</span>
+          </button>
+
+          <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl border border-borderSubtle bg-white text-emeraldDeep hover:bg-parchment transition" aria-label="Toggle Menu">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-borderSubtle space-y-1">
+        <button data-nav="home" onclick="navigate('home'); toggleMobileMenu(false)" class="nav-btn block w-full text-start px-3 py-2.5 rounded-lg text-sm font-medium"></button>
+        <button data-nav="about" onclick="navigate('about'); toggleMobileMenu(false)" class="nav-btn block w-full text-start px-3 py-2.5 rounded-lg text-sm font-medium"></button>
+        <button data-nav="manuscripts" onclick="navigate('manuscripts'); toggleMobileMenu(false)" class="nav-btn block w-full text-start px-3 py-2.5 rounded-lg text-sm font-medium"></button>
+        <button data-nav="scholars" onclick="navigate('scholars'); toggleMobileMenu(false)" class="nav-btn block w-full text-start px-3 py-2.5 rounded-lg text-sm font-medium"></button>
+        <button data-nav="repositories" onclick="navigate('repositories'); toggleMobileMenu(false)" class="nav-btn block w-full text-start px-3 py-2.5 rounded-lg text-sm font-medium"></button>
+        <button data-nav="order" onclick="navigate('order'); toggleMobileMenu(false)" class="nav-btn block w-full text-start px-3 py-2.5 rounded-lg text-sm font-medium"></button>
+        <button onclick="openJsonModal(); toggleMobileMenu(false)" class="flex items-center gap-2 w-full text-start px-3 py-2.5 rounded-lg text-sm font-medium text-emeraldDeep bg-parchment/70">
+          <i data-lucide="database" class="w-4 h-4 text-antiqueGold"></i>
+          <span id="mobile-json-label">استيراد البيانات (JSON)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- DYNAMIC APPLICATION ROOT                                              -->
+  <!-- ===================================================================== -->
+  <main id="app" class="flex-1"></main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="bg-emeraldDeep text-ivoryBg border-t-4 border-antiqueGold mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/15">
+        <!-- About Summary -->
+        <div class="space-y-3">
+          <h3 id="footer-brand-title" class="font-heading text-2xl font-bold text-white">دار إحياء تراث علماء الهند</h3>
+          <p id="footer-brand-desc" class="text-sm text-ivoryBg/75 leading-relaxed">
+            بوابة بحثية رقمية لحفظ وفهرسة وتحقيق التراث الإسلامي المخطوط لعلماء شبه القارة الهندية وربطه بتراجم مؤلفيه وخزائن مخطوطاته.
+          </p>
+        </div>
+
+        <!-- Portal Links -->
+        <div>
+          <h4 id="footer-links-title" class="text-xs uppercase tracking-wider text-antiqueGoldLight font-semibold mb-3">أقسام البوابة</h4>
+          <ul class="space-y-2 text-sm text-ivoryBg/80">
+            <li><button onclick="navigate('about')" class="hover:text-antiqueGoldLight transition" id="footer-link-about">عن الدار</button></li>
+            <li><button onclick="navigate('manuscripts')" class="hover:text-antiqueGoldLight transition" id="footer-link-ms">فهرس المخطوطات</button></li>
+            <li><button onclick="navigate('scholars')" class="hover:text-antiqueGoldLight transition" id="footer-link-sch">تراجم العلماء</button></li>
+            <li><button onclick="navigate('repositories')" class="hover:text-antiqueGoldLight transition" id="footer-link-rep">خزائن المخطوطات</button></li>
+            <li><button onclick="navigate('order')" class="hover:text-antiqueGoldLight transition" id="footer-link-order">اطلب مخطوطاً</button></li>
+            <li><button onclick="openJsonModal()" class="hover:text-antiqueGoldLight transition" id="footer-link-json">جسر بيانات Excel / JSON</button></li>
+          </ul>
+        </div>
+
+        <!-- Standards & Contact -->
+        <div class="space-y-3">
+          <h4 id="footer-standards-title" class="text-xs uppercase tracking-wider text-antiqueGoldLight font-semibold">المعايير العلمية والربط</h4>
+          <p id="footer-standards-desc" class="text-sm text-ivoryBg/75 leading-relaxed">
+            متوافق مع قوالب فهرسة المخطوطات وتراجم العلماء (Excel / JSON) ومعايير التوثيق الكوديكولوجي الدولي (Dublin Core / TEI).
+          </p>
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/10 text-xs text-antiqueGoldLight border border-white/10">
+            <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+            <span dir="ltr">archive@ihya-indianulama.org</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-ivoryBg/60">
+        <div id="footer-copyright">© 2026 دار إحياء تراث علماء الهند — جميع الحقوق محفوظة.</div>
+        <div dir="ltr">Institute for Ihya of Indian Ulama Heritage • Digital Research Portal</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: JSON DATA MANAGER (EXCEL / JSON BRIDGE)                      -->
+  <!-- ===================================================================== -->
+  <div id="json-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-borderSubtle max-w-2xl w-full shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="bg-emeraldDeep text-white px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="database" class="w-5 h-5 text-antiqueGoldLight"></i>
+          <h3 id="jm-title" class="font-heading text-xl font-bold">جسر بيانات Excel / JSON</h3>
+        </div>
+        <button onclick="closeJsonModal()" class="p-1.5 rounded-lg hover:bg-white/10 transition" aria-label="Close">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5">
+        <p id="jm-desc" class="text-sm text-slateMuted leading-relaxed">
+          يمكنك تصدير البيانات الحالية بصيغة JSON أو استيراد ملف JSON مُصدَّر من قوالب Excel الخاصة بالمخطوطات أو تراجم العلماء لتحديث البوابة فوراً.
+        </p>
+
+        <!-- Export Controls -->
+        <div class="bg-parchment/70 rounded-xl border border-borderSubtle p-4 space-y-3">
+          <div id="jm-export-title" class="text-xs font-bold text-emeraldDeep uppercase tracking-wide">تصدير البيانات الحالية</div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="downloadJsonData('manuscripts')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emeraldDeep hover:bg-emeraldForest text-white text-xs font-semibold transition">
+              <i data-lucide="download" class="w-3.5 h-3.5 text-antiqueGoldLight"></i>
+              <span id="jm-dl-ms">تحميل manuscripts.json</span>
+            </button>
+            <button onclick="downloadJsonData('scholars')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white hover:bg-ivoryBg text-emeraldDeep border border-borderSubtle text-xs font-semibold transition">
+              <i data-lucide="download" class="w-3.5 h-3.5 text-antiqueGold"></i>
+              <span id="jm-dl-sch">تحميل scholars.json</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Import Controls -->
+        <div class="space-y-3">
+          <div id="jm-import-title" class="text-xs font-bold text-emeraldDeep uppercase tracking-wide">استيراد بيانات جديدة (JSON)</div>
+          <div class="flex flex-wrap items-center gap-3">
+            <select id="jm-target-select" class="px-3 py-2 rounded-lg border border-borderSubtle bg-ivoryBg text-xs font-semibold text-emeraldDeep focus:outline-none focus:border-emeraldDeep">
+              <option value="manuscripts">فهرس المخطوطات (Manuscripts)</option>
+              <option value="scholars">تراجم العلماء (Scholars)</option>
+            </select>
+            <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-antiqueGold/60 bg-parchment hover:bg-parchment/60 text-emeraldDeep text-xs font-semibold cursor-pointer transition">
+              <i data-lucide="upload" class="w-3.5 h-3.5 text-antiqueGold"></i>
+              <span id="jm-file-label">اختر ملف JSON</span>
+              <input type="file" id="jm-file-input" accept=".json,application/json" onchange="handleJsonFileUpload(event)" class="hidden" />
+            </label>
+          </div>
+
+          <textarea id="jm-textarea" rows="6" dir="ltr" placeholder='[ { "ms_id": "MS-0007", "title_ar": "...", "title_en": "...", ... } ]' class="w-full p-3 rounded-xl border border-borderSubtle bg-ivoryBg font-mono text-xs text-slateDeep focus:outline-none focus:border-emeraldDeep"></textarea>
+
+          <div id="jm-feedback" class="hidden text-xs font-semibold px-3 py-2 rounded-lg"></div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-parchment/50 border-t border-borderSubtle flex items-center justify-end gap-2">
+        <button onclick="closeJsonModal()" id="jm-cancel" class="px-4 py-2 rounded-xl border border-borderSubtle bg-white hover:bg-ivoryBg text-slateDeep text-xs font-semibold transition">إغلاق</button>
+        <button onclick="applyJsonFromTextarea()" id="jm-apply" class="px-5 py-2 rounded-xl bg-emeraldDeep hover:bg-emeraldForest text-white text-xs font-semibold transition">تطبيق البيانات على الموقع</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: REQUEST DIGITAL COPY (FOR RESTRICTED MANUSCRIPTS)            -->
+  <!-- ===================================================================== -->
+  <div id="request-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-borderSubtle max-w-lg w-full shadow-2xl overflow-hidden">
+      <div class="bg-emeraldDeep text-white px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="mail" class="w-5 h-5 text-antiqueGoldLight"></i>
+          <h3 id="rm-title" class="font-heading text-xl font-bold">طلب نسخة رقمية للبحث العلمي</h3>
+        </div>
+        <button onclick="closeRequestModal()" class="p-1.5 rounded-lg hover:bg-white/10 transition" aria-label="Close">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form onsubmit="submitCopyRequest(event)" class="p-6 space-y-4">
+        <div class="bg-parchment/80 px-3.5 py-2.5 rounded-xl border border-antiqueGold/40 text-xs">
+          <span id="rm-ms-prefix" class="text-slateMuted">المخطوط المطلوب:</span>
+          <strong id="rm-ms-name" class="text-emeraldDeep ms-1"></strong>
+        </div>
+
+        <div>
+          <label id="rm-name-label" class="block text-xs font-semibold text-slateMuted mb-1">اسم الباحث الكامل *</label>
+          <input id="rm-name-input" type="text" required class="w-full px-3.5 py-2 rounded-xl border border-borderSubtle bg-ivoryBg text-sm focus:outline-none focus:border-emeraldDeep" />
+        </div>
+        <div>
+          <label id="rm-email-label" class="block text-xs font-semibold text-slateMuted mb-1">البريد الإلكتروني الأكاديمي *</label>
+          <input id="rm-email-input" type="email" required class="w-full px-3.5 py-2 rounded-xl border border-borderSubtle bg-ivoryBg text-sm focus:outline-none focus:border-emeraldDeep" />
+        </div>
+        <div>
+          <label id="rm-inst-label" class="block text-xs font-semibold text-slateMuted mb-1">الجامعة أو المؤسسة البحثية</label>
+          <input id="rm-inst-input" type="text" class="w-full px-3.5 py-2 rounded-xl border border-borderSubtle bg-ivoryBg text-sm focus:outline-none focus:border-emeraldDeep" />
+        </div>
+        <div>
+          <label id="rm-purpose-label" class="block text-xs font-semibold text-slateMuted mb-1">الغرض البحثي (تحقيق، رسالة جامعية، دراسة) *</label>
+          <textarea id="rm-purpose-input" rows="3" required class="w-full px-3.5 py-2 rounded-xl border border-borderSubtle bg-ivoryBg text-sm focus:outline-none focus:border-emeraldDeep"></textarea>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button type="button" onclick="closeRequestModal()" id="rm-cancel" class="px-4 py-2 rounded-xl border border-borderSubtle bg-white hover:bg-ivoryBg text-slateDeep text-xs font-semibold transition">إلغاء</button>
+          <button type="submit" id="rm-submit" class="px-5 py-2 rounded-xl bg-emeraldDeep hover:bg-emeraldForest text-white text-xs font-semibold transition">إرسال الطلب</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION BAR (NO alert() USED ANYWHERE)                     -->
+  <!-- ===================================================================== -->
+  <div id="toast" class="fixed bottom-6 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 z-50 hidden items-center gap-2.5 px-5 py-3 rounded-xl bg-emeraldDeep text-white text-xs sm:text-sm font-semibold shadow-xl border border-antiqueGold/60">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-antiqueGoldLight shrink-0"></i>
+    <span id="toast-message"></span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC & BILINGUAL DATABASE                                -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. SAMPLE DATABASES (Aligned with Excel Manuscript & Scholars Templates)
+    // =========================================================================
+    let REPOSITORIES = [
+      {
+        repository_id: 'REP-001',
+        name_ar: 'مكتبة رضا، رامبور',
+        name_en: 'Rampur Raza Library',
+        city_ar: 'رامبور، أتر برديش، الهند',
+        city_en: 'Rampur, Uttar Pradesh, India',
+        founded: '1774م',
+        founded_en: '1774 CE',
+        holdings_ar: 'أكثر من 17,000 مخطوط نادر بالعربية والفارسية والأردية والسنسكريتية.',
+        holdings_en: 'Over 17,000 rare manuscripts in Arabic, Persian, Urdu, and Sanskrit.',
+        website: 'razalibrary.gov.in'
+      },
+      {
+        repository_id: 'REP-002',
+        name_ar: 'مكتبة خدا بخش الشرقية العامة، بتنة',
+        name_en: 'Khuda Bakhsh Oriental Public Library',
+        city_ar: 'بتنة، بيهار، الهند',
+        city_en: 'Patna, Bihar, India',
+        founded: '1891م',
+        founded_en: '1891 CE',
+        holdings_ar: 'نحو 21,000 مخطوط شرقي نفيس تشمل نوادر الحديث والتفسير والتاريخ الإسلامي.',
+        holdings_en: 'Approximately 21,000 oriental manuscripts covering Hadith, Tafsir, and Islamic history.',
+        website: 'kblibrary.bih.nic.in'
+      },
+      {
+        repository_id: 'REP-003',
+        name_ar: 'مكتبة متحف سالار جنك، حيدر آباد',
+        name_en: 'Salar Jung Museum Library',
+        city_ar: 'حيدر آباد، تلنغانة، الهند',
+        city_en: 'Hyderabad, Telangana, India',
+        founded: '1951م',
+        founded_en: '1951 CE',
+        holdings_ar: 'تضم قرابة 9,500 مخطوط نادر في الفقه والأدب والعلوم العقلية والخطوط السلطانية.',
+        holdings_en: 'Houses nearly 9,500 rare codices in Fiqh, literature, rational sciences, and royal calligraphy.',
+        website: 'salarjungmuseum.in'
+      },
+      {
+        repository_id: 'REP-004',
+        name_ar: 'مكتبة مولانا آزاد، جامعة عليكرة الإسلامية',
+        name_en: 'Maulana Azad Library, AMU',
+        city_ar: 'عليكرة، أتر برديش، الهند',
+        city_en: 'Aligarh, Uttar Pradesh, India',
+        founded: '1877م',
+        founded_en: '1877 CE',
+        holdings_ar: 'أكثر من 16,000 مخطوط تشمل مجموعات السير سيد وسبحان الله وعبد السلام النفيسة.',
+        holdings_en: 'Over 16,000 manuscripts including the Sir Syed, Subhanallah, and Abdus Salam collections.',
+        website: 'amu.ac.in'
+      },
+      {
+        repository_id: 'REP-005',
+        name_ar: 'مكتبة شبلي المركزية، دار العلوم ندوة العلماء',
+        name_en: 'Shibli Central Library, Nadwatul Ulama',
+        city_ar: 'لكنؤ، أتر برديش، الهند',
+        city_en: 'Lucknow, Uttar Pradesh, India',
+        founded: '1898م',
+        founded_en: '1898 CE',
+        holdings_ar: 'مجموعة تراثية ثرية من مخطوطات علماء الهند في الحديث والفقه الحنفي والتراجم.',
+        holdings_en: 'Rich archival collection of Indian scholars’ manuscripts in Hadith, Hanafi Fiqh, and biographies.',
+        website: 'nadwa.in'
+      }
+    ];
+
+    let SCHOLARS = [
+      {
+        scholar_id: 'SCH-0001',
+        name_ar: 'الإمام الشاه ولي الله أحمد بن عبد الرحيم الدهلوي',
+        name_en: 'Imam Shah Wali Allah Ahmad al-Dihlawi',
+        known_as_ar: 'الشاه ولي الله الدهلوي',
+        known_as_en: 'Shah Wali Allah al-Dihlawi',
+        search_aliases: 'ولي الله، شاہ ولی اللہ دہلوی، أحمد بن عبد الرحيم، حجة الله البالغة، Waliullah, Dehlawi, Dihlawi',
+        birth_ar: '1114هـ / 1703م',
+        birth_en: '1114 AH / 1703 CE',
+        death_ar: '1176هـ / 1762م',
+        death_en: '1176 AH / 1762 CE',
+        hijri_century: '12',
+        region_ar: 'دهلي',
+        region_en: 'Delhi',
+        specialty_ar: 'الحديث وأسرار الشريعة',
+        specialty_en: 'Hadith & Islamic Philosophy',
+        school_ar: 'المدرسة الحديثية الإصلاحية (المحنّفة)',
+        school_en: 'Reformist Hadith & Hanafi Synthesis',
+        teachers_ar: 'الشيخ عبد الرحيم الدهلوي، الشيخ أبو طاهر محمد بن إبراهيم الكوراني المدني، الشيخ وفد الله المكي',
+        teachers_en: 'Shaykh Abd al-Rahim al-Dihlawi, Shaykh Abu Tahir al-Kurani al-Madani, Shaykh Wafd Allah al-Makki',
+        students_ar: 'الشاه عبد العزيز الدهلوي، الشاه رفيع الدين، الشاه عبد القادر، السيد مرتضى الزبيدي',
+        students_en: 'Shah Abd al-Aziz al-Dihlawi, Shah Rafi al-Din, Shah Abd al-Qadir, Sayyid Murtada al-Zabidi',
+        bio_short_ar: 'مجدّد القرن الثاني عشر الهجري في الهند، ومؤسس النهضة الحديثية والفكرية التي أثّرت في جميع المدارس الإسلامية بشبه القارة الهندية.',
+        bio_short_en: 'Preeminent 12th-century AH reformer of India whose Hadith scholarship and intellectual synthesis shaped South Asian Islamic thought.',
+        bio_full_ar: 'وُلد الإمام قطب الدين أحمد المعروف بالشاه ولي الله الدهلوي سنة 1114هـ قرب دهلي، وتلقّى العلوم النقلية والعقلية عن والده الشيخ عبد الرحيم الدهلوي في المدرسة الرحيمية. رحل إلى الحرمين الشريفين سنة 1143هـ فأخذ الحديث والإجازات عن كبار مسندي المدينة ومكة كالشيخ أبي طاهر الكوراني. وبعد عودته إلى دهلي تفرّغ للتدريس والتأليف، فترك أكثر من خمسين مصنفاً جليلاً جمع فيها بين الحديث والفقه وأسرار الشريعة والتفسير والتصوف السني.',
+        bio_full_en: 'Born near Delhi in 1114 AH (1703 CE), Imam Qutb al-Din Ahmad, widely known as Shah Wali Allah al-Dihlawi, mastered rational and transmitted sciences under his father at the Madrasah Rahimiyyah. In 1143 AH he journeyed to Makkah and Madinah, studying Hadith under luminaries such as Abu Tahir al-Kurani. Upon returning to Delhi, he authored over fifty seminal treatises harmonizing Hadith, legal theory, Quranic hermeneutics, and socio-ethical philosophy.',
+        major_works_ar: ['حجة الله البالغة', 'الفوز الكبير في أصول التفسير', 'المسوّى شرح الموطأ', 'الإنصاف في بيان أسباب الاختلاف', 'إزالة الخفاء عن خلافة الخلفاء'],
+        major_works_en: ['Hujjat Allah al-Balighah', 'Al-Fawz al-Kabir fi Usul al-Tafsir', 'Al-Musawwa Sharh al-Muwatta', 'Al-Insaf fi Bayan Asbab al-Ikhtilaf', 'Izalat al-Khafa'],
+        sources_ar: 'نزهة الخواطر لعبد الحي الحسني (ج 6)، أبجد العلوم لصديق حسن خان، الأعلام للزركلي.',
+        sources_en: 'Nuzhat al-Khawatir (Vol. 6), Abjad al-Ulum, Al-A‘lam by al-Zirikli.'
+      },
+      {
+        scholar_id: 'SCH-0002',
+        name_ar: 'الشيخ نظام الدين البرهانبوري الهندي',
+        name_en: 'Shaykh Nizam al-Din al-Burhanpuri',
+        known_as_ar: 'الشيخ نظام البرهانبوري',
+        known_as_en: 'Shaykh Nizam al-Burhanpuri',
+        search_aliases: 'نظام، برهانبوري، الفتاوى الهندية، عالمكيرية، شاہجہاں، Nizam, Burhanpuri, Fatawa Alamgiri, Fatawa Hindiyyah',
+        birth_ar: 'أوائل القرن 11هـ',
+        birth_en: 'Early 11th Century AH',
+        death_ar: '1090هـ / 1679م',
+        death_en: '1090 AH / 1679 CE',
+        hijri_century: '11',
+        region_ar: 'الدكن / برهانبور',
+        region_en: 'Deccan / Burhanpur',
+        specialty_ar: 'الفقه الحنفي والإفتاء',
+        specialty_en: 'Hanafi Jurisprudence (Fiqh)',
+        school_ar: 'المذهب الحنفي',
+        school_en: 'Hanafi School',
+        teachers_ar: 'علماء برهانبور ولاهور وكبار فقهاء العهد المغولي',
+        teachers_en: 'Senior jurists of Burhanpur and Lahore during the Mughal era',
+        students_ar: 'القاضي محمد حسين الجونبوري، الشيخ وجيه الدين الكوباموي، الشيخ جلال الدين المجهليشهري',
+        students_en: 'Qadi Muhammad Husayn al-Jawnpuri, Shaykh Wajih al-Din al-Gopamawi, Shaykh Jalal al-Din',
+        bio_short_ar: 'كبير فقهاء العهد المغولي ورئيس اللجنة العلمية التي صنّفت الموسوعة الفقهية الشهيرة «الفتاوى العالمكيرية» المعروفة بالفتاوى الهندية.',
+        bio_short_en: 'Chief jurist of the Mughal era who led the royal scholarly council that compiled the monumental Hanafi legal code, Al-Fatawa al-Alamgiriyyah.',
+        bio_full_ar: 'الشيخ الإمام العلامة نظام الدين البرهانبوري، أحد أعلام الفقه الحنفي في الهند في القرن الحادي عشر الهجري. انتدبه السلطان أورنك زيب عالمكير لترؤس نخبة من كبار فقهاء الهند لجمع ظاهر الرواية والمعتمد في المذهب الحنفي في موسوعة واحدة مرتبة على أبواب الهداية، فأخرجوا «الفتاوى العالمكيرية» (الفتاوى الهندية) التي أصبحت من أعظم مراجع القضاء والإفتاء في العالم الإسلامي.',
+        bio_full_en: 'Shaykh Nizam al-Din al-Burhanpuri was one of the foremost Hanafi jurists of 11th-century AH India. Commissioned by Emperor Aurangzeb Alamgir to preside over a distinguished committee of jurists, he directed the compilation of Al-Fatawa al-Alamgiriyyah (Al-Fatawa al-Hindiyyah), distilling authoritative Hanafi rulings into an encyclopedic code used across the Islamic world.',
+        major_works_ar: ['الفتاوى العالمكيرية (الفتاوى الهندية — إشرافاً وتنقيحاً)', 'حواشٍ وتعليقات على الهداية'],
+        major_works_en: ['Al-Fatawa al-Alamgiriyyah / Al-Hindiyyah (Chief Editor)', 'Glosses on Al-Hidayah'],
+        sources_ar: 'نزهة الخواطر (ج 5)، مآثر عالمكيري، هدية العارفين.',
+        sources_en: 'Nuzhat al-Khawatir (Vol. 5), Ma’athir-i Alamgiri, Hadiyyat al-Arifin.'
+      },
+      {
+        scholar_id: 'SCH-0003',
+        name_ar: 'السيد غلام علي آزاد بن نوح الحسيني البلكرامي',
+        name_en: 'Sayyid Ghulam Ali Azad al-Bilgrami',
+        known_as_ar: 'آزاد البلكرامي (حسّان الهند)',
+        known_as_en: 'Azad Bilgrami (Hassan al-Hind)',
+        search_aliases: 'آزاد بلگرامی، غلام علی آزاد، حسان الهند، سبحة المرجان، Bilgrami, Azad, Subhat al-Marjan',
+        birth_ar: '1116هـ / 1704م',
+        birth_en: '1116 AH / 1704 CE',
+        death_ar: '1200هـ / 1786م',
+        death_en: '1200 AH / 1786 CE',
+        hijri_century: '12',
+        region_ar: 'أوده / بلكرام والدكن',
+        region_en: 'Awadh / Bilgram & Deccan',
+        specialty_ar: 'الأدب العربي والحديث والتاريخ',
+        specialty_en: 'Arabic Literature, Hadith & History',
+        school_ar: 'المدرسة الأدبية والحديثية الهندية',
+        school_en: 'Indo-Arabic Literary & Hadith Tradition',
+        teachers_ar: 'السيد طفيل محمد البلكرامي، الشيخ محمد حياة السندي المدني، الشيخ عبد الوهاب الطنطاوي',
+        teachers_en: 'Sayyid Tufayl Muhammad al-Bilgrami, Shaykh Muhammad Hayat al-Sindi, Shaykh Abd al-Wahhab al-Tantawi',
+        students_ar: 'السيد عبد القادر المهرباني، وجماعة من أدباء ومحدثي الدكن وأورنك آباد',
+        students_en: 'Sayyid Abd al-Qadir al-Mihrbani and numerous litterateurs of Aurangabad and the Deccan',
+        bio_short_ar: 'أديب الهند الأكبر ومؤرخ علمائها، لُقّب بـ«حسّان الهند» لجزالة شعره العربي وسبقه في تدوين مآثر الهند وتراجم علمائها.',
+        bio_short_en: 'Celebrated Indo-Arabic poet, biographer, and Hadith scholar titled "Hassan al-Hind," renowned for documenting the scholarly heritage of India.',
+        bio_full_ar: 'وُلد السيد غلام علي آزاد البلكرامي في بلكرام سنة 1116هـ ونشأ في بيت علم وأدب. رحل إلى الحجاز سنة 1150هـ وأخذ صحيح البخاري عن المحدث محمد حياة السندي في المدينة المنورة. استقر لاحقاً في أورنك آباد بالدكن، وخلّف دواوين شعرية عربية فائقة وكتاباً فريداً هو «سبحة المرجان في آثار هندوستان» الذي وثّق فيه فضائل الهند وتراجم نخبة من علمائها ومباحث بديعة في البلاغة المقارنة.',
+        bio_full_en: 'Born in Bilgram in 1116 AH (1704 CE), Sayyid Ghulam Ali Azad mastered Arabic poetics, Persian literature, and Hadith—studying Sahih al-Bukhari under Muhammad Hayat al-Sindi in Madinah. Settling in Aurangabad, he authored extensive Arabic diwans and the celebrated Subhat al-Marjan fi Athar Hindustan, preserving biographies of Indian scholars and comparative Arabic-Sanskrit poetics.',
+        major_works_ar: ['سبحة المرجان في آثار هندوستان', 'ضوء الدراري شرح صحيح البخاري', 'السبعة السيارة (الدواوين العربية)', 'مآثر الكرام', 'خزانة عامرة'],
+        major_works_en: ['Subhat al-Marjan fi Athar Hindustan', 'Daw al-Darari Sharh Sahih al-Bukhari', 'Al-Sab‘ah al-Sayyarah', 'Ma’athir al-Kiram', 'Khizanah-i Amirah'],
+        sources_ar: 'نزهة الخواطر (ج 6)، أبجد العلوم، تاريخ الأدب العربي لبروكلمان.',
+        sources_en: 'Nuzhat al-Khawatir (Vol. 6), Abjad al-Ulum, Brockelmann GAL.'
+      },
+      {
+        scholar_id: 'SCH-0004',
+        name_ar: 'أبو الحسنات العلامة محمد عبد الحي بن محمد عبد الحليم اللكنوي',
+        name_en: 'Allamah Muhammad Abd al-Hayy al-Lucknawi',
+        known_as_ar: 'العلامة عبد الحي اللكنوي',
+        known_as_en: 'Allamah Abd al-Hayy al-Lucknawi',
+        search_aliases: 'عبد الحي اللكنوي، فرنگی محلی، أبو الحسنات، الفوائد البهية، الرفع والتكميل، Lucknawi, Lakhnawi, Farangi Mahalli',
+        birth_ar: '1264هـ / 1848م',
+        birth_en: '1264 AH / 1848 CE',
+        death_ar: '1304هـ / 1886م',
+        death_en: '1304 AH / 1886 CE',
+        hijri_century: '14',
+        region_ar: 'أوده / لكنؤ',
+        region_en: 'Awadh / Lucknow',
+        specialty_ar: 'الفقه والحديث والتراجم',
+        specialty_en: 'Fiqh, Hadith & Biographical Literature',
+        school_ar: 'مدرسة فرنكي محل الحنفية المحققة',
+        school_en: 'Farangi Mahall Critical Hanafi School',
+        teachers_ar: 'والده العلامة محمد عبد الحليم اللكنوي، المفتي نعمة الله اللكنوي، الشيخ أحمد زيني دحلان (إجازة)',
+        teachers_en: 'Allamah Muhammad Abd al-Halim al-Lucknawi, Mufti Ni‘mat Allah al-Lucknawi, Shaykh Ahmad Zayni Dahlan',
+        students_ar: 'الشيخ عبد الباقي اللكنوي، الشيخ إدريس النكرامي، الشيخ ظهير أحسن النيموي',
+        students_en: 'Shaykh Abd al-Baqi al-Lucknawi, Shaykh Idris al-Nagrami, Shaykh Zahir Ahsan al-Nimawi',
+        bio_short_ar: 'أحد أغزر علماء الهند تصنيفاً وتحقيقاً؛ ألّف ما يربو على مئة وعشرة مصنفات محررة في الحديث والفقه الحنفي وتراجم العلماء رغم قصر عمره.',
+        bio_short_en: 'Prolific polymath of Lucknow who authored over 110 meticulously researched works in Hadith criticism, Hanafi jurisprudence, and scholarly biography.',
+        bio_full_ar: 'وُلد العلامة أبو الحسنات محمد عبد الحي اللكنوي في باندا سنة 1264هـ في أسرة فرنكي محل العلمية العريقة، ونبغ مبكراً حتى فرغ من العلوم العقلية والنقلية في السابعة عشرة من عمره. تميّز بنفَسٍ نقديٍّ دقيق في تخريج الأحاديث وتحقيق مسائل الفقه وتوثيق تراجم الفقهاء الحنفية، ومات شاباً في التاسعة والثلاثين من عمره سنة 1304هـ تاركاً إرثاً علمياً طبعته الجامعات ودور النشر في الهند ومصر والشام.',
+        bio_full_en: 'Born into the renowned Farangi Mahall scholarly lineage in 1264 AH (1848 CE), Allamah Abd al-Hayy al-Lucknawi completed the classical curriculum by age seventeen. Celebrated across India, Egypt, and the Levant for his rigor in Hadith verification and Hanafi legal historiography, he produced over 110 books before passing away at age thirty-nine in 1304 AH.',
+        major_works_ar: ['الفوائد البهية في تراجم الحنفية', 'الرفع والتكميل في الجرح والتعديل', 'التعليق الممجد على موطأ محمد', 'الآثار المرفوعة في الأخبار الموضوعة', 'عمدة الرعاية على شرح الوقاية'],
+        major_works_en: ['Al-Fawa’id al-Bahiyyah fi Tarajim al-Hanafiyyah', 'Al-Raf‘ wa al-Takmil fi al-Jarh wa al-Ta‘dil', 'Al-Ta‘liq al-Mumajjad', 'Al-Athar al-Marfu‘ah', 'Umdat al-Ri‘ayah'],
+        sources_ar: 'نزهة الخواطر (ج 8)، حسرة العالم بوفاة مرجع العالم، الأعلام للزركلي.',
+        sources_en: 'Nuzhat al-Khawatir (Vol. 8), Hasrat al-Alam, Al-A‘lam by al-Zirikli.'
+      },
+      {
+        scholar_id: 'SCH-0005',
+        name_ar: 'الملا محمود بن محمد الفاروقي الجونبوري',
+        name_en: 'Mulla Mahmud ibn Muhammad al-Jawnpuri',
+        known_as_ar: 'الملا محمود الجونبوري',
+        known_as_en: 'Mulla Mahmud al-Jawnpuri',
+        search_aliases: 'محمود جونپوری، شمس بازغہ، الشمس البازغة، الفاروقي، Jawnpuri, Jaunpuri, Shams al-Bazighah',
+        birth_ar: '1015هـ / 1606م',
+        birth_en: '1015 AH / 1606 CE',
+        death_ar: '1062هـ / 1652م',
+        death_en: '1062 AH / 1652 CE',
+        hijri_century: '11',
+        region_ar: 'أوده / جونبور',
+        region_en: 'Awadh / Jaunpur',
+        specialty_ar: 'المنطق والحكمة والبلاغة',
+        specialty_en: 'Logic, Philosophy & Rhetoric',
+        school_ar: 'المدرسة العقلية الهندية (شيراز الهند)',
+        school_en: 'Indo-Islamic Rational Sciences Tradition',
+        teachers_ar: 'الشيخ محمد أفضل الجونبوري، الشيخ شاه محمد الفاروقي',
+        teachers_en: 'Shaykh Muhammad Afdal al-Jawnpuri, Shaykh Shah Muhammad al-Faruqi',
+        students_ar: 'الشيخ شمس الحق الجونبوري، الملا عبد الباقي الصديقي، ومئات من طلبة جونبور',
+        students_en: 'Shaykh Shams al-Haqq al-Jawnpuri, Mulla Abd al-Baqi al-Siddiqi, and hundreds of students in Jaunpur',
+        bio_short_ar: 'فيلسوف الهند ومنطقيّها في القرن الحادي عشر، ومؤلف «الشمس البازغة» الذي ظلّ قروناً من أعمدة الدرس العقلي في المدارس الإسلامية.',
+        bio_short_en: 'Renowned 11th-century AH philosopher and logician of Jaunpur whose Al-Shams al-Bazighah remained a core philosophical textbook for centuries.',
+        bio_full_ar: 'وُلد الملا محمود الفاروقي في مدينة جونبور (التي كانت تُلقب بشيراز الهند) سنة 1015هـ، وتفوّق في المعقولات والبلاغة حتى ذاع صيته في بلاط السلطان شاهجهان وفي أوساط علماء إيران وما وراء النهر. يُعدّ كتابه «الشمس البازغة في الحكمة» من أشهر المتون الفلسفية التي حظيت بعشرات الحواشي والشروح عبر ثلاثة قرون.',
+        bio_full_en: 'Born in Jaunpur—famed as the "Shiraz of India"—in 1015 AH (1606 CE), Mulla Mahmud al-Jawnpuri earned acclaim from Emperor Shah Jahan’s court to scholarly circles in Persia and Transoxiana. His magnum opus, Al-Shams al-Bazighah, attracted dozens of commentaries and remained central to the Dars-i Nizami rational sciences curriculum.',
+        major_works_ar: ['الشمس البازغة في الحكمة', 'الفرائد في شرح الفوائد (في البلاغة)', 'الدوحة الميادة في حقيقة الصورة والمادة'],
+        major_works_en: ['Al-Shams al-Bazighah fi al-Hikmah', 'Al-Fara’id fi Sharh al-Fawa’id', 'Al-Dawhah al-Mayyadah'],
+        sources_ar: 'نزهة الخواطر (ج 5)، صبح گلشن، تذكرة علماء هند.',
+        sources_en: 'Nuzhat al-Khawatir (Vol. 5), Subh-i Gulshan, Tazkirah-i Ulama-i Hind.'
+      }
+    ];
+
+    let MANUSCRIPTS = [
+      {
+        ms_id: 'MS-0001',
+        title_ar: 'حجة الله البالغة',
+        title_en: 'Hujjat Allah al-Balighah',
+        alt_title_ar: 'أسرار الدين وأحكام الشريعة',
+        alt_title_en: 'The Conclusive Argument from God',
+        scholar_id: 'SCH-0001',
+        author_ar: 'الشاه ولي الله الدهلوي',
+        author_en: 'Shah Wali Allah al-Dihlawi',
+        author_death_ar: '1176هـ / 1762م',
+        author_death_en: '1176 AH / 1762 CE',
+        subject_ar: 'الحديث وأسرار الشريعة',
+        subject_en: 'Hadith & Islamic Philosophy',
+        language_ar: 'العربية',
+        language_en: 'Arabic',
+        script_ar: 'نستعليق جلي',
+        script_en: 'Clear Nastaliq',
+        scribe_ar: 'محمد إسماعيل الدهلوي',
+        scribe_en: 'Muhammad Isma‘il al-Dihlawi',
+        copy_date_ar: '1215هـ / 1800م',
+        copy_date_en: '1215 AH / 1800 CE',
+        hijri_century: '13',
+        gregorian_century: '19',
+        copy_place_ar: 'دهلي',
+        copy_place_en: 'Delhi',
+        folios: 210,
+        lines_per_page: 19,
+        dimensions: '25 × 15 cm',
+        condition_ar: 'مكتمل — حالة جيدة مع أثر رطوبة خفيف في الحواشي الأولى',
+        condition_en: 'Complete — Good condition with minor margin dampness on opening folios',
+        incipit_ar: 'الحمد لله الذي فطر الإنسان على فطرة الإسلام، وهداه إلى شرائع الأحكام بمحض الفضل والإنعام...',
+        explicit_ar: 'تم الكتاب بعون الملك الوهاب في شهر رجب الفرد سنة خمس عشرة ومئتين وألف من الهجرة النبوية بدار الخلافة دهلي.',
+        codicology_notes_ar: 'النسخة مكتوبة على ورق هندي مصقول بمداد أسود، وعناوين الأبواب بالحمرة؛ على الورقة الأولى تملّكان بخط قديم وختم مكتبة رامبور، وفي الهوامش تصحيحات ومقابلات دقيقة.',
+        codicology_notes_en: 'Written on burnished Indian paper in black ink with rubricated chapter headings; title folio features two early ownership notes, Rampur seal, and marginal collation notes.',
+        repository_id: 'REP-001',
+        repository_ar: 'مكتبة رضا، رامبور',
+        repository_en: 'Rampur Raza Library',
+        call_number: 'AR-412',
+        access_status: 'public',
+        sample_folios: [
+          {
+            label_ar: 'ورقة 1أ (صفحة العنوان والتملكات)',
+            label_en: 'Folio 1r (Title & Ownership Seals)',
+            heading: 'كتاب حجة الله البالغة للإمام الشاه ولي الله الدهلوي',
+            lines: [
+              'بسم الله الرحمن الرحيم وبه نستعين',
+              'الحمد لله الذي فطر الإنسان على فطرة الإسلام، وهداه إلى شرائع الأحكام',
+              'والصلاة والسلام على سيدنا محمد المبعوث رحمة للأنام، وعلى آله وصحبه الكرام.',
+              'أما بعد: فيقول العبد الفقير إلى رحمة ربه الكريم أحمد المعروف بولي الله بن عبد الرحيم:',
+              'إن أرفع العلوم قدراً، وأجلّها ذكراً، علم أسرار الدين الباحث عن حكم الأحكام ولماياتها.'
+            ],
+            margin_note: 'قوبلت هذه النسخة على أصل مقروء على الشاه عبد العزيز الدهلوي رحمه الله.'
+          },
+          {
+            label_ar: 'ورقة 14ب (مبحث الإرتفاقات)',
+            label_en: 'Folio 14v (Section on Irtifaqat)',
+            heading: 'باب في بيان الإرتفاقات وتدبير المعاش والمدن',
+            lines: [
+              'اعلم أن الإنسان مدني بالطبع، لا يستقلّ وحده بمصالح معاشه ومعاده،',
+              'ولذلك ألهمه الله سبحانه وجوه الإرتفاق التي بها ينتظم أمر النوع البشري.',
+              'والإرتفاق الأول هو ما لا بد منه في أصل المعيشة كالزراعة واللباس والمسكن،',
+              'والإرتفاق الثاني يتناول حسن التدبير في الآداب المنزلية والمعاملات العادلة.'
+            ],
+            margin_note: 'حاشية: الإرتفاق مشتق من الرفق وهو التسهيل والتيسير في تحصيل المصالح.'
+          },
+          {
+            label_ar: 'ورقة 210ب (صفحة الخاتمة والترقيمة)',
+            label_en: 'Folio 210v (Colophon)',
+            heading: 'خاتمة الكتاب وترقيمة الناسخ',
+            lines: [
+              'وهذا آخر ما أردنا إيراده في هذا الكتاب المستطاب، والحمد لله رب العالمين.',
+              'تم الكتاب بعون الملك الوهاب على يد العبد الضعيف محمد إسماعيل عفي عنه،',
+              'في السابع عشر من شهر رجب الفرد سنة خمس عشرة ومئتين وألف من الهجرة (1215هـ)،',
+              'بمدينة دهلي حماها الله تعالى من الآفات والبليات.'
+            ],
+            margin_note: 'بلغ مقابلة وتصحيحاً بعون الله تعالى.'
+          }
+        ]
+      },
+      {
+        ms_id: 'MS-0002',
+        title_ar: 'الفوز الكبير في أصول التفسير',
+        title_en: 'Al-Fawz al-Kabir fi Usul al-Tafsir',
+        alt_title_ar: 'رسالة أصول التفسير الفارسية',
+        alt_title_en: 'The Great Victory on Principles of Quranic Exegesis',
+        scholar_id: 'SCH-0001',
+        author_ar: 'الشاه ولي الله الدهلوي',
+        author_en: 'Shah Wali Allah al-Dihlawi',
+        author_death_ar: '1176هـ / 1762م',
+        author_death_en: '1176 AH / 1762 CE',
+        subject_ar: 'علوم القرآن والتفسير',
+        subject_en: 'Quranic Sciences & Tafsir',
+        language_ar: 'الفارسية',
+        language_en: 'Persian',
+        script_ar: 'نستعليق هندي',
+        script_en: 'Indian Nastaliq',
+        scribe_ar: 'غلام محيي الدين',
+        scribe_en: 'Ghulam Muhyi al-Din',
+        copy_date_ar: '1182هـ / 1768م',
+        copy_date_en: '1182 AH / 1768 CE',
+        hijri_century: '12',
+        gregorian_century: '18',
+        copy_place_ar: 'دهلي',
+        copy_place_en: 'Delhi',
+        folios: 68,
+        lines_per_page: 15,
+        dimensions: '21 × 13 cm',
+        condition_ar: 'مكتمل — نسخة نفيسة قريبة من عصر المؤلف',
+        condition_en: 'Complete — Precious early witness copied six years after the author’s death',
+        incipit_ar: 'الحمد لله الذي أنزل الكتاب تبياناً لكل شيء وهدىً ورحمةً للمؤمنين... اما بعد فقير ولي الله بن عبد الرحيم مي گويد...',
+        explicit_ar: 'تمام شد رساله الفوز الكبير در علم أصول تفسير در سال هزار وصد وهشتاد ودو هجري.',
+        codicology_notes_ar: 'نُسخت بعد وفاة المؤلف بست سنوات فقط، مما يمنحها قيمة عالية في التحقيق العلمي؛ مجدولة بالذهب واللازورد في الورقة الأولى.',
+        codicology_notes_en: 'Copied just six years after the author’s demise, offering high textual authority; opening leaf illuminated with gold and lapis ruling.',
+        repository_id: 'REP-002',
+        repository_ar: 'مكتبة خدا بخش الشرقية العامة، بتنة',
+        repository_en: 'Khuda Bakhsh Oriental Public Library',
+        call_number: 'PR-1189',
+        access_status: 'public',
+        sample_folios: [
+          {
+            label_ar: 'ورقة 1ب (مقدمة الكتاب)',
+            label_en: 'Folio 1v (Preface)',
+            heading: 'الفوز الكبير في أصول التفسير — للشاه ولي الله الدهلوي',
+            lines: [
+              'بسم الله الرحمن الرحيم',
+              'الحمد لله الذي أنزل الكتاب تبياناً لكل شيء وهدىً ورحمةً للمؤمنين،',
+              'اما بعد فقير ولي الله بن عبد الرحيم مي گويد: چون حق سبحانه درِ فهم كتاب مجيد بگشود،',
+              'خواستم قواعد كليه أصول تفسير را در پنج باب مرتب سازم تا طالبان علم را مفتاح باشد.'
+            ],
+            margin_note: 'نسخة قريبة جداً من عصر المصنف رحمه الله (1182هـ).'
+          },
+          {
+            label_ar: 'ورقة 68أ (الخاتمة)',
+            label_en: 'Folio 68r (Colophon)',
+            heading: 'ختم الرسالة المباركة',
+            lines: [
+              'واين آخر باب پنجم است در ذكر جمله‌اي از غرائب قرآن ومهمات آن،',
+              'تمام شد رساله الفوز الكبير بدست فقير غلام محيي الدين في سنة 1182هـ.'
+            ],
+            margin_note: 'ختم خزانة خدا بخش بتنة.'
+          }
+        ]
+      },
+      {
+        ms_id: 'MS-0003',
+        title_ar: 'الفتاوى العالمكيرية (الفتاوى الهندية — السفر الأول)',
+        title_en: 'Al-Fatawa al-Alamgiriyyah (Vol. 1)',
+        alt_title_ar: 'الفتاوى الهندية في مذهب الإمام الأعظم أبي حنيفة',
+        alt_title_en: 'Al-Fatawa al-Hindiyyah',
+        scholar_id: 'SCH-0002',
+        author_ar: 'الشيخ نظام البرهانبوري (ورفقاؤه)',
+        author_en: 'Shaykh Nizam al-Burhanpuri (et al.)',
+        author_death_ar: '1090هـ / 1679م',
+        author_death_en: '1090 AH / 1679 CE',
+        subject_ar: 'الفقه الحنفي',
+        subject_en: 'Hanafi Jurisprudence (Fiqh)',
+        language_ar: 'العربية',
+        language_en: 'Arabic',
+        script_ar: 'نسخ سلطاني متقن',
+        script_en: 'Fine Imperial Naskh',
+        scribe_ar: 'عبد الكريم اللاهوري',
+        scribe_en: 'Abd al-Karim al-Lahori',
+        copy_date_ar: '1095هـ / 1684م',
+        copy_date_en: '1095 AH / 1684 CE',
+        hijri_century: '11',
+        gregorian_century: '17',
+        copy_place_ar: 'أورنك آباد',
+        copy_place_en: 'Aurangabad',
+        folios: 345,
+        lines_per_page: 23,
+        dimensions: '31 × 19 cm',
+        condition_ar: 'مكتمل — تجليد جلدي مغولي مذهّب مع ترميم قديم في الكعب',
+        condition_en: 'Complete — Gilded Mughal leather binding with early spine restoration',
+        incipit_ar: 'الحمد لله رب العالمين، والصلاة والسلام على سيد المرسلين محمد وآله وصحبه أجمعين، وبعد: فإن أرفع العلوم قدراً علم الفقه...',
+        explicit_ar: 'تم السفر الأول من الفتاوى العالمكيرية بحمد الله وحسن توفيقه سنة خمس وتسعين وألف هجرية.',
+        codicology_notes_ar: 'نسخة خزائنية فاخرة من القرن الحادي عشر الهجري؛ في مفتتحها لوح مذهّب (سرلوح) وختم خزانة الدكن.',
+        codicology_notes_en: 'Imperial 11th-century AH copy opening with an illuminated headpiece (sarlawh) and Deccan library seals.',
+        repository_id: 'REP-003',
+        repository_ar: 'مكتبة متحف سالار جنك، حيدر آباد',
+        repository_en: 'Salar Jung Museum Library',
+        call_number: 'FQ-204',
+        access_status: 'preview',
+        sample_folios: [
+          {
+            label_ar: 'ورقة 1ب (مفتتح الفتاوى — نموذج معاينة)',
+            label_en: 'Folio 1v (Opening Leaf — Preview)',
+            heading: 'الفتاوى العالمكيرية في مذهب الإمام الأعظم أبي حنيفة النعمان',
+            lines: [
+              'بسم الله الرحمن الرحيم',
+              'الحمد لله رب العالمين، والصلاة والسلام على سيد المرسلين محمد وآله وصحبه أجمعين.',
+              'كتاب الطهارة وفيه سبعة أبواب: الباب الأول في الوضوء وفيه خمسة فصول،',
+              'فرائض الوضوء أربعة: غسل الوجه، وغسل اليدين مع المرفقين، ومسح ربع الرأس، وغسل الرجلين.'
+            ],
+            margin_note: 'نسخة للمعاينة — يتوفر المخطوط الكامل عند الطلب.'
+          }
+        ]
+      },
+      {
+        ms_id: 'MS-0004',
+        title_ar: 'سبحة المرجان في آثار هندوستان',
+        title_en: 'Subhat al-Marjan fi Athar Hindustan',
+        alt_title_ar: 'آثار هندوستان وتراجم علمائها',
+        alt_title_en: 'The Coral Rosary of Indian Antiquities',
+        scholar_id: 'SCH-0003',
+        author_ar: 'غلام علي آزاد البلكرامي',
+        author_en: 'Ghulam Ali Azad al-Bilgrami',
+        author_death_ar: '1200هـ / 1786م',
+        author_death_en: '1200 AH / 1786 CE',
+        subject_ar: 'التاريخ والتراجم والأدب العربي',
+        subject_en: 'History, Biography & Arabic Literature',
+        language_ar: 'العربية',
+        language_en: 'Arabic',
+        script_ar: 'نسخ هندي واضح',
+        script_en: 'Clear Indian Naskh',
+        scribe_ar: 'سيد محمد أشرف البلكرامي',
+        scribe_en: 'Sayyid Muhammad Ashraf al-Bilgrami',
+        copy_date_ar: '1190هـ / 1776م',
+        copy_date_en: '1190 AH / 1776 CE',
+        hijri_century: '12',
+        gregorian_century: '18',
+        copy_place_ar: 'أورنك آباد',
+        copy_place_en: 'Aurangabad',
+        folios: 156,
+        lines_per_page: 17,
+        dimensions: '23 × 14 cm',
+        condition_ar: 'مكتمل — نُسخ في حياة المؤلف وعليه تصحيحات بخطه',
+        condition_en: 'Complete — Copied during the author’s lifetime with autograph corrections',
+        incipit_ar: 'سبحان الذي أبدع صنع العالمين، وزيّن سماء البلاغة بدرر المعاني المبين، وبعد فيقول العبد غلام علي المشتهر بآزاد الحسيني...',
+        explicit_ar: 'فرغ من تسويد هذه النسخة في حياة مصنفها العلامة آزاد البلكرامي سنة تسعين ومئة وألف هجرية.',
+        codicology_notes_ar: 'نسخة نادرة للغاية كُتبت قبل وفاة المؤلف بعشر سنوات، وتشتمل على فصوله الأربعة في فضائل الهند وتراجم علمائها ومحسنات البديع.',
+        codicology_notes_en: 'Exceptionally rare copy transcribed ten years before the author’s death, containing all four chapters including Indian Ulama biographies.',
+        repository_id: 'REP-004',
+        repository_ar: 'مكتبة مولانا آزاد، جامعة عليكرة الإسلامية',
+        repository_en: 'Maulana Azad Library, AMU',
+        call_number: 'HG-57/2',
+        access_status: 'public',
+        sample_folios: [
+          {
+            label_ar: 'ورقة 1ب (مقدمة سبحة المرجان)',
+            label_en: 'Folio 1v (Introduction)',
+            heading: 'سبحة المرجان في آثار هندوستان للعلامة آزاد البلكرامي',
+            lines: [
+              'بسم الله الرحمن الرحيم',
+              'سبحان الذي أبدع صنع العالمين، وزيّن سماء البلاغة بدرر المعاني المبين،',
+              'وبعد فيقول العبد غلام علي المشتهر بآزاد الحسيني البلكرامي:',
+              'قد رتبت هذا الكتاب على أربعة فصول: الفصل الأول فيما جاء في الهند من التفسير والحديث،',
+              'والفصل الثاني في ذكر علماء الهند الأعلام الذين أضاءت بهم أقطار الإسلام.'
+            ],
+            margin_note: 'نسخة مكتوبة في حياة المصنف سنة 1190هـ.'
+          },
+          {
+            label_ar: 'ورقة 62أ (الفصل الثاني: تراجم علماء الهند)',
+            label_en: 'Folio 62r (Chapter II: Indian Scholars)',
+            heading: 'الفصل الثاني في ذكر علماء الهند ومآثرهم',
+            lines: [
+              'اعلم أن أرض الهند لم تزل معدنَ الفضائل ومهبطَ المواهب العلمية،',
+              'وقد نبغ فيها جهابذة في الحديث والفقه والأدب العربي والمباحث العقلية،',
+              'منهم الشيخ علي المتقي البرهانبوري صاحب كنز العمال، ومنهم القاضي شهاب الدين الدولت آبادي.'
+            ],
+            margin_note: 'تصحيح بخط المؤلف في الهامش.'
+          }
+        ]
+      },
+      {
+        ms_id: 'MS-0005',
+        title_ar: 'الفوائد البهية في تراجم الحنفية',
+        title_en: 'Al-Fawa’id al-Bahiyyah fi Tarajim al-Hanafiyyah',
+        alt_title_ar: 'طبقات الحنفية مع التعليقات السنية',
+        alt_title_en: 'Splendid Benefits on Hanafi Biographies',
+        scholar_id: 'SCH-0004',
+        author_ar: 'العلامة عبد الحي اللكنوي',
+        author_en: 'Allamah Abd al-Hayy al-Lucknawi',
+        author_death_ar: '1304هـ / 1886م',
+        author_death_en: '1304 AH / 1886 CE',
+        subject_ar: 'التراجم والطبقات والفقه',
+        subject_en: 'Biographies & Hanafi History',
+        language_ar: 'العربية',
+        language_en: 'Arabic',
+        script_ar: 'نستعليق لكنوي دقيق',
+        script_en: 'Fine Lucknow Nastaliq',
+        scribe_ar: 'محمد عبد الباقي اللكنوي',
+        scribe_en: 'Muhammad Abd al-Baqi al-Lucknawi',
+        copy_date_ar: '1325هـ / 1907م',
+        copy_date_en: '1325 AH / 1907 CE',
+        hijri_century: '14',
+        gregorian_century: '20',
+        copy_place_ar: 'لكنؤ',
+        copy_place_en: 'Lucknow',
+        folios: 184,
+        lines_per_page: 21,
+        dimensions: '26 × 17 cm',
+        condition_ar: 'مكتمل — أوراق هشة تحتاج إلى معالجة رقمية دقيقة',
+        condition_en: 'Complete — Fragile paper preserved in archival climate vault',
+        incipit_ar: 'نحمدك اللهم يا من رفع أقدار العلماء الأعلام، وأعلى منار الشريعة الغراء على ممر الأيام...',
+        explicit_ar: 'تمت الفوائد البهية مع التعليقات السنية بقلم تلميذ المصنف بمدينة لكنؤ سنة 1325هـ.',
+        codicology_notes_ar: 'منسوخة بقلم تلميذ المصنف ومزدانة بتعليقاته السنية في الهوامش؛ الوصول الرقمي مقيد حالياً لحماية النسخة ويمكن طلب نسخة بحثية أو مدفوعة.',
+        codicology_notes_en: 'Copied by a direct student of the author with marginal Ta‘liqat Saniyyah; full digital files currently restricted and available upon researcher request or paid order.',
+        repository_id: 'REP-005',
+        repository_ar: 'مكتبة شبلي المركزية، دار العلوم ندوة العلماء',
+        repository_en: 'Shibli Central Library, Nadwatul Ulama',
+        call_number: 'TR-88',
+        access_status: 'restricted',
+        sample_folios: []
+      },
+      {
+        ms_id: 'MS-0006',
+        title_ar: 'الشمس البازغة في الحكمة',
+        title_en: 'Al-Shams al-Bazighah fi al-Hikmah',
+        alt_title_ar: 'شرح الحكمة البالغة',
+        alt_title_en: 'The Rising Sun in Natural Philosophy',
+        scholar_id: 'SCH-0005',
+        author_ar: 'الملا محمود الجونبوري',
+        author_en: 'Mulla Mahmud al-Jawnpuri',
+        author_death_ar: '1062هـ / 1652م',
+        author_death_en: '1062 AH / 1652 CE',
+        subject_ar: 'المنطق والحكمة',
+        subject_en: 'Logic & Philosophy',
+        language_ar: 'العربية',
+        language_en: 'Arabic',
+        script_ar: 'نستعليق علمي محشّى',
+        script_en: 'Annotated Scholarly Nastaliq',
+        scribe_ar: 'شمس الحق الجونبوري',
+        scribe_en: 'Shams al-Haqq al-Jawnpuri',
+        copy_date_ar: '1068هـ / 1658م',
+        copy_date_en: '1068 AH / 1658 CE',
+        hijri_century: '11',
+        gregorian_century: '17',
+        copy_place_ar: 'جونبور',
+        copy_place_en: 'Jaunpur',
+        folios: 132,
+        lines_per_page: 15,
+        dimensions: '24 × 15 cm',
+        condition_ar: 'مكتمل — غني بالحواشي التوضيحية والأشكال الهندسية في الهوامش',
+        condition_en: 'Complete — Richly annotated with marginal glosses and geometric diagrams',
+        incipit_ar: 'أحسن ما يفتتح به الكلام وأسنى ما يبتدر به المرام، حمد مبدع الكائنات وواهب الصور والهيئات...',
+        explicit_ar: 'تمت الشمس البازغة في دار العلم جونبور سنة ثمان وستين وألف من الهجرة النبوية.',
+        codicology_notes_ar: 'نسخة تلميذ المؤلف بعد وفاته بست سنوات، وتضم حواشي مبكرة غير مطبوعة لعلماء مدرسة جونبور.',
+        codicology_notes_en: 'Transcribed by the author’s student six years after his passing, containing unpublished early glosses from the Jaunpur school.',
+        repository_id: 'REP-001',
+        repository_ar: 'مكتبة رضا، رامبور',
+        repository_en: 'Rampur Raza Library',
+        call_number: 'HK-93',
+        access_status: 'public',
+        sample_folios: [
+          {
+            label_ar: 'ورقة 1ب (مقدمة الشمس البازغة)',
+            label_en: 'Folio 1v (Opening)',
+            heading: 'كتاب الشمس البازغة للملا محمود الجونبوري',
+            lines: [
+              'بسم الله الرحمن الرحيم',
+              'أحسن ما يفتتح به الكلام وأسنى ما يبتدر به المرام، حمد مبدع الكائنات وواهب الصور والهيئات،',
+              'أما بعد: فهذا شرح لطيف على المتن المسمى بالحكمة البالغة، وسميته بالشمس البازغة،',
+              'راجياً من الله تعالى أن يشرق به أفق التحقيق، ويهتدي بنوره طلاب التدقيق.'
+            ],
+            margin_note: 'حاشية بخط تلميذ المؤلف شمس الحق الجونبوري.'
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. BILINGUAL UI DICTIONARY (ARABIC & ENGLISH)
+    // =========================================================================
+    const UI = {
+      ar: {
+        brandTitle: 'دار إحياء تراث علماء الهند',
+        brandSubtitle: 'Institute for Ihya of Indian Ulama Heritage',
+        langSwitch: 'English',
+        nav: {
+          home: 'الرئيسية',
+          about: 'عن الدار',
+          manuscripts: 'فهرس المخطوطات',
+          scholars: 'تراجم العلماء',
+          repositories: 'خزائن المخطوطات',
+          order: 'اطلب مخطوطاً',
+          json: 'استيراد البيانات'
+        },
+        footer: {
+          desc: 'بوابة بحثية رقمية لحفظ وفهرسة وتحقيق التراث الإسلامي المخطوط لعلماء شبه القارة الهندية وربطه بتراجم مؤلفيه وخزائن مخطوطاته.',
+          linksTitle: 'أقسام البوابة',
+          jsonLink: 'جسر بيانات Excel / JSON',
+          standardsTitle: 'المعايير العلمية والربط',
+          standardsDesc: 'متوافق مع قوالب فهرسة المخطوطات وتراجم العلماء (Excel / JSON) ومعايير التوثيق الكوديكولوجي الدولي (Dublin Core / TEI).',
+          copyright: '© 2026 دار إحياء تراث علماء الهند — جميع الحقوق محفوظة.'
+        },
+        home: {
+          badge: 'المنصة الرقمية لتراث علماء شبه القارة الهندية',
+          heroTitle: 'إحياء التراث الإسلامي المخطوط لعلماء الهند',
+          heroSubtitle: 'فهرس رقمي تفاعلي يجمع بين المخطوطات النادرة وموسوعة تراجم علماء الهند وخزائن المخطوطات في بوابة بحثية موحّدة.',
+          searchPh: 'ابحث في المخطوطات والعلماء (مثلاً: الشاه ولي الله، حجة الله، رامبور، MS-0001)...',
+          searchBtn: 'بحث فوري',
+          quickMsBtn: 'تصفح فهرس المخطوطات',
+          quickSchBtn: 'موسوعة تراجم العلماء',
+          quickOrderBtn: 'اطلب مخطوطاً',
+          resultsMs: 'نتائج المخطوطات',
+          resultsSch: 'نتائج العلماء',
+          noQuickResults: 'لم يُعثر على نتائج مطابقة — جرّب كلمة أخرى مثل «ولي الله» أو «رامبور».',
+          statMs: 'مخطوط مفهرس',
+          statSch: 'عالم ومؤلف',
+          statRep: 'خزانة ومكتبة',
+          statFolios: 'ورقة موثقة',
+          featuredMsTitle: 'مخطوطات مختارة من الفهرس',
+          featuredSchTitle: 'أعلام علماء الهند',
+          viewAll: 'عرض الكل',
+          areasTeaserTitle: 'مجالات عمل الدار',
+          areasTeaserBtn: 'اقرأ المزيد عن الدار'
+        },
+        ms: {
+          pageTitle: 'فهرس المخطوطات الرقمي',
+          pageDesc: 'ابحث وصفّ المخطوطات الهندية حسب العنوان، المؤلف، الفن، اللغة، القرن الهجري (1هـ–14هـ)، القرن الميلادي (6م–21م)، والخزانة.',
+          searchPh: 'ابحث بالعنوان، المؤلف، الرقم، أو مطلع المخطوط...',
+          allLangs: 'كل اللغات',
+          allSubjects: 'كل الفنون والموضوعات',
+          allAuthors: 'كل المؤلفين',
+          allRepos: 'كل الخزائن والمكتبات',
+          allAccess: 'كل حالات الإتاحة',
+          allHijri: 'كل القرون الهجرية (1هـ - 14هـ)',
+          allGregorian: 'كل القرون الميلادية (6م - 21م)',
+          hijriLabel: 'القرن الهجري',
+          gregorianLabel: 'القرن الميلادي',
+          resetBtn: 'إعادة ضبط الفلاتر',
+          tableView: 'عرض جدولي',
+          cardsView: 'عرض بطاقات',
+          foundCount: 'مخطوط مطابق',
+          emptyTitle: 'لا توجد مخطوطات مطابقة لمعايير البحث الحالية',
+          emptyDesc: 'جرّب توسيع خيارات القرن الهجري أو الميلادي أو إعادة ضبط الفلاتر.',
+          colId: 'الرمز',
+          colTitle: 'عنوان المخطوط والمؤلف',
+          colSubject: 'الفن واللغة',
+          colHijri: 'القرن الهجري',
+          colGregorian: 'القرن الميلادي',
+          colRepo: 'الخزانة',
+          colAccess: 'الإتاحة',
+          colAction: 'التفاصيل',
+          openDetails: 'عرض المخطوط',
+          backToCatalog: 'العودة إلى فهرس المخطوطات',
+          accessPublic: 'متاح للقراءة',
+          accessPreview: 'معاينة جزئية',
+          accessRestricted: 'مقيد / عند الطلب',
+          viewerTitle: 'المتصفح الرقمي لأوراق المخطوط',
+          prevFolio: 'الورقة السابقة',
+          nextFolio: 'الورقة التالية',
+          downloadPdf: 'تحميل PDF',
+          orderPaidCopyBtn: 'شراء / طلب نسخة مدفوعة',
+          restrictedTitle: 'الوصول الرقمي مقيد أو قيد الرقمنة',
+          restrictedDesc: 'بيانات هذا المخطوط الفهرسية متاحة بالكامل. يمكنك طلب شراء نسخة رقمية/مطبوعة عبر «اطلب مخطوطاً» أو تقديم طلب بحثي للأرشيف.',
+          requestCopyBtn: 'طلب نسخة بحثية',
+          metaTitle: 'البطاقة الكوديكولوجية والفنية',
+          authorProfileLink: 'عرض ترجمة المؤلف',
+          incipitLabel: 'مطلع المخطوط (البداية)',
+          explicitLabel: 'خاتمة المخطوط والترقيمة',
+          notesLabel: 'ملاحظات كوديكولوجية وتملكات',
+          citationTitle: 'اقتباس المرجع الأكاديمي',
+          copyArCite: 'نسخ الاقتباس بالعربية',
+          copyEnCite: 'Copy Chicago Citation',
+          copiedToast: 'تم نسخ الاقتباس إلى الحافظة بنجاح!',
+          fields: {
+            msId: 'الرمز الموحد',
+            author: 'المؤلف',
+            authorDeath: 'سنة وفاة المؤلف',
+            subject: 'الفن / الموضوع',
+            language: 'اللغة',
+            script: 'نوع الخط',
+            scribe: 'الناسخ',
+            copyDate: 'تاريخ النسخ',
+            hijriCentury: 'القرن الهجري',
+            gregorianCentury: 'القرن الميلادي',
+            copyPlace: 'مكان النسخ',
+            folios: 'عدد الأوراق',
+            lines: 'عدد السطور / صفحة',
+            dimensions: 'المقاس',
+            condition: 'حالة النسخة',
+            repository: 'الخزانة / المكتبة',
+            callNumber: 'رقم الحفظ'
+          }
+        },
+        sch: {
+          pageTitle: 'موسوعة تراجم علماء الهند',
+          pageDesc: 'ابحث عن أي عالم من علماء الهند بالاسم أو اللقب أو الكنية، وتعرّف على سيرته وشيوخه وتلاميذه ومخطوطاته المحفوظة في البوابة.',
+          searchPh: 'ابحث باسم العالم أو لقبه (مثلاً: ولي الله، آزاد، جونبوري، Lucknawi)...',
+          allCenturies: 'كل القرون الهجرية (1هـ - 14هـ)',
+          allRegions: 'كل الأقاليم والمدن',
+          allSpecialties: 'كل التخصصات العلمية',
+          resetBtn: 'إعادة ضبط',
+          foundCount: 'عالم مطابق',
+          emptyTitle: 'لم يُعثر على عالم مطابق لهذه التصفية',
+          emptyDesc: 'جرّب اختيار قرن هجري آخر أو مسح فلاتر الإقليم والتخصص.',
+          linkedMsBadge: 'مخطوط مرتبط',
+          viewBio: 'قراءة الترجمة الكاملة',
+          backToList: 'العودة إلى تراجم العلماء',
+          birthLabel: 'المولد',
+          deathLabel: 'الوفاة',
+          regionLabel: 'الإقليم / المدينة',
+          specialtyLabel: 'التخصص العلمي',
+          schoolLabel: 'المدرسة العلمية',
+          bioSection: 'الترجمة العلمية المفصّلة',
+          teachersSection: 'أبرز الشيوخ والأساتذة',
+          studentsSection: 'أبرز التلاميذ',
+          worksSection: 'أهم المصنفات والآثار',
+          sourcesSection: 'مصادر الترجمة ومراجعها',
+          linkedMsSection: 'المخطوطات المرتبطة بهذا العالم في الفهرس',
+          noLinkedMs: 'لا توجد مخطوطات مضافة لهذا العالم بعد.'
+        },
+        rep: {
+          pageTitle: 'دليل خزائن ومكتبات المخطوطات في الهند',
+          pageDesc: 'التعريف بأهم المكتبات العامة والخزائن التراثية التي تحتفظ بمخطوطات علماء الهند مع ربط مباشر بالمخطوطات المفهرسة منها.',
+          founded: 'سنة التأسيس',
+          catalogedHere: 'مخطوط مفهرس في البوابة',
+          filterRepoBtn: 'تصفح مخطوطات هذه الخزانة'
+        },
+        about: {
+          badge: 'التعريف بالمؤسسة والرسالة العلمية',
+          pageTitle: 'عن دار إحياء تراث علماء الهند',
+          subtitle: 'مؤسسة علمية بحثية رائدة تُعنى بحفظ التراث الإسلامي المخطوط لعلماء شبه القارة الهندية، وفهرسته، وتحقيقه، وإتاحته للباحثين حول العالم.',
+          introTitle: 'التعريف التفصيلي بالدار',
+          introP1: 'تأسست «دار إحياء تراث علماء الهند» (Institute for Ihya of Indian Ulama Heritage) استجابةً لحاجة علمية وتاريخية مُلحّة تهدف إلى إنقاذ التراث المخطوط النفيس الذي خلّفه علماء الهند عبر قرون متتابعة في علوم القرآن والحديث والفقه والأصول والمنطق والحكمة والأدب العربي والتاريخ.',
+          introP2: 'لقد أسهم علماء شبه القارة الهندية بنصيب وافر في بناء الحضارة الإسلامية، ولا تزال آلاف المصنفات والشروح والحواشي النادرة محفوظة في خزائن خاصة ومكتبات عامة داخل الهند وخارجها، وكثير منها لم يُفهرس فهرسةً علمية حديثة ولم يُطبع بعد. ومن هنا تنهض الدار بمشروع متكامل يجمع بين الرقمنة الحديثة والتحقيق الأكاديمي الرصين.',
+          visionTitle: 'رؤيتنا',
+          visionDesc: 'أن نكون المرجع الرقمي والعلمي الأول عالمياً في فهرسة وتوثيق وإحياء التراث المخطوط لعلماء الهند وتراجمهم.',
+          missionTitle: 'رسالتنا',
+          missionDesc: 'صيانة التراث العلمي لعلماء الهند من الضياع، وربط كل مخطوط بمؤلفه وخزانته وفق المعايير العالمية، وتيسير وصول الباحثين والمحققين إليه.',
+          valuesTitle: 'منهجيتنا العلمية',
+          valuesDesc: 'الالتزام الصارم بالأمانة العلمية، وتطبيق قواعد الكوديكولوجيا الحديثة ومعايير التحقيق الأكاديمي، والانفتاح على التعاون المؤسسي.',
+          areasTitle: 'مجالات عملنا',
+          areasSubtitle: 'تعمل الدار عبر ستة مسارات متكاملة لخدمة المخطوط الإسلامي الهندي من لحظة اكتشافه وحتى طباعته ونشره:',
+          areas: [
+            {
+              icon: 'search',
+              title: 'جمع المخطوطات',
+              desc: 'البحث عن النسخ النادرة في المكتبات الخاصة والعامة داخل الهند وخارجها وتصويرها رقميًّا.'
+            },
+            {
+              icon: 'file-check-2',
+              title: 'التحقيق العلمي',
+              desc: 'مقابلة النسخ وضبط النص والتعليق عليه وفق المناهج الأكاديمية المعتمدة في تحقيق التراث.'
+            },
+            {
+              icon: 'folder-kanban',
+              title: 'الفهرسة والتصنيف',
+              desc: 'إعداد فهارس وصفية دقيقة للمخطوطات لتسهيل وصول الباحثين وطلاب العلم إليها.'
+            },
+            {
+              icon: 'book-open',
+              title: 'النشر والطباعة',
+              desc: 'طباعة الأعمال المحققة طباعة فاخرة ونشرها ورقيًّا وإلكترونيًّا لتعميم النفع بها.'
+            },
+            {
+              icon: 'graduation-cap',
+              title: 'الدورات التدريبية',
+              desc: 'عقد دورات متخصصة في فن تحقيق المخطوطات وقراءة الخطوط القديمة لتدريب الجيل الجديد.'
+            },
+            {
+              icon: 'handshake',
+              title: 'الشراكات العلمية',
+              desc: 'التعاون مع الجامعات والمراكز البحثية العالمية لتبادل الخبرات وإقامة المؤتمرات.'
+            }
+          ],
+          ctaTitle: 'هل تبحث عن مخطوط معين لمشروعك البحثي؟',
+          ctaDesc: 'يمكنك تصفح الفهرس الرقمي أو تقديم طلب مباشر لاقتناء نسخة رقمية أو مطبوعة عبر خدمة «اطلب مخطوطاً».',
+          ctaOrderBtn: 'انتقل إلى «اطلب مخطوطاً»',
+          ctaCatalogBtn: 'تصفح فهرس المخطوطات'
+        },
+        order: {
+          badge: 'خدمة توفير واقتناء المخطوطات للباحثين والمحققين',
+          pageTitle: 'اطلب مخطوطاً',
+          pageDesc: 'يمكنك عبر هذه الخدمة طلب شراء نسخة رقمية عالية الدقة أو نسخة ورقية مصوّرة من المخطوطات المفهرسة لدينا أو تكليف فريقنا بالبحث عن مخطوط معين في خزائن الهند.',
+          step1Title: '1. تحديد المخطوط المطلوب',
+          selectLabel: 'اختر مخطوطاً من فهرس الدار (أو اختر «مخطوط غير مدرج»)',
+          customOption: 'مخطوط غير مدرج في الفهرس حالياً (أدخل بياناته أدناه)',
+          customTitleLabel: 'عنوان المخطوط المطلوب *',
+          customTitlePh: 'مثلاً: حاشية على الشمس البازغة...',
+          customAuthorLabel: 'اسم المؤلف (إن عُرف)',
+          customAuthorPh: 'مثلاً: الملا محمود الجونبوري',
+          customRepoLabel: 'المكتبة أو رقم الحفظ (إن وجد)',
+          customRepoPh: 'مثلاً: مكتبة رضا رامبور أو أي خزانة متاحة',
+          step2Title: '2. اختر نوع النسخة والباقة',
+          tiers: [
+            {
+              id: 'standard',
+              name: 'نسخة رقمية قياسية (PDF — 300 DPI)',
+              desc: 'ملف PDF واضح ومفهرس مناسب للقراءة والمطالعة البحثية السريعة.',
+              priceInr: 1200,
+              priceUsd: 15,
+              turnaround: '2 – 3 أيام عمل'
+            },
+            {
+              id: 'scholarly',
+              name: 'باقة التحقيق العلمي (صور عالية الدقة TIFF/WebP + PDF)',
+              desc: 'صور أوراق منفصلة عالية الدقة (600 DPI) مناسبة لمقابلة النسخ والتحقيق الأكاديمي.',
+              priceInr: 3200,
+              priceUsd: 39,
+              turnaround: '3 – 5 أيام عمل'
+            },
+            {
+              id: 'archival_print',
+              name: 'نسخة ورقية فاخرة مجلدة + ملف رقمي',
+              desc: 'طباعة ملونة عالية الجودة وتجليد فني فاخر مع شحن محلي أو دولي + نسخة PDF.',
+              priceInr: 5500,
+              priceUsd: 68,
+              turnaround: '7 – 12 يوم عمل'
+            }
+          ],
+          step3Title: '3. بيانات الباحث وطريقة الدفع المفضلة',
+          nameLabel: 'الاسم الكامل *',
+          emailLabel: 'البريد الإلكتروني *',
+          phoneLabel: 'رقم الهاتف / واتساب *',
+          countryLabel: 'الدولة / المدينة *',
+          instLabel: 'الجامعة أو الجهة البحثية (اختياري)',
+          paymentLabel: 'وسيلة الدفع المفضلة *',
+          paymentMethods: [
+            { id: 'upi_india', label: 'تحويل فوري داخل الهند (UPI / NEFT / IMPS)' },
+            { id: 'card_intl', label: 'بطاقة بنكية دولية (Visa / Mastercard)' },
+            { id: 'paypal', label: 'PayPal (دولي)' },
+            { id: 'bank_wire', label: 'تحويل بنكي دولي (SWIFT Wire Transfer)' }
+          ],
+          notesLabel: 'ملاحظات إضافية (مثل تحديد أوراق معينة أو تفاصيل الشحن)',
+          submitBtn: 'تأكيد وإرسال طلب الشراء',
+          summaryTitle: 'ملخص الطلب والتكلفة التقديرية',
+          selectedMsLabel: 'المخطوط المحدد',
+          selectedTierLabel: 'نوع النسخة',
+          turnaroundLabel: 'مدة التجهيز المتوقعة',
+          feeLabel: 'الرسوم التقديرية',
+          feeNote: 'ملاحظة: يتم تأكيد توفر النسخة وإصدار رابط الدفع والفاتورة الرسمية عبر البريد الإلكتروني والواتساب قبل خصم أي مبلغ. تُخصّص الرسوم لدعم أعمال الرقمنة والصيانة وحقوق الخزائن.',
+          successTitle: 'تم استلام طلب المخطوط بنجاح!',
+          successDesc: 'شكرًا لتواصلك مع دار إحياء تراث علماء الهند. سيقوم فريق الأرشيف بمراجعة طلبك وإرسال فاتورة الدفع الرسمية وتفاصيل التسليم خلال 24 ساعة.',
+          refLabel: 'رقم مرجع الطلب',
+          newOrderBtn: 'تقديم طلب مخطوط آخر',
+          orderSuccessToast: 'تم تسجيل طلب شراء المخطوط بنجاح!'
+        },
+        modals: {
+          jmTitle: 'جسر بيانات Excel / JSON',
+          jmDesc: 'يمكنك تصدير البيانات الحالية بصيغة JSON أو استيراد ملف JSON مُصدَّر من قوالب Excel الخاصة بالمخطوطات أو تراجم العلماء لتحديث البوابة فوراً.',
+          jmExportTitle: 'تصدير البيانات الحالية',
+          jmDlMs: 'تحميل manuscripts.json',
+          jmDlSch: 'تحميل scholars.json',
+          jmImportTitle: 'استيراد بيانات جديدة (JSON)',
+          jmFileLabel: 'اختر ملف JSON',
+          jmCancel: 'إغلاق',
+          jmApply: 'تطبيق البيانات على الموقع',
+          jmSuccess: 'تم استيراد البيانات وتحديث البوابة بنجاح!',
+          jmInvalid: 'خطأ: يرجى إدخال مصفوفة JSON صالحة (Array of Objects).',
+          rmTitle: 'طلب نسخة رقمية للبحث العلمي',
+          rmMsPrefix: 'المخطوط المطلوب:',
+          rmName: 'اسم الباحث الكامل *',
+          rmEmail: 'البريد الإلكتروني الأكاديمي *',
+          rmInst: 'الجامعة أو المؤسسة البحثية',
+          rmPurpose: 'الغرض البحثي (تحقيق، رسالة جامعية، دراسة) *',
+          rmCancel: 'إلغاء',
+          rmSubmit: 'إرسال الطلب',
+          rmSentToast: 'تم استلام طلب النسخة الرقمية بنجاح! سنتواصل معك عبر البريد الإلكتروني.',
+          pdfSim: 'جاري تجهيز ملف PDF للمخطوط (نسخة العرض التفاعلي).'
+        }
+      },
+      en: {
+        brandTitle: 'Institute for Ihya of Indian Ulama Heritage',
+        brandSubtitle: 'دار إحياء تراث علماء الهند',
+        langSwitch: 'العربية',
+        nav: {
+          home: 'Home',
+          about: 'About Us',
+          manuscripts: 'Manuscripts Catalog',
+          scholars: 'Ulama Biographies',
+          repositories: 'Repositories',
+          order: 'Order Manuscript',
+          json: 'JSON Data'
+        },
+        footer: {
+          desc: 'A digital research platform dedicated to preserving, cataloging, and critically editing the Islamic manuscript heritage of Indian scholars, cross-linked with their biographies and repositories.',
+          linksTitle: 'Portal Sections',
+          jsonLink: 'Excel / JSON Data Bridge',
+          standardsTitle: 'Archival Standards',
+          standardsDesc: 'Fully compatible with the Institute’s Excel/JSON schemas for Manuscripts and Ulama Biographies, aligned with Dublin Core & TEI codicology.',
+          copyright: '© 2026 Institute for Ihya of Indian Ulama Heritage — All Rights Reserved.'
+        },
+        home: {
+          badge: 'Digital Humanities Portal for Indo-Islamic Heritage',
+          heroTitle: 'Reviving the Manuscript Heritage of Indian Ulama',
+          heroSubtitle: 'An integrated bilingual research gateway uniting rare Indo-Islamic manuscripts, biographies of Indian scholars, and archival repositories.',
+          searchPh: 'Search manuscripts & scholars (e.g., Shah Wali Allah, Hujjat Allah, Rampur, MS-0001)...',
+          searchBtn: 'Search',
+          quickMsBtn: 'Browse Manuscripts',
+          quickSchBtn: 'Ulama Biographies',
+          quickOrderBtn: 'Order Manuscript',
+          resultsMs: 'Manuscript Matches',
+          resultsSch: 'Scholar Matches',
+          noQuickResults: 'No matching records found — try searching "Wali Allah", "Azad", or "MS-0001".',
+          statMs: 'Cataloged Manuscripts',
+          statSch: 'Indian Scholars',
+          statRep: 'Partner Repositories',
+          statFolios: 'Documented Folios',
+          featuredMsTitle: 'Featured Cataloged Manuscripts',
+          featuredSchTitle: 'Eminent Indian Ulama',
+          viewAll: 'View All',
+          areasTeaserTitle: 'Our Core Areas of Work',
+          areasTeaserBtn: 'Read More About Us'
+        },
+        ms: {
+          pageTitle: 'Digital Manuscripts Catalog',
+          pageDesc: 'Filter Indian Islamic manuscripts by title, author, discipline, language, Hijri century (1st–14th AH), Gregorian century (6th–21st CE), and repository.',
+          searchPh: 'Search by title, author, MS ID, or incipit...',
+          allLangs: 'All Languages',
+          allSubjects: 'All Disciplines',
+          allAuthors: 'All Authors',
+          allRepos: 'All Repositories',
+          allAccess: 'All Access Levels',
+          allHijri: 'All Hijri Centuries (1st–14th AH)',
+          allGregorian: 'All Gregorian Centuries (6th–21st CE)',
+          hijriLabel: 'Hijri Century',
+          gregorianLabel: 'Gregorian Century',
+          resetBtn: 'Reset Filters',
+          tableView: 'Table View',
+          cardsView: 'Cards View',
+          foundCount: 'manuscripts matched',
+          emptyTitle: 'No manuscripts match your current filters',
+          emptyDesc: 'Try broadening the Hijri or Gregorian century filter or resetting all filters.',
+          colId: 'MS ID',
+          colTitle: 'Manuscript Title & Author',
+          colSubject: 'Subject & Language',
+          colHijri: 'Hijri Century',
+          colGregorian: 'Gregorian Century',
+          colRepo: 'Repository',
+          colAccess: 'Access',
+          colAction: 'Action',
+          openDetails: 'Inspect Codex',
+          backToCatalog: 'Back to Manuscripts Catalog',
+          accessPublic: 'Open Access',
+          accessPreview: 'Preview Only',
+          accessRestricted: 'Restricted / On Request',
+          viewerTitle: 'Digital Folio Reader',
+          prevFolio: 'Previous Folio',
+          nextFolio: 'Next Folio',
+          downloadPdf: 'Download PDF',
+          orderPaidCopyBtn: 'Order Paid Copy',
+          restrictedTitle: 'Digital Access Restricted or Pending Digitization',
+          restrictedDesc: 'Complete catalog metadata for this codex is publicly available. You may order a paid reproduction or submit an academic access request.',
+          requestCopyBtn: 'Request Research Copy',
+          metaTitle: 'Codicological & Archival Metadata',
+          authorProfileLink: 'View Author Biography',
+          incipitLabel: 'Incipit (Opening Lines)',
+          explicitLabel: 'Explicit / Colophon',
+          notesLabel: 'Codicological & Provenance Notes',
+          citationTitle: 'Academic Citation Generator',
+          copyArCite: 'نسخ الاقتباس بالعربية',
+          copyEnCite: 'Copy Chicago Citation',
+          copiedToast: 'Citation copied to clipboard!',
+          fields: {
+            msId: 'Unique ID',
+            author: 'Author',
+            authorDeath: 'Author Death Date',
+            subject: 'Subject / Discipline',
+            language: 'Language',
+            script: 'Script Style',
+            scribe: 'Scribe / Copyist',
+            copyDate: 'Date of Copying',
+            hijriCentury: 'Hijri Century',
+            gregorianCentury: 'Gregorian Century',
+            copyPlace: 'Place of Copying',
+            folios: 'Folios Count',
+            lines: 'Lines per Page',
+            dimensions: 'Dimensions',
+            condition: 'Physical Condition',
+            repository: 'Repository / Library',
+            callNumber: 'Call Number'
+          }
+        },
+        sch: {
+          pageTitle: 'Encyclopedia of Indian Ulama Biographies',
+          pageDesc: 'Search Indian scholars by name, title, or historical alias, and explore their teachers, students, works, and cross-linked manuscripts.',
+          searchPh: 'Search scholar by name or alias (e.g., Wali Allah, Azad, Jawnpuri, ولي الله)...',
+          allCenturies: 'All Hijri Centuries (1st–14th AH)',
+          allRegions: 'All Regions & Cities',
+          allSpecialties: 'All Disciplines',
+          resetBtn: 'Reset',
+          foundCount: 'scholars matched',
+          emptyTitle: 'No scholars found matching these filters',
+          emptyDesc: 'Try selecting another Hijri century or clearing region and discipline filters.',
+          linkedMsBadge: 'linked manuscript(s)',
+          viewBio: 'Read Full Biography',
+          backToList: 'Back to Ulama Biographies',
+          birthLabel: 'Born',
+          deathLabel: 'Died',
+          regionLabel: 'Region / City',
+          specialtyLabel: 'Primary Discipline',
+          schoolLabel: 'Intellectual Tradition',
+          bioSection: 'Detailed Scholarly Biography',
+          teachersSection: 'Principal Teachers',
+          studentsSection: 'Notable Students',
+          worksSection: 'Major Works',
+          sourcesSection: 'Biographical Sources',
+          linkedMsSection: 'Cataloged Manuscripts Linked to This Scholar',
+          noLinkedMs: 'No manuscripts are linked to this scholar yet.'
+        },
+        rep: {
+          pageTitle: 'Directory of Indian Manuscript Repositories',
+          pageDesc: 'Overview of major public libraries and archival collections preserving Indian Islamic manuscripts, directly linked to catalog entries.',
+          founded: 'Founded',
+          catalogedHere: 'manuscript(s) cataloged here',
+          filterRepoBtn: 'View Manuscripts from Repository'
+        },
+        about: {
+          badge: 'Institutional Profile & Scholarly Mission',
+          pageTitle: 'About the Institute for Ihya of Indian Ulama Heritage',
+          subtitle: 'A dedicated research institution committed to preserving, cataloging, critically editing, and disseminating the Islamic manuscript heritage of Indian scholars.',
+          introTitle: 'Detailed Institutional Overview',
+          introP1: 'The Institute for Ihya of Indian Ulama Heritage (Dar Ihya Turath Ulama al-Hind) was established in response to an urgent scholarly imperative: safeguarding the rich manuscript legacy authored by scholars of the Indian subcontinent across centuries in Quranic sciences, Hadith, Fiqh, Usul, logic, philosophy, Arabic literature, and historiography.',
+          introP2: 'Thousands of rare treatises, commentaries, and marginal glosses remain dispersed across private family collections and public libraries inside India and abroad, many still uncataloged and unpublished. The Institute bridges classical manuscript scholarship with modern digital humanities to preserve these treasures for researchers worldwide.',
+          visionTitle: 'Our Vision',
+          visionDesc: 'To serve as the premier global digital and scholarly reference for cataloging, documenting, and reviving Indian Islamic manuscripts and biographies of Indian Ulama.',
+          missionTitle: 'Our Mission',
+          missionDesc: 'To protect the intellectual heritage of Indian scholars from loss, cross-link every codex to its author and repository to international standards, and broaden academic access.',
+          valuesTitle: 'Our Methodology',
+          valuesDesc: 'Strict adherence to academic integrity, modern codicological cataloging standards, rigorous textual editing, and open institutional collaboration.',
+          areasTitle: 'Our Areas of Work',
+          areasSubtitle: 'The Institute operates across six integrated pillars serving Indo-Islamic manuscripts from discovery to publication:',
+          areas: [
+            {
+              icon: 'search',
+              title: 'Manuscript Collection',
+              desc: 'Locating rare manuscript copies in private and public libraries inside India and abroad and digitizing them.'
+            },
+            {
+              icon: 'file-check-2',
+              title: 'Critical Editing',
+              desc: 'Collating manuscript witnesses, establishing accurate texts, and annotating them according to accredited academic standards.'
+            },
+            {
+              icon: 'folder-kanban',
+              title: 'Cataloging & Classification',
+              desc: 'Preparing precise descriptive manuscript catalogs to facilitate seamless access for researchers and students of knowledge.'
+            },
+            {
+              icon: 'book-open',
+              title: 'Publishing & Printing',
+              desc: 'Publishing critically edited works in fine print editions and electronic formats to maximize scholarly benefit.'
+            },
+            {
+              icon: 'graduation-cap',
+              title: 'Training Workshops',
+              desc: 'Conducting specialized courses in manuscript editing and reading classical scripts to train the next generation of scholars.'
+            },
+            {
+              icon: 'handshake',
+              title: 'Academic Partnerships',
+              desc: 'Collaborating with international universities and research centers to exchange expertise and host scholarly conferences.'
+            }
+          ],
+          ctaTitle: 'Looking for a specific manuscript for your research?',
+          ctaDesc: 'Browse our digital catalog or request a high-resolution digital or bound facsimile copy through our "Order Manuscript" service.',
+          ctaOrderBtn: 'Go to Order Manuscript',
+          ctaCatalogBtn: 'Browse Manuscripts Catalog'
+        },
+        order: {
+          badge: 'Paid Reproduction & Manuscript Acquisition Service',
+          pageTitle: 'Order a Manuscript',
+          pageDesc: 'Request a paid high-resolution digital surrogate or luxury printed facsimile of any cataloged manuscript, or commission our archive team to locate a specific title in Indian repositories.',
+          step1Title: '1. Select the Manuscript',
+          selectLabel: 'Choose a manuscript from our catalog (or select "Unlisted Manuscript")',
+          customOption: 'Manuscript not yet listed in catalog (specify details below)',
+          customTitleLabel: 'Requested Manuscript Title *',
+          customTitlePh: 'e.g., Gloss on Al-Shams al-Bazighah...',
+          customAuthorLabel: 'Author Name (if known)',
+          customAuthorPh: 'e.g., Mulla Mahmud al-Jawnpuri',
+          customRepoLabel: 'Known Library or Call Number (optional)',
+          customRepoPh: 'e.g., Rampur Raza Library or any available witness',
+          step2Title: '2. Choose Format & Reproduction Package',
+          tiers: [
+            {
+              id: 'standard',
+              name: 'Standard Digital Copy (PDF — 300 DPI)',
+              desc: 'Clean, searchable-indexed PDF ideal for study, reference, and preliminary research.',
+              priceInr: 1200,
+              priceUsd: 15,
+              turnaround: '2 – 3 business days'
+            },
+            {
+              id: 'scholarly',
+              name: 'Critical Edition Pack (High-Res 600 DPI TIFF/WebP + PDF)',
+              desc: 'Individual folio master images suited for textual collation and academic publication.',
+              priceInr: 3200,
+              priceUsd: 39,
+              turnaround: '3 – 5 business days'
+            },
+            {
+              id: 'archival_print',
+              name: 'Luxury Bound Print Facsimile + Digital PDF',
+              desc: 'Full-color archival print with fine binding, domestic/international shipping, plus PDF copy.',
+              priceInr: 5500,
+              priceUsd: 68,
+              turnaround: '7 – 12 business days'
+            }
+          ],
+          step3Title: '3. Researcher Details & Preferred Payment Method',
+          nameLabel: 'Full Name *',
+          emailLabel: 'Email Address *',
+          phoneLabel: 'Phone / WhatsApp *',
+          countryLabel: 'Country / City *',
+          instLabel: 'University / Research Institution (optional)',
+          paymentLabel: 'Preferred Payment Method *',
+          paymentMethods: [
+            { id: 'upi_india', label: 'India Instant Transfer (UPI / NEFT / IMPS)' },
+            { id: 'card_intl', label: 'International Debit / Credit Card (Visa / Mastercard)' },
+            { id: 'paypal', label: 'PayPal (International)' },
+            { id: 'bank_wire', label: 'International Bank Wire (SWIFT)' }
+          ],
+          notesLabel: 'Additional Notes (specific folios, shipping address, or research details)',
+          submitBtn: 'Confirm & Submit Paid Order Request',
+          summaryTitle: 'Order Summary & Estimated Fee',
+          selectedMsLabel: 'Selected Manuscript',
+          selectedTierLabel: 'Reproduction Tier',
+          turnaroundLabel: 'Estimated Turnaround',
+          feeLabel: 'Estimated Fee',
+          feeNote: 'Note: Availability and repository permissions are verified first. An official invoice and secure payment link are sent via email/WhatsApp before any charge is processed. Fees directly fund digitization and conservation.',
+          successTitle: 'Manuscript Order Request Received!',
+          successDesc: 'Thank you for contacting the Institute for Ihya of Indian Ulama Heritage. Our archival team will verify availability and email your official payment invoice and delivery timeline within 24 hours.',
+          refLabel: 'Order Reference ID',
+          newOrderBtn: 'Submit Another Manuscript Order',
+          orderSuccessToast: 'Paid manuscript order request submitted successfully!'
+        },
+        modals: {
+          jmTitle: 'Excel / JSON Data Bridge',
+          jmDesc: 'Export live portal datasets as JSON or import JSON exported from your Excel Manuscript or Ulama Biography templates to update the site immediately.',
+          jmExportTitle: 'Export Live Data',
+          jmDlMs: 'Download manuscripts.json',
+          jmDlSch: 'Download scholars.json',
+          jmImportTitle: 'Import New Data (JSON)',
+          jmFileLabel: 'Choose JSON File',
+          jmCancel: 'Close',
+          jmApply: 'Apply Data to Portal',
+          jmSuccess: 'JSON data imported and portal updated successfully!',
+          jmInvalid: 'Error: Please provide a valid JSON array of objects.',
+          rmTitle: 'Request Digital Copy for Research',
+          rmMsPrefix: 'Requested Manuscript:',
+          rmName: 'Full Researcher Name *',
+          rmEmail: 'Academic Email Address *',
+          rmInst: 'University / Research Institution',
+          rmPurpose: 'Research Purpose (Edition, Thesis, Study) *',
+          rmCancel: 'Cancel',
+          rmSubmit: 'Submit Request',
+          rmSentToast: 'Digital copy request received! We will respond via email shortly.',
+          pdfSim: 'Preparing manuscript PDF file (interactive preview mode).'
+        }
+      }
+    };
+
+    // =========================================================================
+    // 3. CENTRALIZED APPLICATION STATE
+    // =========================================================================
+    const state = {
+      lang: 'ar', // 'ar' (RTL) | 'en' (LTR)
+      view: 'home', // 'home' | 'about' | 'manuscripts' | 'manuscript-detail' | 'scholars' | 'scholar-detail' | 'repositories' | 'order'
+      msViewMode: 'table', // 'table' | 'cards'
+      activeMsId: null,
+      activeScholarId: null,
+      // Home Universal Search
+      homeQuery: '',
+      // Manuscript Filters (NO Script filter; separate Hijri 1-14 AH & Gregorian 6-21 CE)
+      msFilters: {
+        q: '',
+        language: '',
+        subject: '',
+        author: '',
+        hijriCentury: '',
+        gregorianCentury: '',
+        repository: '',
+        access: ''
+      },
+      // Scholars Filters (includes Hijri Century 1-14 AH)
+      schFilters: {
+        q: '',
+        century: '',
+        region: '',
+        specialty: ''
+      },
+      // Folio Viewer State
+      folioIndex: 0,
+      folioZoom: 100,
+      // Order Manuscript State (persists typed fields across tier/MS toggles)
+      orderSelectedMsId: 'MS-0001',
+      orderTier: 'standard',
+      orderForm: {
+        customTitle: '',
+        customAuthor: '',
+        customRepo: '',
+        name: '',
+        email: '',
+        phone: '',
+        country: '',
+        inst: '',
+        payment: 'upi_india',
+        notes: ''
+      },
+      orderSubmitted: null,
+      // Request Copy Modal Target
+      requestModalMsId: null
+    };
+
+    // =========================================================================
+    // 4. CORE HELPER FUNCTIONS (LOCALIZATION, CENTURIES, ESCAPING, ICONS)
+    // =========================================================================
+    function t() {
+      return UI[state.lang];
+    }
+
+    function loc(obj, baseKey) {
+      if (!obj) return '';
+      const primary = obj[`${baseKey}_${state.lang}`];
+      if (primary !== undefined && primary !== null && primary !== '') return primary;
+      return obj[`${baseKey}_ar`] || obj[`${baseKey}_en`] || obj[baseKey] || '';
+    }
+
+    function escHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function ordinalEn(n) {
+      const num = parseInt(n, 10);
+      if (isNaN(num)) return String(n);
+      const s = ['th', 'st', 'nd', 'rd'];
+      const v = num % 100;
+      return num + (s[(v - 20) % 10] || s[v] || s[0]);
+    }
+
+    function formatHijriCentury(c) {
+      if (!c) return '—';
+      const n = parseInt(c, 10);
+      if (isNaN(n)) return escHtml(c);
+      return state.lang === 'ar' ? `القرن ${n} هـ` : `${ordinalEn(n)} Century AH`;
+    }
+
+    function formatGregorianCentury(c) {
+      if (!c) return '—';
+      const n = parseInt(c, 10);
+      if (isNaN(n)) return escHtml(c);
+      return state.lang === 'ar' ? `القرن ${n} م` : `${ordinalEn(n)} Century CE`;
+    }
+
+    function buildRange(start, end) {
+      const arr = [];
+      for (let i = start; i <= end; i++) arr.push(String(i));
+      return arr;
+    }
+
+    const HIJRI_CENTURIES = buildRange(1, 14);       // 1هـ to 14هـ
+    const GREGORIAN_CENTURIES = buildRange(6, 21);   // 6م to 21م
+
+    function refreshIcons() {
+      try {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      } catch (err) {
+        console.error('Icon render error:', err);
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-message');
+      if (!toast || !msgEl) return;
+      msgEl.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      refreshIcons();
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3400);
+    }
+
+    function copyTextSafe(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(t().ms.copiedToast);
+      } catch (err) {
+        console.error('Copy error:', err);
+      }
+    }
+
+    function getAccessBadgeHtml(status) {
+      const u = t().ms;
+      if (status === 'public') {
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>${u.accessPublic}</span>`;
+      }
+      if (status === 'preview') {
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>${u.accessPreview}</span>`;
+      }
+      return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200"><span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>${u.accessRestricted}</span>`;
+    }
+
+    // =========================================================================
+    // 5. CHROME, DIRECTION, NAVIGATION & LANGUAGE TOGGLE
+    // =========================================================================
+    function applyDirectionAndChrome() {
+      const u = t();
+      const html = document.documentElement;
+      html.lang = state.lang;
+      html.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+
+      // Brand & Header
+      document.getElementById('brand-title').textContent = u.brandTitle;
+      document.getElementById('brand-subtitle').textContent = u.brandSubtitle;
+      document.getElementById('lang-toggle-label').textContent = u.langSwitch;
+      document.getElementById('header-json-label').textContent = u.nav.json;
+      document.getElementById('mobile-json-label').textContent = `${u.nav.json} (JSON)`;
+
+      // Nav Buttons Active State
+      const navMap = {
+        home: u.nav.home,
+        about: u.nav.about,
+        manuscripts: u.nav.manuscripts,
+        scholars: u.nav.scholars,
+        repositories: u.nav.repositories,
+        order: u.nav.order
+      };
+
+      const activeTab =
+        state.view === 'manuscript-detail' ? 'manuscripts' :
+        state.view === 'scholar-detail' ? 'scholars' :
+        state.view;
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const key = btn.getAttribute('data-nav');
+        if (navMap[key]) btn.textContent = navMap[key];
+        const isActive = key === activeTab;
+        if (key === 'order') {
+          btn.className = isActive
+            ? 'nav-btn px-3 py-2 rounded-lg text-sm font-semibold bg-antiqueGold text-white shadow-sm transition'
+            : 'nav-btn px-3 py-2 rounded-lg text-sm font-semibold text-antiqueGold bg-parchment/80 hover:bg-antiqueGold hover:text-white border border-antiqueGold/40 transition';
+        } else {
+          btn.className = isActive
+            ? 'nav-btn px-3 py-2 rounded-lg text-sm font-semibold bg-emeraldDeep text-white shadow-sm transition'
+            : 'nav-btn px-3 py-2 rounded-lg text-sm font-medium text-slateDeep hover:bg-parchment hover:text-emeraldDeep transition';
+        }
+        // Keep full-width alignment in mobile menu
+        if (btn.closest('#mobile-menu')) {
+          btn.classList.add('block', 'w-full', 'text-start', 'py-2.5');
+        }
+      });
+
+      // Footer Labels
+      document.getElementById('footer-brand-title').textContent = u.brandTitle;
+      document.getElementById('footer-brand-desc').textContent = u.footer.desc;
+      document.getElementById('footer-links-title').textContent = u.footer.linksTitle;
+      document.getElementById('footer-link-about').textContent = u.nav.about;
+      document.getElementById('footer-link-ms').textContent = u.nav.manuscripts;
+      document.getElementById('footer-link-sch').textContent = u.nav.scholars;
+      document.getElementById('footer-link-rep').textContent = u.nav.repositories;
+      document.getElementById('footer-link-order').textContent = u.nav.order;
+      document.getElementById('footer-link-json').textContent = u.footer.jsonLink;
+      document.getElementById('footer-standards-title').textContent = u.footer.standardsTitle;
+      document.getElementById('footer-standards-desc').textContent = u.footer.standardsDesc;
+      document.getElementById('footer-copyright').textContent = u.footer.copyright;
+
+      // Modal Labels
+      document.getElementById('jm-title').textContent = u.modals.jmTitle;
+      document.getElementById('jm-desc').textContent = u.modals.jmDesc;
+      document.getElementById('jm-export-title').textContent = u.modals.jmExportTitle;
+      document.getElementById('jm-dl-ms').textContent = u.modals.jmDlMs;
+      document.getElementById('jm-dl-sch').textContent = u.modals.jmDlSch;
+      document.getElementById('jm-import-title').textContent = u.modals.jmImportTitle;
+      document.getElementById('jm-file-label').textContent = u.modals.jmFileLabel;
+      document.getElementById('jm-cancel').textContent = u.modals.jmCancel;
+      document.getElementById('jm-apply').textContent = u.modals.jmApply;
+
+      document.getElementById('rm-title').textContent = u.modals.rmTitle;
+      document.getElementById('rm-ms-prefix').textContent = u.modals.rmMsPrefix;
+      document.getElementById('rm-name-label').textContent = u.modals.rmName;
+      document.getElementById('rm-email-label').textContent = u.modals.rmEmail;
+      document.getElementById('rm-inst-label').textContent = u.modals.rmInst;
+      document.getElementById('rm-purpose-label').textContent = u.modals.rmPurpose;
+      document.getElementById('rm-cancel').textContent = u.modals.rmCancel;
+      document.getElementById('rm-submit').textContent = u.modals.rmSubmit;
+    }
+
+    function toggleLanguage() {
+      state.lang = state.lang === 'ar' ? 'en' : 'ar';
+      applyDirectionAndChrome();
+      render();
+    }
+
+    function toggleMobileMenu(force) {
+      const menu = document.getElementById('mobile-menu');
+      if (!menu) return;
+      if (typeof force === 'boolean') {
+        menu.classList.toggle('hidden', !force);
+      } else {
+        menu.classList.toggle('hidden');
+      }
+    }
+
+    function navigate(view, id = null) {
+      state.view = view;
+      if (view === 'manuscript-detail') {
+        state.activeMsId = id;
+        state.folioIndex = 0;
+        state.folioZoom = 100;
+      } else if (view === 'scholar-detail') {
+        state.activeScholarId = id;
+      } else if (view === 'order') {
+        state.orderSubmitted = null;
+        if (id) state.orderSelectedMsId = id;
+      }
+      applyDirectionAndChrome();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function filterByRepository(repoId) {
+      state.msFilters.repository = repoId;
+      navigate('manuscripts');
+    }
+
+    // =========================================================================
+    // 6. MAIN RENDER ROUTER
+    // =========================================================================
+    function render() {
+      const app = document.getElementById('app');
+      if (!app) return;
+
+      let html = '';
+      try {
+        switch (state.view) {
+          case 'home':
+            html = renderHome();
+            break;
+          case 'about':
+            html = renderAboutPage();
+            break;
+          case 'manuscripts':
+            html = renderManuscriptsCatalog();
+            break;
+          case 'manuscript-detail':
+            html = renderManuscriptDetail();
+            break;
+          case 'scholars':
+            html = renderScholarsDirectory();
+            break;
+          case 'scholar-detail':
+            html = renderScholarDetail();
+            break;
+          case 'repositories':
+            html = renderRepositories();
+            break;
+          case 'order':
+            html = renderOrderManuscriptPage();
+            break;
+          default:
+            html = renderHome();
+        }
+      } catch (err) {
+        console.error('Render error:', err);
+        html = `<div class="max-w-3xl mx-auto p-8 text-center text-red-700">An error occurred while rendering this view.</div>`;
+      }
+
+      app.innerHTML = html;
+      refreshIcons();
+    }
+
+    // =========================================================================
+    // 7. HOME VIEW (UNIVERSAL LIVE SEARCH + STATS + FEATURED CARDS)
+    // =========================================================================
+    function handleHomeSearchInput(val) {
+      state.homeQuery = val;
+      const box = document.getElementById('home-search-results');
+      if (box) {
+        box.innerHTML = renderHomeQuickResults(val);
+        box.classList.toggle('hidden', !val.trim());
+        refreshIcons();
+      }
+    }
+
+    function renderHomeQuickResults(query) {
+      const q = (query || '').trim().toLowerCase();
+      if (!q) return '';
+      const h = t().home;
+
+      const msMatches = MANUSCRIPTS.filter(m =>
+        [m.ms_id, m.title_ar, m.title_en, m.author_ar, m.author_en, m.subject_ar, m.subject_en, m.repository_ar, m.repository_en]
+          .join(' ').toLowerCase().includes(q)
+      ).slice(0, 4);
+
+      const schMatches = SCHOLARS.filter(s =>
+        [s.scholar_id, s.name_ar, s.name_en, s.known_as_ar, s.known_as_en, s.search_aliases, s.region_ar, s.region_en, s.specialty_ar, s.specialty_en]
+          .join(' ').toLowerCase().includes(q)
+      ).slice(0, 4);
+
+      if (!msMatches.length && !schMatches.length) {
+        return `<div class="p-5 text-center text-sm text-slateMuted">${h.noQuickResults}</div>`;
+      }
+
+      return `
+        <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x rtl:md:divide-x-reverse divide-borderSubtle text-start">
+          <div class="p-4 space-y-2">
+            <div class="text-xs font-bold text-antiqueGold uppercase tracking-wide flex items-center gap-1.5">
+              <i data-lucide="scroll-text" class="w-3.5 h-3.5"></i> ${h.resultsMs} (${msMatches.length})
+            </div>
+            ${msMatches.length ? msMatches.map(m => `
+              <button onclick="navigate('manuscript-detail', '${escHtml(m.ms_id)}')" class="w-full text-start p-2.5 rounded-xl hover:bg-parchment transition block">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-semibold text-sm text-emeraldDeep">${escHtml(loc(m, 'title'))}</span>
+                  <span class="font-mono text-[11px] text-antiqueGold font-semibold">${escHtml(m.ms_id)}</span>
+                </div>
+                <div class="text-xs text-slateMuted mt-0.5">${escHtml(loc(m, 'author'))} • ${escHtml(loc(m, 'repository'))}</div>
+              </button>
+            `).join('') : `<div class="text-xs text-slateMuted py-2">—</div>`}
+          </div>
+
+          <div class="p-4 space-y-2">
+            <div class="text-xs font-bold text-antiqueGold uppercase tracking-wide flex items-center gap-1.5">
+              <i data-lucide="user-check" class="w-3.5 h-3.5"></i> ${h.resultsSch} (${schMatches.length})
+            </div>
+            ${schMatches.length ? schMatches.map(s => `
+              <button onclick="navigate('scholar-detail', '${escHtml(s.scholar_id)}')" class="w-full text-start p-2.5 rounded-xl hover:bg-parchment transition block">
+                <div class="font-semibold text-sm text-emeraldDeep">${escHtml(loc(s, 'known_as'))}</div>
+                <div class="text-xs text-slateMuted mt-0.5">${escHtml(loc(s, 'specialty'))} • ${escHtml(loc(s, 'region'))}</div>
+              </button>
+            `).join('') : `<div class="text-xs text-slateMuted py-2">—</div>`}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHome() {
+      const h = t().home;
+      const ab = t().about;
+      const totalFolios = MANUSCRIPTS.reduce((acc, m) => acc + (Number(m.folios) || 0), 0);
+
+      return `
+        <div class="fade-in">
+          <!-- Hero Section -->
+          <section class="heritage-pattern text-white border-b-4 border-antiqueGold/80 py-14 sm:py-20">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+              <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-antiqueGold/50 text-antiqueGoldLight text-xs font-semibold mb-5">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                ${h.badge}
+              </span>
+
+              <h1 class="font-heading text-3xl sm:text-5xl font-bold text-white leading-tight mb-4">
+                ${h.heroTitle}
+              </h1>
+              <p class="text-sm sm:text-base text-ivoryBg/85 max-w-2xl mx-auto leading-relaxed mb-8">
+                ${h.heroSubtitle}
+              </p>
+
+              <!-- Universal Live Search Bar -->
+              <div class="max-w-3xl mx-auto relative">
+                <div class="flex items-center bg-white rounded-2xl p-1.5 shadow-xl border-2 border-antiqueGold/50">
+                  <div class="px-3 text-antiqueGold">
+                    <i data-lucide="search" class="w-5 h-5"></i>
+                  </div>
+                  <input
+                    type="text"
+                    value="${escHtml(state.homeQuery)}"
+                    oninput="handleHomeSearchInput(this.value)"
+                    placeholder="${escHtml(h.searchPh)}"
+                    class="w-full py-2.5 text-sm sm:text-base text-slateDeep placeholder:text-slateMuted/70 focus:outline-none bg-transparent"
+                  />
+                  <button onclick="navigate('manuscripts')" class="shrink-0 px-5 py-2.5 rounded-xl bg-emeraldDeep hover:bg-emeraldForest text-white text-xs sm:text-sm font-semibold transition">
+                    ${h.searchBtn}
+                  </button>
+                </div>
+
+                <!-- Instant Dropdown Search Results -->
+                <div id="home-search-results" class="${state.homeQuery.trim() ? '' : 'hidden'} mt-2 bg-white rounded-2xl shadow-2xl border border-borderSubtle overflow-hidden text-slateDeep">
+                  ${renderHomeQuickResults(state.homeQuery)}
+                </div>
+              </div>
+
+              <!-- Quick Action Buttons -->
+              <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+                <button onclick="navigate('manuscripts')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm font-semibold transition">
+                  <i data-lucide="scroll-text" class="w-4 h-4 text-antiqueGoldLight"></i>
+                  <span>${h.quickMsBtn}</span>
+                </button>
+                <button onclick="navigate('scholars')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm font-semibold transition">
+                  <i data-lucide="users" class="w-4 h-4 text-antiqueGoldLight"></i>
+                  <span>${h.quickSchBtn}</span>
+                </button>
+                <button onclick="navigate('order')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-antiqueGold hover:bg-antiqueGoldLight text-white text-sm font-semibold shadow transition">
+                  <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                  <span>${h.quickOrderBtn}</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Live KPI Metrics Ribbon -->
+          <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="bg-white rounded-2xl border border-borderSubtle p-5 shadow-md text-center">
+                <div class="font-heading text-3xl font-bold text-emeraldDeep">${MANUSCRIPTS.length}</div>
+                <div class="text-xs font-semibold text-slateMuted mt-1">${h.statMs}</div>
+              </div>
+              <div class="bg-white rounded-2xl border border-borderSubtle p-5 shadow-md text-center">
+                <div class="font-heading text-3xl font-bold text-emeraldDeep">${SCHOLARS.length}</div>
+                <div class="text-xs font-semibold text-slateMuted mt-1">${h.statSch}</div>
+              </div>
+              <div class="bg-white rounded-2xl border border-borderSubtle p-5 shadow-md text-center">
+                <div class="font-heading text-3xl font-bold text-emeraldDeep">${REPOSITORIES.length}</div>
+                <div class="text-xs font-semibold text-slateMuted mt-1">${h.statRep}</div>
+              </div>
+              <div class="bg-white rounded-2xl border border-borderSubtle p-5 shadow-md text-center">
+                <div class="font-heading text-3xl font-bold text-antiqueGold">${totalFolios.toLocaleString()}</div>
+                <div class="text-xs font-semibold text-slateMuted mt-1">${h.statFolios}</div>
+              </div>
+            </div>
+          </section>
+
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-16">
+            <!-- Featured Manuscripts -->
+            <section>
+              <div class="flex items-center justify-between gap-4 mb-6">
+                <h2 class="font-heading text-2xl sm:text-3xl font-bold text-emeraldDeep">${h.featuredMsTitle}</h2>
+                <button onclick="navigate('manuscripts')" class="inline-flex items-center gap-1 text-sm font-semibold text-antiqueGold hover:text-emeraldDeep transition">
+                  <span>${h.viewAll}</span>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                ${MANUSCRIPTS.slice(0, 3).map(m => renderManuscriptCard(m)).join('')}
+              </div>
+            </section>
+
+            <!-- Featured Scholars -->
+            <section>
+              <div class="flex items-center justify-between gap-4 mb-6">
+                <h2 class="font-heading text-2xl sm:text-3xl font-bold text-emeraldDeep">${h.featuredSchTitle}</h2>
+                <button onclick="navigate('scholars')" class="inline-flex items-center gap-1 text-sm font-semibold text-antiqueGold hover:text-emeraldDeep transition">
+                  <span>${h.viewAll}</span>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                ${SCHOLARS.slice(0, 3).map(s => renderScholarCard(s)).join('')}
+              </div>
+            </section>
+
+            <!-- Areas of Work Teaser (Linking to About Us) -->
+            <section class="bg-parchment/70 rounded-3xl border border-borderSubtle p-7 sm:p-10">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+                <div>
+                  <h2 class="font-heading text-2xl sm:text-3xl font-bold text-emeraldDeep">${h.areasTeaserTitle}</h2>
+                  <p class="text-sm text-slateMuted mt-1">${ab.areasSubtitle}</p>
+                </div>
+                <button onclick="navigate('about')" class="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emeraldDeep hover:bg-emeraldForest text-white text-sm font-semibold transition">
+                  <span>${h.areasTeaserBtn}</span>
+                  <i data-lucide="landmark" class="w-4 h-4 text-antiqueGoldLight"></i>
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                ${ab.areas.map(item => `
+                  <div class="bg-white rounded-2xl border border-borderSubtle border-t-[3px] border-t-antiqueGold/80 p-6 text-center shadow-sm">
+                    <div class="w-12 h-12 rounded-full bg-parchment text-emeraldDeep flex items-center justify-center mx-auto mb-3 border border-borderSubtle">
+                      <i data-lucide="${item.icon}" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-emeraldDeep mb-1.5">${item.title}</h3>
+                    <p class="text-xs text-slateMuted leading-relaxed">${item.desc}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </section>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 8. MANUSCRIPTS CATALOG VIEW (NO SCRIPT FILTER; HIJRI 1-14 & CE 6-21)
+    // =========================================================================
+    function getFilteredManuscripts() {
+      const f = state.msFilters;
+      const q = f.q.trim().toLowerCase();
+
+      return MANUSCRIPTS.filter(m => {
+        if (q) {
+          const hay = [
+            m.ms_id, m.title_ar, m.title_en, m.alt_title_ar, m.alt_title_en,
+            m.author_ar, m.author_en, m.subject_ar, m.subject_en,
+            m.incipit_ar, m.repository_ar, m.repository_en, m.call_number
+          ].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        if (f.language && m.language_ar !== f.language) return false;
+        if (f.subject && m.subject_ar !== f.subject) return false;
+        if (f.author && m.scholar_id !== f.author) return false;
+        if (f.hijriCentury && String(m.hijri_century) !== String(f.hijriCentury)) return false;
+        if (f.gregorianCentury && String(m.gregorian_century) !== String(f.gregorianCentury)) return false;
+        if (f.repository && m.repository_id !== f.repository) return false;
+        if (f.access && m.access_status !== f.access) return false;
+        return true;
+      });
+    }
+
+    function updateMsFilter(key, val, skipFullRender = false) {
+      state.msFilters[key] = val;
+      if (skipFullRender) {
+        refreshMsResultsOnly();
+      } else {
+        render();
+      }
+    }
+
+    function setMsViewMode(mode) {
+      state.msViewMode = mode;
+      render();
+    }
+
+    function resetMsFilters() {
+      state.msFilters = {
+        q: '',
+        language: '',
+        subject: '',
+        author: '',
+        hijriCentury: '',
+        gregorianCentury: '',
+        repository: '',
+        access: ''
+      };
+      render();
+    }
+
+    function refreshMsResultsOnly() {
+      const list = getFilteredManuscripts();
+      const countEl = document.getElementById('ms-count-badge');
+      const container = document.getElementById('ms-results-container');
+      if (countEl) countEl.textContent = `${list.length} ${t().ms.foundCount}`;
+      if (container) {
+        container.innerHTML = renderManuscriptsResultsMarkup(list);
+        refreshIcons();
+      }
+    }
+
+    function renderManuscriptCard(m) {
+      const u = t().ms;
+      return `
+        <article class="bg-white rounded-2xl border border-borderSubtle p-5 shadow-sm hover:shadow-md hover:border-antiqueGold/70 transition flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-parchment text-emeraldDeep border border-borderSubtle">${escHtml(m.ms_id)}</span>
+              ${getAccessBadgeHtml(m.access_status)}
+            </div>
+
+            <div>
+              <h3 class="font-heading text-xl font-bold text-emeraldDeep leading-snug mb-1">
+                <button onclick="navigate('manuscript-detail', '${escHtml(m.ms_id)}')" class="text-start hover:text-antiqueGold transition">
+                  ${escHtml(loc(m, 'title'))}
+                </button>
+              </h3>
+              <button onclick="navigate('scholar-detail', '${escHtml(m.scholar_id)}')" class="text-xs font-semibold text-slateMuted hover:text-emeraldDeep inline-flex items-center gap-1 transition">
+                <i data-lucide="user" class="w-3.5 h-3.5 text-antiqueGold"></i>
+                <span>${escHtml(loc(m, 'author'))}</span>
+              </button>
+            </div>
+
+            <!-- Metadata Badges including Separate Hijri & Gregorian Century -->
+            <div class="flex flex-wrap gap-1.5 text-[11px] font-semibold">
+              <span class="px-2.5 py-1 rounded-lg bg-ivoryBg border border-borderSubtle text-slateDeep">${escHtml(loc(m, 'subject'))}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-ivoryBg border border-borderSubtle text-slateDeep">${escHtml(loc(m, 'language'))}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emeraldDeep">${formatHijriCentury(m.hijri_century)}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-900">${formatGregorianCentury(m.gregorian_century)}</span>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-borderSubtle flex items-center justify-between gap-2 text-xs">
+            <span class="text-slateMuted truncate flex items-center gap-1">
+              <i data-lucide="building-2" class="w-3.5 h-3.5 text-antiqueGold shrink-0"></i>
+              <span class="truncate">${escHtml(loc(m, 'repository'))}</span>
+            </span>
+            <button onclick="navigate('manuscript-detail', '${escHtml(m.ms_id)}')" class="shrink-0 inline-flex items-center gap-1 font-semibold text-emeraldDeep hover:text-antiqueGold transition">
+              <span>${u.openDetails}</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderManuscriptsResultsMarkup(list) {
+      const u = t().ms;
+      if (!list.length) {
+        return `
+          <div class="bg-white rounded-2xl border border-borderSubtle p-12 text-center space-y-3">
+            <div class="w-14 h-14 rounded-full bg-parchment text-antiqueGold flex items-center justify-center mx-auto">
+              <i data-lucide="search-x" class="w-7 h-7"></i>
+            </div>
+            <h3 class="font-heading text-xl font-bold text-emeraldDeep">${u.emptyTitle}</h3>
+            <p class="text-sm text-slateMuted max-w-md mx-auto">${u.emptyDesc}</p>
+            <button onclick="resetMsFilters()" class="mt-2 px-5 py-2 rounded-xl bg-emeraldDeep hover:bg-emeraldForest text-white text-xs font-semibold transition">${u.resetBtn}</button>
+          </div>
+        `;
+      }
+
+      if (state.msViewMode === 'cards') {
+        return `
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            ${list.map(m => renderManuscriptCard(m)).join('')}
+          </div>
+        `;
+      }
+
+      // Table View with TWO SEPARATE COLUMNS: Hijri Century (1هـ–14هـ) & Gregorian Century (6م–21م)
+      return `
+        <div class="bg-white rounded-2xl border border-borderSubtle shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-start border-collapse text-sm">
+              <thead>
+                <tr class="bg-emeraldDeep text-white text-xs">
+                  <th class="py-3.5 px-4 text-start font-semibold whitespace-nowrap">${u.colId}</th>
+                  <th class="py-3.5 px-4 text-start font-semibold">${u.colTitle}</th>
+                  <th class="py-3.5 px-4 text-start font-semibold whitespace-nowrap">${u.colSubject}</th>
+                  <th class="py-3.5 px-4 text-start font-semibold whitespace-nowrap bg-emeraldForest/70">${u.colHijri}</th>
+                  <th class="py-3.5 px-4 text-start font-semibold whitespace-nowrap bg-antiqueGold/30">${u.colGregorian}</th>
+                  <th class="py-3.5 px-4 text-start font-semibold">${u.colRepo}</th>
+                  <th class="py-3.5 px-4 text-start font-semibold whitespace-nowrap">${u.colAccess}</th>
+                  <th class="py-3.5 px-4 text-center font-semibold whitespace-nowrap">${u.colAction}</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-borderSubtle">
+                ${list.map(m => `
+                  <tr class="hover:bg-parchment/45 transition">
+                    <td class="py-3.5 px-4 font-mono text-xs font-bold text-emeraldDeep whitespace-nowrap">${escHtml(m.ms_id)}</td>
+                    <td class="py-3.5 px-4 min-w-[210px]">
+                      <button onclick="navigate('manuscript-detail', '${escHtml(m.ms_id)}')" class="font-heading text-base font-bold text-emeraldDeep hover:text-antiqueGold transition text-start block">
+                        ${escHtml(loc(m, 'title'))}
+                      </button>
+                      <button onclick="navigate('scholar-detail', '${escHtml(m.scholar_id)}')" class="text-xs text-slateMuted hover:text-emeraldDeep mt-0.5 inline-block">
+                        ${escHtml(loc(m, 'author'))}
+                      </button>
+                    </td>
+                    <td class="py-3.5 px-4 text-xs whitespace-nowrap">
+                      <div class="font-semibold text-slateDeep">${escHtml(loc(m, 'subject'))}</div>
+                      <div class="text-slateMuted mt-0.5">${escHtml(loc(m, 'language'))}</div>
+                    </td>
+                    <td class="py-3.5 px-4 whitespace-nowrap">
+                      <span class="inline-flex px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emeraldDeep text-xs font-semibold">
+                        ${formatHijriCentury(m.hijri_century)}
+                      </span>
+                    </td>
+                    <td class="py-3.5 px-4 whitespace-nowrap">
+                      <span class="inline-flex px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold">
+                        ${formatGregorianCentury(m.gregorian_century)}
+                      </span>
+                    </td>
+                    <td class="py-3.5 px-4 text-xs text-slateMuted min-w-[160px]">
+                      <div>${escHtml(loc(m, 'repository'))}</div>
+                      <div class="font-mono text-[11px] text-slateDeep/70 mt-0.5">${escHtml(m.call_number)}</div>
+                    </td>
+                    <td class="py-3.5 px-4 whitespace-nowrap">${getAccessBadgeHtml(m.access_status)}</td>
+                    <td class="py-3.5 px-4 text-center whitespace-nowrap">
+                      <button onclick="navigate('manuscript-detail', '${escHtml(m.ms_id)}')" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-parchment hover:bg-emeraldDeep hover:text-white text-emeraldDeep text-xs font-semibold border border-borderSubtle transition">
+                        <span>${u.openDetails}</span>
+                      </button>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderManuscriptsCatalog() {
+      const u = t().ms;
+      const f = state.msFilters;
+      const list = getFilteredManuscripts();
+
+      // Dynamic unique options for Languages & Subjects
+      const languages = [...new Set(MANUSCRIPTS.map(m => m.language_ar).filter(Boolean))];
+      const subjects = [...new Set(MANUSCRIPTS.map(m => m.subject_ar).filter(Boolean))];
+
+      return `
+        <div class="fade-in">
+          <!-- Page Header -->
+          <section class="bg-emeraldDeep text-white border-b-4 border-antiqueGold/70 py-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <h1 class="font-heading text-3xl sm:text-4xl font-bold text-white mb-2">${u.pageTitle}</h1>
+              <p class="text-sm sm:text-base text-ivoryBg/80 max-w-3xl">${u.pageDesc}</p>
+            </div>
+          </section>
+
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+            <!-- Multi-Faceted Filter Card (NO Script option; Independent Hijri 1-14 AH & Gregorian 6-21 CE) -->
+            <div class="bg-white rounded-2xl border border-borderSubtle p-5 shadow-sm space-y-4">
+              <!-- Search Row -->
+              <div class="relative">
+                <i data-lucide="search" class="w-4 h-4 text-antiqueGold absolute top-1/2 -translate-y-1/2 start-3.5"></i>
+                <input
+                  type="text"
+                  value="${escHtml(f.q)}"
+                  oninput="updateMsFilter('q', this.value, true)"
+                  placeholder="${escHtml(u.searchPh)}"
+                  class="w-full ps-10 pe-4 py-2.5 rounded-xl border border-borderSubtle bg-ivoryBg text-sm focus:outline-none focus:border-emeraldDeep"
+                />
+              </div>
+
+              <!-- Filter Dropdown Grid -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <!-- Language -->
+                <select onchange="updateMsFilter('language', this.value)" class="px-3 py-2.5 rounded-xl border border-borderSubtle bg-ivoryBg text-xs sm:text-sm focus:outline-none focus:border-emeraldDeep">
+                  <option value="">${u.allLangs}</option>
+                  ${languages.map(langAr => {
+                    const sample = MANUSCRIPTS.find(m => m.language_ar === langAr);
+                    return `<option value="${escHtml(langAr)}" ${f.language === langAr ? 'selected' : ''}>${escHtml(loc(sample, 'language'))}</option>`;
+                  }).join('')}
+                </select>
+
+                <!-- Subject / Discipline -->
+                <select onchange="updateMsFilter('subject', this.value)" class="px-3 py-2.5 rounded-xl border border-borderSubtle bg-ivoryBg text-xs sm:text-sm focus:outline-none focus:border-emeraldDeep">
+                  <option value="">${u.allSubjects}</option>
+                  ${subjects.map(subAr => {
+                    const sample = MANUSCRIPTS.find(m => m.subject_ar === subAr);
+                    return `<option value="${escHtml(subAr)}" ${f.subject === subAr ? 'selected' : ''}>${escHtml(loc(sample, 'subject'))}</option>`;
+                  }).join('')}
+                </select>
+
+                <!-- Author -->
+                <select onchange="updateMsFilter('author', this.value)" class="px-3 py-2.5 rounded-xl border border-borderSubtle bg-ivoryBg text-xs sm:text-sm focus:outline-none focus:border-emeraldDeep">
+                  <option value="">${u.allAuthors}</option>
+                  ${SCHOLARS.map(s => `<option value="${escHtml(s.scholar_id)}" ${f.author === s.scholar_id ? 'selected' : ''}>${escHtml(loc(s, 'known_as'))}</option>`).join('')}
+                </select>
+
+                <!-- Repository -->
+                <select onchange="updateMsFilter('repository', this.value)" class="px-3 py-2.5 rounded-xl border border-borderSubtle bg-ivoryBg text-xs sm:text-sm focus:outline-none focus:border-emeraldDeep">
+                  <option value="">${u.allRepos}</option>
+                  ${REPOSITORIES.map(r => `<option value="${escHtml(r.repository_id)}" ${f.repository === r.repository_id ? 'selected' : ''}>${escHtml(loc(r, 'name'))}</option>`).join('')}
+                </select>
+
+                <!-- Independent Column/Filter 1: Hijri Century (1هـ – 14هـ) -->
+                <select onchange="updateMsFilter('hijriCentury', this.value)" class="px-3 py-2.5 rounded-xl border-2 border-emerald-200 bg-emerald-50/40 text-emeraldDeep font-semibold text-xs sm:text-sm focus:outline-none focus:border-emeraldDeep">
+                  <option value="">${u.allHijri}</option>
+                  ${HIJRI_CENTURIES.map(c => `<option value="${c}" ${String(f.hijriCentury) === c ? 'selected' : ''}>${formatHijriCentury(c)}</option>`).join('')}
+                </select>
+
+                <!-- Independent Column/Filter 2: Gregorian Century (6م – 21م) -->
+                <select onchange="updateMsFilter('gregorianCentury', this.value)" class="px-3 py-2.5 rounded-xl border-2 border-amber-200 bg-amber-50/40 text-amber-950 font-semibold text-xs sm:text-sm focus:outline-none focus:border-antiqueGold">
+                  <option value="">${u.allGregorian}</option>
+                  ${GREGORIAN_CENTURIES.map(c => `<option value="${c}" ${String(f.gregorianCentury) === c ? 'selected' : ''}>${formatGregorianCentury(c)}</option>`).join('')}
+                </select>
+
+                <!-- Access Status -->
+                <select onchange="updateMsFilter('access', this.value)" class="px-3 py-2.5 rounded-xl border border-borderSubtle bg-ivoryBg text-xs sm:text-sm focus:outline-none focus:border-emeraldDeep">
+                  <option value="">${u.allAccess}</option>
+                  <option value="public" ${f.access === 'public' ? 'selected' : ''}>${u.accessPublic}</option>
+                  <option value="preview" ${f.access === 'preview' ? 'selected' : ''}>${u.accessPreview}</option>
+                  <option value="restricted" ${f.access === 'restricted' ? 'selected' : ''}>${u.accessRestricted}</option>
+                </select>
+
+                <!-- Reset Button -->
+                <button onclick="resetMsFilters()" class="px-4 py-2.5 rounded-xl border border-borderSubtle bg-parchment hover:bg-emeraldDeep hover:text-white text-emeraldDeep text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5">
+                  <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                  <span>${u.resetBtn}</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Toolbar: Result Count + Table / Cards View Switcher -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div id="ms-count-badge" class="text-sm font-semibold text-emeraldDeep">
+                ${list.length} ${u.foundCount}
+              </div>
+
+              <div class="inline-flex rounded-xl border border-borderSubtle bg-white p-1 shadow-sm">
+                <button onclick="setMsViewMode('table')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${state.msViewMode === 'table' ? 'bg-emeraldDeep text-white' : 'text-slateMuted hover:text-emeraldDeep'}">
+                  <i data-lucide="table" class="w-3.5 h-3.5"></i>
+                  <span>${u.tableView}</span>
+                </button>
+                <button onclick="setMsViewMode('cards')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${state.msViewMode === 'cards' ? 'bg-emeraldDeep text-white' : 'text-slateMuted hover:text-emeraldDeep'}">
+                  <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+                  <span>${u.cardsView}</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Results Container -->
+            <div id="ms-results-container">
+              ${renderManuscriptsResultsMarkup(list)}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 9. MANUSCRIPT DETAIL VIEW (DIGITAL FOLIO READER + METADATA + CITATIONS)
+    // =========================================================================
+    function changeFolio(delta) {
+      const m = MANUSCRIPTS.find(x => x.ms_id === state.activeMsId);
+      if (!m || !m.sample_folios || !m.sample_folios.length) return;
+      const next = state.folioIndex + delta;
+      if (next >= 0 && next < m.sample_folios.length) {
+        state.folioIndex = next;
+        render();
+      }
+    }
+
+    function changeFolioZoom(delta) {
+      state.folioZoom = Math.min(140, Math.max(80, state.folioZoom + delta));
+      render();
+    }
+
+    function triggerPdfDownload() {
+      showToast(t().modals.pdfSim);
+    }
+
+    function copyCitation(langCode) {
+      const m = MANUSCRIPTS.find(x => x.ms_id === state.activeMsId);
+      if (!m) return;
+      const text = langCode === 'ar'
+        ? `${m.author_ar}، «${m.title_ar}»، مخطوط رقم (${m.call_number})، ${m.repository_ar}، تاريخ النسخ: ${m.copy_date_ar}، فهرس دار إحياء تراث علماء الهند (${m.ms_id}).`
+        : `${m.author_en}, "${m.title_en}," MS ${m.call_number} (${m.copy_date_en}), ${m.repository_en}. Institute for Ihya of Indian Ulama Heritage Catalog, ID: ${m.ms_id}.`;
+      copyTextSafe(text);
+    }
+
+    function renderManuscriptDetail() {
+      const u = t().ms;
+      const m = MANUSCRIPTS.find(x => x.ms_id === state.activeMsId) || MANUSCRIPTS[0];
+      if (!m) return '';
+
+      const scholar = SCHOLARS.find(s => s.scholar_id === m.scholar_id);
+      const hasFolios = m.access_status !== 'restricted' && Array.isArray(m.sample_folios) && m.sample_folios.length > 0;
+      const activeFolio = hasFolios ? m.sample_folios[Math.min(state.folioIndex, m.sample_folios.length - 1)] : null;
+
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 fade-in space-y-8">
+          <!-- Back Breadcrumb -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button onclick="navigate('manuscripts')" class="inline-flex items-center gap-2 text-sm font-semibold text-emeraldDeep hover:text-antiqueGold transition">
+              <i data-lucide="arrow-right" class="w-4 h-4 rtl:rotate-0 ltr:rotate-180"></i>
+              <span>${u.backToCatalog}</span>
+            </button>
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-xs font-bold px-3 py-1 rounded-lg bg-parchment text-emeraldDeep border border-borderSubtle">${escHtml(m.ms_id)}</span>
+              ${getAccessBadgeHtml(m.access_status)}
+            </div>
+          </div>
+
+          <!-- Header Card -->
+          <div class="bg-white rounded-2xl border border-borderSubtle p-6 sm:p-8 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="space-y-2">
+              <h1 class="font-heading text-3xl sm:text-4xl font-bold text-emeraldDeep">${escHtml(loc(m, 'title'))}</h1>
+              ${loc(m, 'alt_title') ? `<p class="text-sm text-slateMuted">${escHtml(loc(m, 'alt_title'))}</p>` : ''}
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <span class="text-sm font-semibold text-slateDeep">${escHtml(loc(m, 'author'))}</span>
+                ${scholar ? `
+                  <button onclick="navigate('scholar-detail', '${escHtml(scholar.scholar_id)}')" class="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-parchment hover:bg-emeraldDeep hover:text-white text-emeraldDeep text-xs font-semibold border border-borderSubtle transition">
+                    <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
+                    <span>${u.authorProfileLink}</span>
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2 shrink-0">
+              <span class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emeraldDeep text-xs font-bold">${u.hijriLabel}: ${formatHijriCentury(m.hijri_century)}</span>
+              <span class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold">${u.gregorianLabel}: ${formatGregorianCentury(m.gregorian_century)}</span>
+            </div>
+          </div>
+
+          <!-- Digital Folio Viewer OR Restricted Notice -->
+          <div class="rounded-2xl overflow-hidden border border-borderSubtle shadow-md bg-slate-900">
+            <div class="bg-emeraldDeep text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 border-b border-white/10">
+              <div class="flex items-center gap-2 text-sm font-semibold">
+                <i data-lucide="book-open" class="w-4 h-4 text-antiqueGoldLight"></i>
+                <span>${u.viewerTitle}</span>
+              </div>
+
+              ${hasFolios ? `
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                  <button onclick="changeFolioZoom(-10)" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 transition" title="Zoom Out">-</button>
+                  <span class="font-mono px-1">${state.folioZoom}%</span>
+                  <button onclick="changeFolioZoom(10)" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 transition" title="Zoom In">+</button>
+                  <button onclick="triggerPdfDownload()" class="ms-2 inline-flex items-center gap-1 px-3 py-1 rounded bg-antiqueGold hover:bg-antiqueGoldLight text-white font-semibold transition">
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i> ${u.downloadPdf}
+                  </button>
+                  <button onclick="navigate('order', '${escHtml(m.ms_id)}')" class="inline-flex items-center gap-1 px-3 py-1 rounded bg-white/15 hover:bg-white/25 text-white font-semibold transition border border-white/20">
+                    <i data-lucide="shopping-bag" class="w-3.5 h-3.5 text-antiqueGoldLight"></i> ${u.orderPaidCopyBtn}
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+
+            ${hasFolios ? `
+              <div class="p-6 sm:p-10 bg-slate-900/95 flex flex-col items-center">
+                <!-- Parchment Manuscript Leaf -->
+                <div class="w-full max-w-2xl overflow-auto rounded-xl">
+                  <div class="folio-paper rounded-xl border-4 border-antiqueGold/60 p-6 sm:p-10 text-emeraldDeep transition-transform origin-top mx-auto" style="font-size: ${state.folioZoom}%;">
+                    <div class="border-2 border-antiqueGold/45 p-5 sm:p-7 rounded-lg relative" dir="rtl">
+                      <div class="text-center font-arabicHeading text-lg sm:text-xl font-bold text-red-900 pb-3 mb-4 border-b border-antiqueGold/50">
+                        ${escHtml(activeFolio.heading)}
+                      </div>
+                      <div class="space-y-3 font-arabicBody text-base sm:text-lg leading-loose text-slate-900">
+                        ${activeFolio.lines.map(line => `<p>${escHtml(line)}</p>`).join('')}
+                      </div>
+                      ${activeFolio.margin_note ? `
+                        <div class="mt-6 pt-3 border-t border-dashed border-antiqueGold/60 text-xs sm:text-sm text-emeraldDeep/85 italic font-arabicBody">
+                          ${escHtml(activeFolio.margin_note)}
+                        </div>
+                      ` : ''}
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Folio Navigation Bar -->
+                <div class="mt-6 flex flex-wrap items-center justify-center gap-3 text-xs text-white">
+                  <button onclick="changeFolio(-1)" ${state.folioIndex <= 0 ? 'disabled' : ''} class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 disabled:opacity-40 transition">
+                    ${u.prevFolio}
+                  </button>
+                  <span class="px-3 py-1.5 rounded-lg bg-black/40 border border-white/10 text-antiqueGoldLight font-semibold">
+                    ${escHtml(state.lang === 'ar' ? activeFolio.label_ar : activeFolio.label_en)} (${state.folioIndex + 1} / ${m.sample_folios.length})
+                  </span>
+                  <button onclick="changeFolio(1)" ${state.folioIndex >= m.sample_folios.length - 1 ? 'disabled' : ''} class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 disabled:opacity-40 transition">
+                    ${u.nextFolio}
+                  </button>
+                </div>
+              </div>
+            ` : `
+              <div class="bg-parchment/80 p-10 text-center">
+                <div class="w-14 h-14 rounded-full bg-white text-antiqueGold flex items-center justify-center mx-auto mb-4 shadow-sm border border-borderSubtle">
+                  <i data-lucide="lock" class="w-7 h-7"></i>
+                </div>
+                <h3 class="font-heading text-xl font-bold text-emeraldDeep mb-2">${u.restrictedTitle}</h3>
+                <p class="text-sm text-slateMuted max-w-xl mx-auto mb-5">${u.restrictedDesc}</p>
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                  <button onclick="navigate('order', '${escHtml(m.ms_id)}')" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-antiqueGold hover:bg-antiqueGoldLight text-white text-sm font-semibold shadow transition">
+                    <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                    <span>${u.orderPaidCopyBtn}</span>
+                  </button>
+                  <button onclick="openRequestModal('${escHtml(m.ms_id)}')" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-emeraldDeep hover:bg-emeraldForest text-white text-sm font-semibold shadow transition">
+                    <i data-lucide="mail" class="w-4 h-4 text-antiqueGoldLight"></i>
+                    <span>${u.requestCopyBtn}</span>
+                  </button>
+                </div>
+              </div>
+            `}
+          </div>
+
+          <!-- Codicological Metadata & Citation Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Technical Metadata Table -->
+            <div class="lg:col-span-8 bg-white rounded-2xl border border-borderSubtle p-6 shadow-sm space-y-6">
+              <h2 class="font-heading text-2xl font-bold text-emeraldDeep border-b border-borderSubtle pb-3">${u.metaTitle}</h2>
+
+              <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4 text-sm">
+                <div><dt class="text-xs text-slateMuted">${u.fields.msId}</dt><dd class="font-mono font-bold text-emeraldDeep mt-0.5">${escHtml(m.ms_id)}</dd></div>
+                <div><dt class="text-xs text-slateMuted">${u.fields.author}</dt><dd class="font-semibold text-slateDeep mt-0.5">${escHtml(loc(m, 'author'))}</dd></div>
+                <div><dt class="text-xs text-slateMuted">${u.fields.authorDeath}</dt><dd class="font-medium text-slateDeep mt-0.5">${escHtml(loc(m, 'author_death'))}</dd></div>
+                <div><dt class="text-xs text-slateMuted">${u.fields.subject}</dt><dd class="font-medium text-slateDeep mt-0.5">${escHtml(loc(m, 'subject'))}</dd></div>
+                <div><dt class="text-xs text-slateMuted">${u.fields.language}</dt><dd class="font-medium text-slateDeep mt-0.5">${escHtml(loc(m, 'language'))}</dd></div>
+                <div><dt class="text-xs text-slateMuted">${u.fields.script}</dt><dd class="font-medium text-slateDeep mt-0.5">${escHtml(loc(m, 'script'))}</dd></div>
+                <div><dt class="text-xs text-slateMuted">${u.fields.scribe}</dt><dd class="font-medium text-slateDeep mt-0.5">${escHtml(loc(m, 'scribe'))}</dd></div>
+                <div><dt class="text-xs text-slateMuted">${u.fields.copyDate}</dt><dd class="font-medium text-slateDeep mt-0.5">${escHtml(loc(m, 'copy_date'))}</dd></div>
+                <div><dt class="text-xs text-slateMuted">${u.fields.hijriCentury}</dt><dd class="font-semibold text-emeraldDeep mt-0.5">${formatHijriCentury(m.hijri_century)}</dd></div>
+                <div><dt class="text-xs text-slateMuted">${u.fields.gregorianCentury}</dt><dd class="font-semibold text-amber-900 mt-0.5">${formatGregorianCentury(m.gregorian_century)}</dd></div>
+                <div><dt class="text-xs text-slateMuted">${u.fields.copyPlace}</dt><dd class="font-medium text-slateDeep mt-0.5">${escHtml(loc(m, 'copy_place'))}</dd></div>
+                <div><dt class="text-xs text-slateMuted">${u.fields.folios}</dt><dd class="font-medium text-slateDeep mt-0.5">${escHtml(m.folios)}</dd></div>
+                <div><dt class="text-xs text-slateMuted">${u.fields.lines}</dt><dd class="font-medium text-slateDeep mt-0.5">${escHtml(m.lines_per_page)}</dd></div>
+                <div><dt class="text-xs text-slateMuted">${u.fields.dimensions}</dt><dd class="font-mono text-xs font-medium text-slateDeep mt-0.5">${escHtml(m.dimensions)}</dd></div>
+                <div class="sm:col-span-2"><dt class="text-xs text-slateMuted">${u.fields.condition}</dt><dd class="font-medium text-slateDeep mt-0.5">${escHtml(loc(m, 'condition'))}</dd></div>
+                <div><dt class="text-xs text-slateMuted">${u.fields.repository}</dt><dd class="font-semibold text-emeraldDeep mt-0.5">${escHtml(loc(m, 'repository'))}</dd></div>
+                <div><dt class="text-xs text-slateMuted">${u.fields.callNumber}</dt><dd class="font-mono font-bold text-slateDeep mt-0.5">${escHtml(m.call_number)}</dd></div>
+              </dl>
+
+              <!-- Textual Incipit / Explicit / Notes -->
+              <div class="space-y-4 pt-4 border-t border-borderSubtle">
+                <div class="bg-parchment/60 rounded-xl p-4 border border-borderSubtle">
+                  <div class="text-xs font-bold text-emeraldDeep mb-1">${u.incipitLabel}</div>
+                  <p class="font-arabicBody text-sm sm:text-base text-slateDeep leading-relaxed" dir="rtl">${escHtml(m.incipit_ar)}</p>
+                </div>
+                <div class="bg-parchment/60 rounded-xl p-4 border border-borderSubtle">
+                  <div class="text-xs font-bold text-emeraldDeep mb-1">${u.explicitLabel}</div>
+                  <p class="font-arabicBody text-sm sm:text-base text-slateDeep leading-relaxed" dir="rtl">${escHtml(m.explicit_ar)}</p>
+                </div>
+                <div class="bg-ivoryBg rounded-xl p-4 border border-borderSubtle">
+                  <div class="text-xs font-bold text-emeraldDeep mb-1">${u.notesLabel}</div>
+                  <p class="text-sm text-slateMuted leading-relaxed">${escHtml(loc(m, 'codicology_notes'))}</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sidebar: Citation & Quick Order -->
+            <aside class="lg:col-span-4 space-y-5">
+              <div class="bg-white rounded-2xl border border-borderSubtle border-t-4 border-t-antiqueGold p-6 shadow-sm space-y-4">
+                <h3 class="font-heading text-xl font-bold text-emeraldDeep flex items-center gap-2">
+                  <i data-lucide="quote" class="w-4 h-4 text-antiqueGold"></i>
+                  <span>${u.citationTitle}</span>
+                </h3>
+                <div class="space-y-2.5">
+                  <button onclick="copyCitation('ar')" class="w-full py-2.5 px-4 rounded-xl bg-parchment hover:bg-emeraldDeep hover:text-white text-emeraldDeep text-xs font-semibold border border-borderSubtle transition flex items-center justify-center gap-2">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    <span>${u.copyArCite}</span>
+                  </button>
+                  <button onclick="copyCitation('en')" class="w-full py-2.5 px-4 rounded-xl bg-ivoryBg hover:bg-emeraldDeep hover:text-white text-emeraldDeep text-xs font-semibold border border-borderSubtle transition flex items-center justify-center gap-2">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    <span>${u.copyEnCite}</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="bg-emeraldDeep text-white rounded-2xl p-6 shadow-sm space-y-3 border border-antiqueGold/40">
+                <h3 class="font-heading text-xl font-bold text-antiqueGoldLight">${t().nav.order}</h3>
+                <p class="text-xs text-ivoryBg/80 leading-relaxed">${t().about.ctaDesc}</p>
+                <button onclick="navigate('order', '${escHtml(m.ms_id)}')" class="w-full py-2.5 px-4 rounded-xl bg-antiqueGold hover:bg-antiqueGoldLight text-white text-xs font-semibold transition flex items-center justify-center gap-2">
+                  <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                  <span>${u.orderPaidCopyBtn}</span>
+                </button>
+              </div>
+            </aside>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 10. SCHOLARS DIRECTORY & BIOGRAPHY DETAIL (HIJRI CENTURY 1هـ – 14هـ)
+    // =========================================================================
+    function getFilteredScholars() {
+      const f = state.schFilters;
+      const q = f.q.trim().toLowerCase();
+
+      return SCHOLARS.filter(s => {
+        if (q) {
+          const hay = [
+            s.scholar_id, s.name_ar, s.name_en, s.known_as_ar, s.known_as_en,
+            s.search_aliases, s.region_ar, s.region_en, s.specialty_ar, s.specialty_en,
+            s.bio_short_ar, s.bio_short_en
+          ].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        if (f.century && String(s.hijri_century) !== String(f.century)) return false;
+        if (f.region && s.region_ar !== f.region) return false;
+        if (f.specialty && s.specialty_ar !== f.specialty) return false;
+        return true;
+      });
+    }
+
+    function updateSchFilter(key, val, skipFullRender = false) {
+      state.schFilters[key] = val;
+      if (skipFullRender) {
+        refreshSchResultsOnly();
+      } else {
+        render();
+      }
+    }
+
+    function resetSchFilters() {
+      state.schFilters = { q: '', century: '', region: '', specialty: '' };
+      render();
+    }
+
+    function refreshSchResultsOnly() {
+      const list = getFilteredScholars();
+      const countEl = document.getElementById('sch-count-badge');
+      const container = document.getElementById('sch-results-container');
+      if (countEl) countEl.textContent = `${list.length} ${t().sch.foundCount}`;
+      if (container) {
+        container.innerHTML = renderScholarsResultsMarkup(list);
+        refreshIcons();
+      }
+    }
+
+    function renderScholarCard(s) {
+      const u = t().sch;
+      const linkedCount = MANUSCRIPTS.filter(m => m.scholar_id === s.scholar_id).length;
+
+      return `
+        <article class="bg-white rounded-2xl border border-borderSubtle p-6 shadow-sm hover:shadow-md hover:border-antiqueGold/70 transition flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div class="w-11 h-11 rounded-xl bg-parchment border border-antiqueGold/40 text-emeraldDeep flex items-center justify-center font-heading font-bold text-lg shrink-0">
+                ${escHtml(loc(s, 'known_as').charAt(0))}
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emeraldDeep text-[11px] font-semibold">
+                ${formatHijriCentury(s.hijri_century)}
+              </span>
+            </div>
+
+            <div>
+              <h3 class="font-heading text-xl font-bold text-emeraldDeep leading-snug">
+                <button onclick="navigate('scholar-detail', '${escHtml(s.scholar_id)}')" class="text-start hover:text-antiqueGold transition">
+                  ${escHtml(loc(s, 'known_as'))}
+                </button>
+              </h3>
+              <div class="text-xs text-slateMuted mt-1">${escHtml(loc(s, 'death'))} • ${escHtml(loc(s, 'region'))}</div>
+            </div>
+
+            <p class="text-xs sm:text-sm text-slateMuted leading-relaxed line-clamp-3">
+              ${escHtml(loc(s, 'bio_short'))}
+            </p>
+          </div>
+
+          <div class="pt-3 border-t border-borderSubtle flex items-center justify-between gap-2 text-xs">
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-parchment text-emeraldDeep font-semibold">
+              <i data-lucide="scroll-text" class="w-3.5 h-3.5 text-antiqueGold"></i>
+              ${linkedCount} ${u.linkedMsBadge}
+            </span>
+            <button onclick="navigate('scholar-detail', '${escHtml(s.scholar_id)}')" class="inline-flex items-center gap-1 font-semibold text-emeraldDeep hover:text-antiqueGold transition">
+              <span>${u.viewBio}</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderScholarsResultsMarkup(list) {
+      const u = t().sch;
+      if (!list.length) {
+        return `
+          <div class="bg-white rounded-2xl border border-borderSubtle p-12 text-center space-y-3">
+            <div class="w-14 h-14 rounded-full bg-parchment text-antiqueGold flex items-center justify-center mx-auto">
+              <i data-lucide="user-x" class="w-7 h-7"></i>
+            </div>
+            <h3 class="font-heading text-xl font-bold text-emeraldDeep">${u.emptyTitle}</h3>
+            <p class="text-sm text-slateMuted max-w-md mx-auto">${u.emptyDesc}</p>
+            <button onclick="resetSchFilters()" class="mt-2 px-5 py-2 rounded-xl bg-emeraldDeep hover:bg-emeraldForest text-white text-xs font-semibold transition">${u.resetBtn}</button>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          ${list.map(s => renderScholarCard(s)).join('')}
+        </div>
+      `;
+    }
+
+    function renderScholarsDirectory() {
+      const u = t().sch;
+      const f = state.schFilters;
+      const list = getFilteredScholars();
+
+      const regions = [...new Set(SCHOLARS.map(s => s.region_ar).filter(Boolean))];
+      const specialties = [...new Set(SCHOLARS.map(s => s.specialty_ar).filter(Boolean))];
+
+      return `
+        <div class="fade-in">
+          <section class="bg-emeraldDeep text-white border-b-4 border-antiqueGold/70 py-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <h1 class="font-heading text-3xl sm:text-4xl font-bold text-white mb-2">${u.pageTitle}</h1>
+              <p class="text-sm sm:text-base text-ivoryBg/80 max-w-3xl">${u.pageDesc}</p>
+            </div>
+          </section>
+
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+            <!-- Smart Scholar Search & Filters (Hijri Century 1هـ–14هـ) -->
+            <div class="bg-white rounded-2xl border border-borderSubtle p-5 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
+              <div class="sm:col-span-2 lg:col-span-5 relative">
+                <i data-lucide="search" class="w-4 h-4 text-antiqueGold absolute top-1/2 -translate-y-1/2 start-3.5"></i>
+                <input
+                  type="text"
+                  value="${escHtml(f.q)}"
+                  oninput="updateSchFilter('q', this.value, true)"
+                  placeholder="${escHtml(u.searchPh)}"
+                  class="w-full ps-10 pe-4 py-2.5 rounded-xl border border-borderSubtle bg-ivoryBg text-sm focus:outline-none focus:border-emeraldDeep"
+                />
+              </div>
+
+              <!-- Hijri Century Dropdown: 1هـ to 14هـ -->
+              <select onchange="updateSchFilter('century', this.value)" class="lg:col-span-2 px-3 py-2.5 rounded-xl border-2 border-emerald-200 bg-emerald-50/40 text-emeraldDeep font-semibold text-xs sm:text-sm focus:outline-none focus:border-emeraldDeep">
+                <option value="">${u.allCenturies}</option>
+                ${HIJRI_CENTURIES.map(c => `<option value="${c}" ${String(f.century) === c ? 'selected' : ''}>${formatHijriCentury(c)}</option>`).join('')}
+              </select>
+
+              <select onchange="updateSchFilter('region', this.value)" class="lg:col-span-2 px-3 py-2.5 rounded-xl border border-borderSubtle bg-ivoryBg text-xs sm:text-sm focus:outline-none focus:border-emeraldDeep">
+                <option value="">${u.allRegions}</option>
+                ${regions.map(r => {
+                  const sample = SCHOLARS.find(s => s.region_ar === r);
+                  return `<option value="${escHtml(r)}" ${f.region === r ? 'selected' : ''}>${escHtml(loc(sample, 'region'))}</option>`;
+                }).join('')}
+              </select>
+
+              <select onchange="updateSchFilter('specialty', this.value)" class="lg:col-span-2 px-3 py-2.5 rounded-xl border border-borderSubtle bg-ivoryBg text-xs sm:text-sm focus:outline-none focus:border-emeraldDeep">
+                <option value="">${u.allSpecialties}</option>
+                ${specialties.map(sp => {
+                  const sample = SCHOLARS.find(s => s.specialty_ar === sp);
+                  return `<option value="${escHtml(sp)}" ${f.specialty === sp ? 'selected' : ''}>${escHtml(loc(sample, 'specialty'))}</option>`;
+                }).join('')}
+              </select>
+
+              <button onclick="resetSchFilters()" class="lg:col-span-1 px-3 py-2.5 rounded-xl border border-borderSubtle bg-parchment hover:bg-emeraldDeep hover:text-white text-emeraldDeep text-xs font-semibold transition">
+                ${u.resetBtn}
+              </button>
+            </div>
+
+            <div id="sch-count-badge" class="text-sm font-semibold text-emeraldDeep">
+              ${list.length} ${u.foundCount}
+            </div>
+
+            <div id="sch-results-container">
+              ${renderScholarsResultsMarkup(list)}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderScholarDetail() {
+      const u = t().sch;
+      const s = SCHOLARS.find(x => x.scholar_id === state.activeScholarId) || SCHOLARS[0];
+      if (!s) return '';
+
+      const linkedMs = MANUSCRIPTS.filter(m => m.scholar_id === s.scholar_id);
+      const works = state.lang === 'ar' ? (s.major_works_ar || []) : (s.major_works_en || []);
+
+      return `
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 fade-in space-y-8">
+          <button onclick="navigate('scholars')" class="inline-flex items-center gap-2 text-sm font-semibold text-emeraldDeep hover:text-antiqueGold transition">
+            <i data-lucide="arrow-right" class="w-4 h-4 rtl:rotate-0 ltr:rotate-180"></i>
+            <span>${u.backToList}</span>
+          </button>
+
+          <!-- Scholar Profile Header -->
+          <div class="bg-emeraldDeep text-white rounded-3xl p-7 sm:p-10 border-b-4 border-antiqueGold shadow-md">
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-white/10 text-antiqueGoldLight">${escHtml(s.scholar_id)}</span>
+              <span class="text-xs font-semibold px-3 py-1 rounded-lg bg-antiqueGold/25 border border-antiqueGold/50 text-antiqueGoldLight">
+                ${formatHijriCentury(s.hijri_century)}
+              </span>
+            </div>
+            <h1 class="font-heading text-3xl sm:text-4xl font-bold text-white mb-2">${escHtml(loc(s, 'name'))}</h1>
+            <p class="text-sm sm:text-base text-ivoryBg/85 max-w-3xl leading-relaxed">${escHtml(loc(s, 'bio_short'))}</p>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6 pt-6 border-t border-white/15 text-xs">
+              <div><div class="text-antiqueGoldLight/90">${u.birthLabel}</div><div class="font-semibold text-sm mt-0.5">${escHtml(loc(s, 'birth'))}</div></div>
+              <div><div class="text-antiqueGoldLight/90">${u.deathLabel}</div><div class="font-semibold text-sm mt-0.5">${escHtml(loc(s, 'death'))}</div></div>
+              <div><div class="text-antiqueGoldLight/90">${u.regionLabel}</div><div class="font-semibold text-sm mt-0.5">${escHtml(loc(s, 'region'))}</div></div>
+              <div><div class="text-antiqueGoldLight/90">${u.specialtyLabel}</div><div class="font-semibold text-sm mt-0.5">${escHtml(loc(s, 'specialty'))}</div></div>
+            </div>
+          </div>
+
+          <!-- Detailed Biography & Academic Lineage -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-8 space-y-6">
+              <div class="bg-white rounded-2xl border border-borderSubtle p-6 sm:p-8 shadow-sm">
+                <h2 class="font-heading text-2xl font-bold text-emeraldDeep mb-3">${u.bioSection}</h2>
+                <p class="text-sm sm:text-base text-slateDeep/90 leading-loose">${escHtml(loc(s, 'bio_full'))}</p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div class="bg-white rounded-2xl border border-borderSubtle p-5 shadow-sm">
+                  <h3 class="font-heading text-lg font-bold text-emeraldDeep mb-2 flex items-center gap-2">
+                    <i data-lucide="graduation-cap" class="w-4 h-4 text-antiqueGold"></i> ${u.teachersSection}
+                  </h3>
+                  <p class="text-sm text-slateMuted leading-relaxed">${escHtml(loc(s, 'teachers'))}</p>
+                </div>
+                <div class="bg-white rounded-2xl border border-borderSubtle p-5 shadow-sm">
+                  <h3 class="font-heading text-lg font-bold text-emeraldDeep mb-2 flex items-center gap-2">
+                    <i data-lucide="users" class="w-4 h-4 text-antiqueGold"></i> ${u.studentsSection}
+                  </h3>
+                  <p class="text-sm text-slateMuted leading-relaxed">${escHtml(loc(s, 'students'))}</p>
+                </div>
+              </div>
+            </div>
+
+            <aside class="lg:col-span-4 space-y-5">
+              <div class="bg-white rounded-2xl border border-borderSubtle p-6 shadow-sm">
+                <h3 class="font-heading text-xl font-bold text-emeraldDeep mb-3 flex items-center gap-2">
+                  <i data-lucide="book-marked" class="w-4 h-4 text-antiqueGold"></i> ${u.worksSection}
+                </h3>
+                <ul class="space-y-2 text-sm text-slateDeep">
+                  ${works.map(w => `<li class="flex items-start gap-2"><span class="text-antiqueGold mt-1">•</span><span>${escHtml(w)}</span></li>`).join('')}
+                </ul>
+              </div>
+
+              <div class="bg-parchment/70 rounded-2xl border border-borderSubtle p-5 space-y-2">
+                <div class="text-xs font-bold text-emeraldDeep">${u.schoolLabel}</div>
+                <div class="text-sm text-slateDeep">${escHtml(loc(s, 'school'))}</div>
+                <div class="text-xs font-bold text-emeraldDeep pt-2 border-t border-borderSubtle">${u.sourcesSection}</div>
+                <div class="text-xs text-slateMuted leading-relaxed">${escHtml(loc(s, 'sources'))}</div>
+              </div>
+            </aside>
+          </div>
+
+          <!-- Cross-Linked Manuscripts Section -->
+          <section class="space-y-4">
+            <h2 class="font-heading text-2xl font-bold text-emeraldDeep flex items-center gap-2">
+              <i data-lucide="scroll-text" class="w-5 h-5 text-antiqueGold"></i>
+              <span>${u.linkedMsSection} (${linkedMs.length})</span>
+            </h2>
+            ${linkedMs.length ? `
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                ${linkedMs.map(m => renderManuscriptCard(m)).join('')}
+              </div>
+            ` : `
+              <div class="bg-white rounded-2xl border border-borderSubtle p-6 text-sm text-slateMuted">${u.noLinkedMs}</div>
+            `}
+          </section>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 11. REPOSITORIES DIRECTORY VIEW
+    // =========================================================================
+    function renderRepositories() {
+      const u = t().rep;
+      return `
+        <div class="fade-in">
+          <section class="bg-emeraldDeep text-white border-b-4 border-antiqueGold/70 py-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <h1 class="font-heading text-3xl sm:text-4xl font-bold text-white mb-2">${u.pageTitle}</h1>
+              <p class="text-sm sm:text-base text-ivoryBg/80 max-w-3xl">${u.pageDesc}</p>
+            </div>
+          </section>
+
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+            ${REPOSITORIES.map(r => {
+              const count = MANUSCRIPTS.filter(m => m.repository_id === r.repository_id).length;
+              return `
+                <article class="bg-white rounded-2xl border border-borderSubtle border-t-4 border-t-antiqueGold p-6 shadow-sm flex flex-col justify-between gap-4">
+                  <div class="space-y-3">
+                    <div class="flex items-start justify-between gap-3">
+                      <h2 class="font-heading text-2xl font-bold text-emeraldDeep">${escHtml(loc(r, 'name'))}</h2>
+                      <span class="shrink-0 text-xs font-semibold px-2.5 py-1 rounded-lg bg-parchment text-emeraldDeep border border-borderSubtle">
+                        ${u.founded}: ${escHtml(state.lang === 'ar' ? r.founded : r.founded_en)}
+                      </span>
+                    </div>
+                    <div class="text-xs font-semibold text-antiqueGold flex items-center gap-1.5">
+                      <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                      <span>${escHtml(loc(r, 'city'))}</span>
+                    </div>
+                    <p class="text-sm text-slateMuted leading-relaxed">${escHtml(loc(r, 'holdings'))}</p>
+                  </div>
+
+                  <div class="pt-4 border-t border-borderSubtle flex flex-wrap items-center justify-between gap-3 text-xs">
+                    <span class="font-semibold text-emeraldDeep">${count} ${u.catalogedHere}</span>
+                    <button onclick="filterByRepository('${escHtml(r.repository_id)}')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emeraldDeep hover:bg-emeraldForest text-white font-semibold transition">
+                      <span>${u.filterRepoBtn}</span>
+                      <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-antiqueGoldLight"></i>
+                    </button>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 12. ABOUT THE INSTITUTE VIEW ("عن الدار" + "مجالات عملنا")
+    // =========================================================================
+    function renderAboutPage() {
+      const u = t().about;
+      return `
+        <div class="fade-in">
+          <section class="heritage-pattern text-white border-b-4 border-antiqueGold/70 py-14 sm:py-16">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+              <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-antiqueGold/50 text-antiqueGoldLight text-xs font-semibold mb-4">
+                <i data-lucide="landmark" class="w-3.5 h-3.5"></i>
+                ${u.badge}
+              </span>
+              <h1 class="font-heading text-3xl sm:text-5xl font-bold text-white mb-4">${u.pageTitle}</h1>
+              <p class="text-sm sm:text-base text-ivoryBg/85 max-w-3xl mx-auto leading-relaxed">${u.subtitle}</p>
+            </div>
+          </section>
+
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-14">
+            <!-- Detailed Introduction + Vision / Mission / Methodology -->
+            <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <div class="lg:col-span-7 bg-white rounded-2xl border border-borderSubtle p-7 sm:p-8 shadow-sm">
+                <div class="flex items-center gap-2.5 mb-4">
+                  <div class="w-9 h-9 rounded-xl bg-parchment flex items-center justify-center text-antiqueGold border border-borderSubtle">
+                    <i data-lucide="book-marked" class="w-5 h-5"></i>
+                  </div>
+                  <h2 class="font-heading text-2xl sm:text-3xl font-bold text-emeraldDeep">${u.introTitle}</h2>
+                </div>
+                <div class="space-y-4 text-sm sm:text-base text-slateDeep/90 leading-loose">
+                  <p>${u.introP1}</p>
+                  <p>${u.introP2}</p>
+                </div>
+              </div>
+
+              <div class="lg:col-span-5 space-y-4">
+                <div class="bg-white rounded-2xl border-t-2 border-antiqueGold border-x border-b border-borderSubtle p-5 shadow-sm">
+                  <h3 class="font-heading text-xl font-bold text-emeraldDeep mb-1.5 flex items-center gap-2">
+                    <i data-lucide="eye" class="w-4 h-4 text-antiqueGold"></i> ${u.visionTitle}
+                  </h3>
+                  <p class="text-sm text-slateMuted leading-relaxed">${u.visionDesc}</p>
+                </div>
+                <div class="bg-white rounded-2xl border-t-2 border-antiqueGold border-x border-b border-borderSubtle p-5 shadow-sm">
+                  <h3 class="font-heading text-xl font-bold text-emeraldDeep mb-1.5 flex items-center gap-2">
+                    <i data-lucide="compass" class="w-4 h-4 text-antiqueGold"></i> ${u.missionTitle}
+                  </h3>
+                  <p class="text-sm text-slateMuted leading-relaxed">${u.missionDesc}</p>
+                </div>
+                <div class="bg-white rounded-2xl border-t-2 border-antiqueGold border-x border-b border-borderSubtle p-5 shadow-sm">
+                  <h3 class="font-heading text-xl font-bold text-emeraldDeep mb-1.5 flex items-center gap-2">
+                    <i data-lucide="award" class="w-4 h-4 text-antiqueGold"></i> ${u.valuesTitle}
+                  </h3>
+                  <p class="text-sm text-slateMuted leading-relaxed">${u.valuesDesc}</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- مجالات عملنا (6 Core Pillars matching Screenshot Design & Exact Text) -->
+            <section>
+              <div class="text-center max-w-2xl mx-auto mb-10">
+                <h2 class="font-heading text-3xl sm:text-4xl font-bold text-emeraldDeep mb-3">${u.areasTitle}</h2>
+                <div class="w-20 h-1 bg-antiqueGold mx-auto rounded-full mb-4"></div>
+                <p class="text-sm sm:text-base text-slateMuted leading-relaxed">${u.areasSubtitle}</p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                ${u.areas.map(item => `
+                  <article class="bg-white rounded-2xl border border-borderSubtle border-t-[3px] border-t-antiqueGold/80 p-8 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition text-center flex flex-col items-center">
+                    <div class="w-16 h-16 rounded-full bg-parchment flex items-center justify-center text-emeraldDeep mb-5 border border-borderSubtle/80">
+                      <i data-lucide="${item.icon}" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-heading text-2xl font-bold text-emeraldDeep mb-3">${item.title}</h3>
+                    <p class="text-sm text-slateMuted leading-relaxed">${item.desc}</p>
+                  </article>
+                `).join('')}
+              </div>
+            </section>
+
+            <!-- Bottom Call to Action -->
+            <section class="bg-parchment/90 rounded-2xl border border-antiqueGold/40 p-7 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
+              <div>
+                <h3 class="font-heading text-2xl font-bold text-emeraldDeep mb-1.5">${u.ctaTitle}</h3>
+                <p class="text-sm text-slateMuted max-w-2xl">${u.ctaDesc}</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-3 shrink-0">
+                <button onclick="navigate('order')" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-antiqueGold hover:bg-antiqueGoldLight text-white text-sm font-semibold shadow-sm transition">
+                  <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                  <span>${u.ctaOrderBtn}</span>
+                </button>
+                <button onclick="navigate('manuscripts')" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emeraldDeep hover:bg-emeraldForest text-white text-sm font-semibold shadow-sm transition">
+                  <i data-lucide="scroll-text" class="w-4 h-4 text-antiqueGoldLight"></i>
+                  <span>${u.ctaCatalogBtn}</span>
+                </button>
+              </div>
+            </section>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 13. ORDER A MANUSCRIPT VIEW ("اطلب مخطوطاً" — Paid Acquisition Request)
+    // =========================================================================
+    function updateOrderField(key, val) {
+      state.orderForm[key] = val;
+    }
+
+    function selectOrderTier(tierId) {
+      state.orderTier = tierId;
+      render();
+    }
+
+    function handleOrderMsChange(val) {
+      state.orderSelectedMsId = val;
+      render();
+    }
+
+    function submitManuscriptOrder(e) {
+      e.preventDefault();
+      const form = e.target;
+      const o = t().order;
+      const selectedTierObj = o.tiers.find(x => x.id === state.orderTier) || o.tiers[0];
+      const msObj = MANUSCRIPTS.find(m => m.ms_id === state.orderSelectedMsId);
+      const customTitle = state.orderForm.customTitle.trim();
+      const msLabel = msObj
+        ? `${msObj.ms_id} — ${loc(msObj, 'title')}`
+        : (customTitle || o.customOption);
+
+      const paymentSelect = form.querySelector('#ord-payment');
+      const paymentLabel = paymentSelect ? paymentSelect.options[paymentSelect.selectedIndex].text : '';
+
+      const refNum = `ORD-${new Date().getFullYear()}-${String(Math.floor(1000 + Math.random() * 9000))}`;
+      state.orderSubmitted = {
+        ref: refNum,
+        msLabel,
+        tierName: selectedTierObj.name,
+        priceInr: selectedTierObj.priceInr,
+        priceUsd: selectedTierObj.priceUsd,
+        name: state.orderForm.name.trim(),
+        email: state.orderForm.email.trim(),
+        payment: paymentLabel
+      };
+      render();
+      showToast(o.orderSuccessToast);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetOrderForm() {
+      state.orderSubmitted = null;
+      state.orderForm = {
+        customTitle: '',
+        customAuthor: '',
+        customRepo: '',
+        name: '',
+        email: '',
+        phone: '',
+        country: '',
+        inst: '',
+        payment: 'upi_india',
+        notes: ''
+      };
+      render();
+    }
+
+    function renderOrderManuscriptPage() {
+      const o = t().order;
+      const of = state.orderForm;
+      const selectedTierObj = o.tiers.find(x => x.id === state.orderTier) || o.tiers[0];
+      const selectedMsObj = MANUSCRIPTS.find(m => m.ms_id === state.orderSelectedMsId);
+      const isCustom = state.orderSelectedMsId === 'CUSTOM';
+
+      if (state.orderSubmitted) {
+        const sub = state.orderSubmitted;
+        return `
+          <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 fade-in">
+            <div class="bg-white rounded-2xl border border-borderSubtle border-t-4 border-t-emeraldDeep p-8 shadow-md text-center space-y-5">
+              <div class="w-16 h-16 rounded-full bg-emerald-50 text-emeraldDeep flex items-center justify-center mx-auto border border-emerald-200">
+                <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+              </div>
+              <h1 class="font-heading text-3xl font-bold text-emeraldDeep">${o.successTitle}</h1>
+              <p class="text-sm text-slateMuted max-w-xl mx-auto leading-relaxed">${o.successDesc}</p>
+
+              <div class="bg-parchment/80 rounded-xl border border-antiqueGold/40 p-5 text-start space-y-2.5 text-sm">
+                <div class="flex justify-between gap-3 border-b border-borderSubtle pb-2">
+                  <span class="text-slateMuted font-medium">${o.refLabel}:</span>
+                  <span class="font-mono font-bold text-emeraldDeep">${escHtml(sub.ref)}</span>
+                </div>
+                <div class="flex justify-between gap-3 border-b border-borderSubtle pb-2">
+                  <span class="text-slateMuted font-medium">${o.selectedMsLabel}:</span>
+                  <span class="font-semibold text-slateDeep text-end">${escHtml(sub.msLabel)}</span>
+                </div>
+                <div class="flex justify-between gap-3 border-b border-borderSubtle pb-2">
+                  <span class="text-slateMuted font-medium">${o.selectedTierLabel}:</span>
+                  <span class="font-semibold text-slateDeep text-end">${escHtml(sub.tierName)}</span>
+                </div>
+                <div class="flex justify-between gap-3 border-b border-borderSubtle pb-2">
+                  <span class="text-slateMuted font-medium">${o.paymentLabel}:</span>
+                  <span class="font-medium text-slateDeep text-end">${escHtml(sub.payment)}</span>
+                </div>
+                <div class="flex justify-between gap-3 pt-1">
+                  <span class="text-slateMuted font-medium">${o.feeLabel}:</span>
+                  <span class="font-bold text-emeraldDeep text-base">₹${sub.priceInr.toLocaleString()} / $${sub.priceUsd} USD</span>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <button onclick="resetOrderForm()" class="px-6 py-2.5 rounded-xl bg-emeraldDeep hover:bg-emeraldForest text-white text-sm font-semibold transition">
+                  ${o.newOrderBtn}
+                </button>
+                <button onclick="navigate('manuscripts')" class="px-6 py-2.5 rounded-xl border border-borderSubtle bg-parchment hover:bg-white text-emeraldDeep text-sm font-semibold transition">
+                  ${t().about.ctaCatalogBtn}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="fade-in">
+          <section class="heritage-pattern text-white border-b-4 border-antiqueGold/70 py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-antiqueGold/50 text-antiqueGoldLight text-xs font-semibold mb-3">
+                <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
+                ${o.badge}
+              </span>
+              <h1 class="font-heading text-3xl sm:text-4xl font-bold text-white mb-2">${o.pageTitle}</h1>
+              <p class="text-sm sm:text-base text-ivoryBg/85 max-w-3xl leading-relaxed">${o.pageDesc}</p>
+            </div>
+          </section>
+
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <form onsubmit="submitManuscriptOrder(event)" class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+              <div class="lg:col-span-8 space-y-6">
+                <!-- Step 1: Select Manuscript -->
+                <div class="bg-white rounded-2xl border border-borderSubtle p-6 shadow-sm space-y-4">
+                  <h2 class="font-heading text-xl font-bold text-emeraldDeep border-b border-borderSubtle pb-3">${o.step1Title}</h2>
+                  <div>
+                    <label class="block text-xs font-semibold text-slateMuted mb-1.5">${o.selectLabel}</label>
+                    <select onchange="handleOrderMsChange(this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSubtle bg-ivoryBg text-sm font-medium focus:outline-none focus:border-emeraldDeep">
+                      ${MANUSCRIPTS.map(m => `
+                        <option value="${escHtml(m.ms_id)}" ${state.orderSelectedMsId === m.ms_id ? 'selected' : ''}>
+                          ${escHtml(m.ms_id)} — ${escHtml(loc(m, 'title'))} (${escHtml(loc(m, 'author'))})
+                        </option>
+                      `).join('')}
+                      <option value="CUSTOM" ${isCustom ? 'selected' : ''}>${o.customOption}</option>
+                    </select>
+                  </div>
+
+                  ${isCustom ? `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-borderSubtle/70">
+                      <div class="sm:col-span-2">
+                        <label class="block text-xs font-semibold text-slateMuted mb-1">${o.customTitleLabel}</label>
+                        <input id="ord-custom-title" type="text" required value="${escHtml(of.customTitle)}" oninput="updateOrderField('customTitle', this.value)" placeholder="${escHtml(o.customTitlePh)}" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSubtle bg-ivoryBg text-sm focus:outline-none focus:border-emeraldDeep" />
+                      </div>
+                      <div>
+                        <label class="block text-xs font-semibold text-slateMuted mb-1">${o.customAuthorLabel}</label>
+                        <input id="ord-custom-author" type="text" value="${escHtml(of.customAuthor)}" oninput="updateOrderField('customAuthor', this.value)" placeholder="${escHtml(o.customAuthorPh)}" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSubtle bg-ivoryBg text-sm focus:outline-none focus:border-emeraldDeep" />
+                      </div>
+                      <div>
+                        <label class="block text-xs font-semibold text-slateMuted mb-1">${o.customRepoLabel}</label>
+                        <input id="ord-custom-repo" type="text" value="${escHtml(of.customRepo)}" oninput="updateOrderField('customRepo', this.value)" placeholder="${escHtml(o.customRepoPh)}" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSubtle bg-ivoryBg text-sm focus:outline-none focus:border-emeraldDeep" />
+                      </div>
+                    </div>
+                  ` : ''}
+                </div>
+
+                <!-- Step 2: Select Tier -->
+                <div class="bg-white rounded-2xl border border-borderSubtle p-6 shadow-sm space-y-4">
+                  <h2 class="font-heading text-xl font-bold text-emeraldDeep border-b border-borderSubtle pb-3">${o.step2Title}</h2>
+                  <div class="space-y-3">
+                    ${o.tiers.map(tier => {
+                      const active = state.orderTier === tier.id;
+                      return `
+                        <button type="button" onclick="selectOrderTier('${tier.id}')" class="w-full text-start p-4 rounded-xl border-2 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${active ? 'border-emeraldDeep bg-parchment/70 shadow-sm' : 'border-borderSubtle bg-ivoryBg/50 hover:border-antiqueGold/60'}">
+                          <div class="space-y-1">
+                            <div class="font-semibold text-emeraldDeep text-sm sm:text-base flex items-center gap-2">
+                              <span class="w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${active ? 'border-emeraldDeep bg-emeraldDeep' : 'border-slateMuted'}">
+                                ${active ? '<span class="w-1.5 h-1.5 rounded-full bg-white"></span>' : ''}
+                              </span>
+                              <span>${tier.name}</span>
+                            </div>
+                            <p class="text-xs text-slateMuted ps-6">${tier.desc}</p>
+                            <div class="text-[11px] font-semibold text-emeraldForest ps-6">${o.turnaroundLabel}: ${tier.turnaround}</div>
+                          </div>
+                          <div class="shrink-0 ps-6 sm:ps-0 sm:text-end">
+                            <div class="font-bold text-lg text-emeraldDeep">₹${tier.priceInr.toLocaleString()}</div>
+                            <div class="text-xs font-semibold text-antiqueGold">$${tier.priceUsd} USD</div>
+                          </div>
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+
+                <!-- Step 3: Researcher & Payment Details -->
+                <div class="bg-white rounded-2xl border border-borderSubtle p-6 shadow-sm space-y-4">
+                  <h2 class="font-heading text-xl font-bold text-emeraldDeep border-b border-borderSubtle pb-3">${o.step3Title}</h2>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label class="block text-xs font-semibold text-slateMuted mb-1">${o.nameLabel}</label>
+                      <input id="ord-name" type="text" required value="${escHtml(of.name)}" oninput="updateOrderField('name', this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSubtle bg-ivoryBg text-sm focus:outline-none focus:border-emeraldDeep" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-semibold text-slateMuted mb-1">${o.emailLabel}</label>
+                      <input id="ord-email" type="email" required value="${escHtml(of.email)}" oninput="updateOrderField('email', this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSubtle bg-ivoryBg text-sm focus:outline-none focus:border-emeraldDeep" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-semibold text-slateMuted mb-1">${o.phoneLabel}</label>
+                      <input id="ord-phone" type="tel" required value="${escHtml(of.phone)}" oninput="updateOrderField('phone', this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSubtle bg-ivoryBg text-sm focus:outline-none focus:border-emeraldDeep" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-semibold text-slateMuted mb-1">${o.countryLabel}</label>
+                      <input id="ord-country" type="text" required value="${escHtml(of.country)}" oninput="updateOrderField('country', this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSubtle bg-ivoryBg text-sm focus:outline-none focus:border-emeraldDeep" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-semibold text-slateMuted mb-1">${o.instLabel}</label>
+                      <input id="ord-inst" type="text" value="${escHtml(of.inst)}" oninput="updateOrderField('inst', this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSubtle bg-ivoryBg text-sm focus:outline-none focus:border-emeraldDeep" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-semibold text-slateMuted mb-1">${o.paymentLabel}</label>
+                      <select id="ord-payment" required onchange="updateOrderField('payment', this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSubtle bg-ivoryBg text-sm focus:outline-none focus:border-emeraldDeep">
+                        ${o.paymentMethods.map(pm => `<option value="${pm.id}" ${of.payment === pm.id ? 'selected' : ''}>${pm.label}</option>`).join('')}
+                      </select>
+                    </div>
+                    <div class="sm:col-span-2">
+                      <label class="block text-xs font-semibold text-slateMuted mb-1">${o.notesLabel}</label>
+                      <textarea id="ord-notes" rows="3" oninput="updateOrderField('notes', this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSubtle bg-ivoryBg text-sm focus:outline-none focus:border-emeraldDeep">${escHtml(of.notes)}</textarea>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sticky Order Summary Sidebar -->
+              <aside class="lg:col-span-4 lg:sticky lg:top-24">
+                <div class="bg-white rounded-2xl border border-borderSubtle border-t-4 border-t-antiqueGold p-6 shadow-sm space-y-4">
+                  <h3 class="font-heading text-xl font-bold text-emeraldDeep">${o.summaryTitle}</h3>
+                  <div class="space-y-3 text-sm border-y border-borderSubtle py-4">
+                    <div>
+                      <div class="text-xs text-slateMuted mb-0.5">${o.selectedMsLabel}</div>
+                      <div class="font-semibold text-emeraldDeep">
+                        ${selectedMsObj ? `${escHtml(selectedMsObj.ms_id)} — ${escHtml(loc(selectedMsObj, 'title'))}` : o.customOption}
+                      </div>
+                    </div>
+                    <div>
+                      <div class="text-xs text-slateMuted mb-0.5">${o.selectedTierLabel}</div>
+                      <div class="font-semibold text-slateDeep">${selectedTierObj.name}</div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs text-slateMuted">${o.turnaroundLabel}</span>
+                      <span class="text-xs font-semibold text-emeraldForest">${selectedTierObj.turnaround}</span>
+                    </div>
+                    <div class="flex items-center justify-between pt-2 border-t border-borderSubtle">
+                      <span class="font-semibold text-slateDeep">${o.feeLabel}</span>
+                      <div class="text-end">
+                        <div class="font-bold text-xl text-emeraldDeep">₹${selectedTierObj.priceInr.toLocaleString()}</div>
+                        <div class="text-xs font-semibold text-antiqueGold">$${selectedTierObj.priceUsd} USD</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <button type="submit" class="w-full py-3.5 rounded-xl bg-emeraldDeep hover:bg-emeraldForest text-white font-semibold text-sm shadow-md transition flex items-center justify-center gap-2">
+                    <i data-lucide="credit-card" class="w-4 h-4 text-antiqueGoldLight"></i>
+                    <span>${o.submitBtn}</span>
+                  </button>
+
+                  <p class="text-[11px] text-slateMuted leading-relaxed bg-parchment/70 p-3 rounded-xl border border-borderSubtle">
+                    ${o.feeNote}
+                  </p>
+                </div>
+              </aside>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 14. MODALS LOGIC (JSON DATA BRIDGE & REQUEST DIGITAL COPY)
+    // =========================================================================
+    function openJsonModal() {
+      const modal = document.getElementById('json-modal');
+      const feedback = document.getElementById('jm-feedback');
+      if (feedback) feedback.classList.add('hidden');
+      if (modal) {
+        modal.classList.remove('hidden');
+        refreshIcons();
+      }
+    }
+
+    function closeJsonModal() {
+      const modal = document.getElementById('json-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function downloadJsonData(type) {
+      try {
+        const data = type === 'scholars' ? SCHOLARS : MANUSCRIPTS;
+        const filename = type === 'scholars' ? 'scholars.json' : 'manuscripts.json';
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      } catch (err) {
+        console.error('JSON download error:', err);
+      }
+    }
+
+    function handleJsonFileUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const ta = document.getElementById('jm-textarea');
+        if (ta) ta.value = reader.result;
+      };
+      reader.readAsText(file, 'utf-8');
+    }
+
+    function applyJsonFromTextarea() {
+      const ta = document.getElementById('jm-textarea');
+      const target = document.getElementById('jm-target-select')?.value || 'manuscripts';
+      const feedback = document.getElementById('jm-feedback');
+      const u = t().modals;
+
+      try {
+        const parsed = JSON.parse(ta.value.trim());
+        if (!Array.isArray(parsed) || parsed.length === 0 || typeof parsed[0] !== 'object') {
+          throw new Error('Invalid array');
+        }
+        if (target === 'scholars') {
+          SCHOLARS = parsed;
+        } else {
+          MANUSCRIPTS = parsed;
+        }
+        if (feedback) {
+          feedback.textContent = u.jmSuccess;
+          feedback.className = 'text-xs font-semibold px-3 py-2 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200';
+        }
+        render();
+        showToast(u.jmSuccess);
+        setTimeout(() => closeJsonModal(), 900);
+      } catch (err) {
+        if (feedback) {
+          feedback.textContent = u.jmInvalid;
+          feedback.className = 'text-xs font-semibold px-3 py-2 rounded-lg bg-red-50 text-red-700 border border-red-200';
+        }
+      }
+    }
+
+    function openRequestModal(msId) {
+      state.requestModalMsId = msId;
+      const m = MANUSCRIPTS.find(x => x.ms_id === msId);
+      const nameEl = document.getElementById('rm-ms-name');
+      if (nameEl && m) nameEl.textContent = `${m.ms_id} — ${loc(m, 'title')}`;
+      const modal = document.getElementById('request-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        refreshIcons();
+      }
+    }
+
+    function closeRequestModal() {
+      const modal = document.getElementById('request-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function submitCopyRequest(e) {
+      e.preventDefault();
+      e.target.reset();
+      closeRequestModal();
+      showToast(t().modals.rmSentToast);
+    }
+
+    // =========================================================================
+    // 15. INITIALIZATION ON WINDOW LOAD
+    // =========================================================================
+    function initApp() {
+      applyDirectionAndChrome();
+      render();
+    }
+
+    window.addEventListener('load', initApp);
+    if (document.readyState === 'complete') {
+      initApp();
+    }
+  </script>
+</body>
+</html>
