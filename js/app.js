@@ -165,7 +165,7 @@ function applyDirectionAndChrome() {
   document.getElementById('header-json-label').textContent = u.nav.json;
   document.getElementById('mobile-json-label').textContent = `${u.nav.json} (JSON)`;
   const hsLbl = document.getElementById('header-shelf-label');
-  if (hsLbl) hsLbl.textContent = u.cart?.bagBtn || u.stage.shelfBtn;
+  if (hsLbl) hsLbl.textContent = u.cart?.bagBtn || '';
   if (typeof ArchivalCart !== 'undefined') ArchivalCart.syncUI();
   else MotionFrames.syncGlobalShelfBadge();
 
@@ -654,7 +654,7 @@ function renderManuscriptCard(m) {
               aria-pressed="${saved ? 'true' : 'false'}"
               onclick="MotionFrames.toggleBookmark('${escHtml(m.ms_id)}')"
               class="w-7 h-7 rounded-lg border flex items-center justify-center shadow-sm transition ${saved ? 'bg-emeraldDeep text-antiqueGoldLight border-emeraldDeep' : 'bg-white/95 text-emeraldDeep border-borderSubtle hover:border-antiqueGold'}"
-              title="${escHtml(t().stage.addToShelf)}"
+              title="${state.lang === 'ar' ? 'حفظ في الإشارات المرجعية' : 'Bookmark manuscript'}"
             >
               <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
             </button>

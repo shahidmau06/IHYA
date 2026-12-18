@@ -28,21 +28,6 @@ const FolioStage = (() => {
   let sel = 0;
   let mi = 0, mflip = 0;
 
-  // Persistent Saved Shelf (ms_id set)
-  const STORAGE_KEY = 'ihya_manuscript_shelf_v1';
-  const shelf = new Set();
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-    if (Array.isArray(saved)) saved.forEach(id => shelf.add(id));
-  } catch (e) {}
-
-  function saveShelfStorage() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify([...shelf]));
-    } catch (e) {}
-    if (typeof MotionFrames !== 'undefined') MotionFrames.syncGlobalShelfBadge();
-  }
-
   const K = { x: 120, y: 120, z: 140, rx: 160, ry: 160, rz: 120, s: 170, o: 90, open: 110 };
   const C = { x: 17, y: 17, z: 20, rx: 18, ry: 18, rz: 15, s: 21, o: 19, open: 20 };
 
@@ -94,15 +79,12 @@ const FolioStage = (() => {
   function getMarkup() {
     const st = t().stage;
     const isFull = state.view === 'folio-room';
-    const meta1 = st.metaLine1
-      .replace('{ms}', MANUSCRIPTS.length)
-      .replace('{sch}', SCHOLARS.length);
 
     return `
       <section id="folio-stage-section" class="${mode === 'grid' ? 'grid' : ''}">
         <div id="stage"></div>
 
-        <!-- Top Floating Bar: Meta + Live Search + My Shelf -->
+        <!-- Top Floating Bar: Live Search -->
         <div id="stage-top">
           <div id="stage-search">
             <label id="sbox">
@@ -115,17 +97,6 @@ const FolioStage = (() => {
             </label>
             <div id="stage-res"></div>
           </div>
-        </div>
-
-        <div id="stage-meta">${meta1}<br>${st.metaLine2}</div>
-
-        <button id="shelfBtn" type="button">
-          <span class="t">${st.shelfBtn}</span>
-          <span class="n" id="shelfN">${shelf.size}</span>
-        </button>
-        <div id="shelfDrop">
-          <h4>${st.shelfTitle}</h4>
-          <div id="shelfList"></div>
         </div>
 
         <!-- Center Hero Typography with Inline Flipping Mini-Manuscript -->
@@ -177,7 +148,6 @@ const FolioStage = (() => {
           <div id="pN"></div>
           <div id="pB">
             <button type="button" class="pb dark" id="pRead">${st.readFolios}</button>
-            <button type="button" class="pb" id="pSave">${st.addToShelf}</button>
             <button type="button" class="pb" id="pFlip">${st.flipCover}</button>
           </div>
         </div>
@@ -472,35 +442,6 @@ const FolioStage = (() => {
     });
   }
 
-  function syncSave() {
-    const btn = qEl('pSave');
-    if (!btn) return;
-    const st = t().stage;
-    const on = focusB && shelf.has(focusB.ms.ms_id);
-    btn.textContent = on ? st.onShelf : st.addToShelf;
-    btn.classList.toggle('saved', !!on);
-  }
-
-  function renderShelf() {
-    const nEl = qEl('shelfN');
-    const listEl = qEl('shelfList');
-    if (!nEl || !listEl) return;
-    const st = t().stage;
-    nEl.textContent = shelf.size;
-    const items = [...shelf].map(id => BYI.find(b => b.ms.ms_id === id)).filter(Boolean);
-    listEl.innerHTML = items.length
-      ? items.map(b => `<i data-id="${escHtml(b.ms.ms_id)}" title="${escHtml(loc(b.ms, 'title'))}" style="background-image:url('${escHtml(b.cover)}');background-color:${b.bg}"></i>`).join('')
-      : `<div class="e">${st.shelfEmpty}</div>`;
-
-    listEl.querySelectorAll('i').forEach(x => {
-      x.onclick = () => {
-        qEl('shelfDrop')?.classList.remove('on');
-        const target = BYI.find(b => b.ms.ms_id === x.dataset.id);
-        if (target) openBook(target);
-      };
-    });
-  }
-
   function openBook(b) {
     if (!b || focusB === b) return;
     focusB = b;
@@ -520,7 +461,6 @@ const FolioStage = (() => {
     qEl('pRt').textContent = formatHijriCentury(m.hijri_century);
     qEl('pN').textContent = loc(m, 'codicology_notes');
 
-    syncSave();
     clearTimeout(b._ot);
     b._ot = setTimeout(() => {
       if (focusB === b) b.openT = 0.92;
@@ -771,7 +711,6 @@ const FolioStage = (() => {
     });
 
     window.addEventListener('pointerdown', e => {
-      if (!e.target.closest('#shelfDrop, #shelfBtn')) qEl('shelfDrop')?.classList.remove('on');
       if (!e.target.closest('#stage-search')) qEl('stage-res')?.classList.remove('on');
     });
 
@@ -807,7 +746,6 @@ const FolioStage = (() => {
     buildBooks();
     sizes();
     renderChips();
-    renderShelf();
 
     if (!resizeBound) {
       resizeBound = true;
@@ -846,56 +784,6 @@ const FolioStage = (() => {
       if (!focusB) return;
       focusB.openT = focusB.openT > 0.5 ? 0.12 : 0.92;
       showToast(focusB.openT > 0.5 ? t().stage.openedToast : t().stage.closedToast);
-    };
-
-    qEl('pSave').onclick = () => {
-      const b = focusB;
-      if (!b) return;
-      const id = b.ms.ms_id;
-      const st = t().stage;
-      if (shelf.has(id)) {
-        shelf.delete(id);
-        saveShelfStorage();
-        renderShelf();
-        syncSave();
-        showToast(st.removedToast);
-        return;
-      }
-      shelf.add(id);
-      saveShelfStorage();
-      syncSave();
-
-      const r = b.front.getBoundingClientRect();
-      const to = qEl('shelfBtn').querySelector('.n').getBoundingClientRect();
-      const f = document.createElement('div');
-      f.className = 'fly';
-      f.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;background-image:url('${b.cover}');background-color:${b.bg}`;
-      document.body.appendChild(f);
-
-      f.animate(
-        [
-          { transform: 'none', opacity: 1 },
-          { transform: `translate(${(to.left - r.left) * 0.55}px,${(to.top - r.top) * 0.4 - 80}px) scale(.45) rotate(-14deg)`, opacity: 1, offset: 0.55 },
-          { transform: `translate(${to.left - r.left + to.width / 2 - r.width * 0.04}px,${to.top - r.top}px) scale(.08) rotate(20deg)`, opacity: 0.4 }
-        ],
-        { duration: 850, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'forwards' }
-      );
-
-      setTimeout(() => {
-        f.remove();
-        renderShelf();
-        const sBtn = qEl('shelfBtn');
-        if (sBtn) {
-          sBtn.classList.add('bump');
-          setTimeout(() => sBtn.classList.remove('bump'), 380);
-        }
-        showToast(st.addedToast.replace('{t}', loc(b.ms, 'title')));
-      }, 860);
-    };
-
-    qEl('shelfBtn').onclick = e => {
-      e.stopPropagation();
-      qEl('shelfDrop')?.classList.toggle('on');
     };
 
     // Search
@@ -1009,7 +897,6 @@ const FolioStage = (() => {
     getMarkup,
     mount,
     destroy,
-    openByMsId,
-    getShelfCount: () => shelf.size
+    openByMsId
   };
 })();

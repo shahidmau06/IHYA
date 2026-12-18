@@ -1210,12 +1210,7 @@ const UI = {
       json: 'استيراد البيانات'
     },
     stage: {
-      metaLine1: '<b>{ms}</b> مخطوطاً مصوراً · <b>{sch}</b> عالماً',
-      metaLine2: 'خزانة ثلاثية الأبعاد تفاعلية',
       searchPh: 'ابحث في المخطوطات والعلماء (اضغط /)...',
-      shelfBtn: 'خزانتي',
-      shelfTitle: 'المخطوطات المحفوظة في خزانتك',
-      shelfEmpty: 'خزانتك فارغة — افتح أي مخطوط وأضفه هنا.',
       heroLine1: 'خزانة رقمية تُحيي',
       heroLine2Pre: 'تراث',
       heroLine2Post: 'علماء الهند المخطوط.',
@@ -1234,8 +1229,6 @@ const UI = {
       modeGrid: 'شبكة',
       readFolios: 'تصفح الصور والأوراق',
       flipCover: 'فتح / إغلاق الغلاف',
-      addToShelf: 'أضف لخزانتي',
-      onShelf: 'في خزانتك ✓',
       pagesLabel: 'ورقة',
       copyLabel: 'تاريخ النسخ',
       centuryLabel: 'القرن',
@@ -1539,12 +1532,7 @@ const UI = {
       json: 'Import Data'
     },
     stage: {
-      metaLine1: '<b>{ms}</b> digitized codices · <b>{sch}</b> Ulama',
-      metaLine2: 'Interactive 3D Manuscript Vault',
       searchPh: 'Search manuscripts & scholars (press /)...',
-      shelfBtn: 'My Shelf',
-      shelfTitle: 'Saved to your research shelf',
-      shelfEmpty: 'Nothing here yet — open a manuscript and add it.',
       heroLine1: 'One Archive for',
       heroLine2Pre: 'Every',
       heroLine2Post: 'Indian Manuscript.',
@@ -1563,8 +1551,6 @@ const UI = {
       modeGrid: 'Grid',
       readFolios: 'Open Folio Viewer',
       flipCover: 'Flip Cover',
-      addToShelf: 'Add to shelf',
-      onShelf: 'On your shelf ✓',
       pagesLabel: 'folios',
       copyLabel: 'copied',
       centuryLabel: 'century',
