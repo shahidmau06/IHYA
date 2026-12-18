@@ -165,8 +165,19 @@ function applyDirectionAndChrome() {
   document.getElementById('header-json-label').textContent = u.nav.json;
   document.getElementById('mobile-json-label').textContent = `${u.nav.json} (JSON)`;
   const hsLbl = document.getElementById('header-shelf-label');
-  if (hsLbl) hsLbl.textContent = u.stage.shelfBtn;
-  MotionFrames.syncGlobalShelfBadge();
+  if (hsLbl) hsLbl.textContent = u.cart?.bagBtn || u.stage.shelfBtn;
+  if (typeof ArchivalCart !== 'undefined') ArchivalCart.syncUI();
+  else MotionFrames.syncGlobalShelfBadge();
+
+  const backBtn = document.getElementById('header-back-btn');
+  if (backBtn) {
+    const canGoBack = navHistory.length > 0 || state.view !== 'home';
+    backBtn.classList.toggle('hidden', !canGoBack);
+    backBtn.classList.toggle('inline-flex', canGoBack);
+    const backLbl = state.lang === 'ar' ? 'العودة للصفحة السابقة' : 'Go back to previous page';
+    backBtn.setAttribute('aria-label', backLbl);
+    backBtn.setAttribute('title', backLbl);
+  }
 
   const navMap = {
     home: u.nav.home,
@@ -229,6 +240,9 @@ function applyDirectionAndChrome() {
   setText('footer-standards-desc', u.footer.standardsDesc);
   setText('footer-follow-label', u.footer.followLabel);
   setText('footer-top-btn', u.footer.topBtn);
+  setText('float-wa-tip', state.lang === 'ar' ? 'واتساب' : 'WhatsApp');
+  setText('float-tg-tip', state.lang === 'ar' ? 'تيليجرام' : 'Telegram');
+  setText('float-chat-text', state.lang === 'ar' ? 'تحدث معنا' : 'Chat with us');
   setText('footer-copyright', u.footer.copyright);
 
   // Modals
@@ -268,7 +282,28 @@ function toggleMobileMenu(force) {
   }
 }
 
+const navHistory = [];
+
+function backArrowSvg(cls = 'w-4 h-4') {
+  return `<svg viewBox="0 0 24 24" class="${cls} rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>`;
+}
+
 function navigate(view, id = null, options = {}) {
+  const isSameRoute =
+    view === state.view &&
+    (view !== 'manuscript-detail' || !id || id === state.activeMsId) &&
+    (view !== 'scholar-detail' || !id || id === state.activeScholarId);
+
+  if (!options.fromBack && !isSameRoute) {
+    navHistory.push({
+      view: state.view,
+      activeMsId: state.activeMsId,
+      activeScholarId: state.activeScholarId,
+      orderSelectedMsId: state.orderSelectedMsId
+    });
+    if (navHistory.length > 30) navHistory.shift();
+  }
+
   state.view = view;
   if (view === 'manuscript-detail' && id) {
     state.activeMsId = id;
@@ -286,6 +321,20 @@ function navigate(view, id = null, options = {}) {
     setTimeout(() => FolioStage.openByMsId(options.openMsId), 120);
   }
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goBack(fallbackView = 'home') {
+  const prev = navHistory.pop();
+  if (prev) {
+    state.activeMsId = prev.activeMsId;
+    state.activeScholarId = prev.activeScholarId;
+    state.orderSelectedMsId = prev.orderSelectedMsId;
+    navigate(prev.view, null, { fromBack: true });
+  } else if (state.view !== fallbackView) {
+    navigate(fallbackView, null, { fromBack: true });
+  } else if (state.view !== 'home') {
+    navigate('home', null, { fromBack: true });
+  }
 }
 
 function filterByRepository(repoId) {
@@ -340,7 +389,8 @@ function render() {
 
   app.innerHTML = html;
   refreshIcons();
-  MotionFrames.syncGlobalShelfBadge();
+  if (typeof ArchivalCart !== 'undefined') ArchivalCart.syncUI();
+  else MotionFrames.syncGlobalShelfBadge();
 
   if (state.view === 'home' || state.view === 'folio-room') {
     FolioStage.mount();
@@ -414,9 +464,9 @@ function renderHome() {
 
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-4 max-w-5xl mx-auto">
               ${GALLERY_PHOTOS.map((gp, idx) => `
-                <article class="motion-frame group overflow-hidden flex flex-col" data-reveal data-reveal-delay="${idx % 4}">
-                  <button type="button" onclick="openLightbox('${escHtml(gp.id)}')" class="relative aspect-[5/6] overflow-hidden bg-slate-900 block w-full text-start">
-                    <img src="${escHtml(gp.img)}" alt="${escHtml(loc(gp, 'title'))}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+                <article class="motion-frame gallery-folio-card group overflow-hidden flex flex-col" data-reveal data-reveal-delay="${idx}">
+                  <button type="button" onclick="openLightbox('${escHtml(gp.id)}')" class="gallery-folio-media relative aspect-[5/6] overflow-hidden bg-slate-900 block w-full text-start">
+                    <img src="${escHtml(gp.img)}" alt="${escHtml(loc(gp, 'title'))}" class="gallery-folio-img w-full h-full object-cover" loading="lazy" />
                     <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent opacity-80 group-hover:opacity-95 transition"></div>
                     <div class="absolute top-2.5 end-2.5 w-7 h-7 rounded-full bg-white/90 text-emeraldDeep flex items-center justify-center shadow opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition">
                       <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
@@ -428,10 +478,21 @@ function renderHome() {
                   </button>
                   <div class="p-3 sm:p-3.5 flex-1 flex flex-col justify-between gap-2">
                     <p class="text-[11px] sm:text-xs text-slateMuted leading-relaxed line-clamp-2">${escHtml(loc(gp, 'caption'))}</p>
-                    <button type="button" onclick="navigate('manuscript-detail', '${escHtml(gp.ms_id)}')" class="inline-flex items-center gap-1 text-[11px] sm:text-xs font-bold text-emeraldDeep hover:text-antiqueGold transition">
-                      <span>${t().ms.openDetails}</span>
-                      <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
-                    </button>
+                    <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1 border-t border-borderSubtle/70">
+                      <button type="button" onclick="navigate('manuscript-detail', '${escHtml(gp.ms_id)}')" class="inline-flex items-center gap-1 text-[11px] sm:text-xs font-bold text-emeraldDeep hover:text-antiqueGold transition">
+                        <span>${t().ms.openDetails}</span>
+                        <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+                      </button>
+                      <div class="flex items-center gap-1">
+                        <button type="button" onclick="ArchivalCart.openQuickView('${escHtml(gp.ms_id)}')" class="cart-quick-eye" title="${escHtml(t().cart.quickBuy)}" aria-label="${escHtml(t().cart.quickBuy)}">
+                          <i data-lucide="sliders-horizontal" class="w-3 h-3"></i>
+                        </button>
+                        <button type="button" data-cart-ms="${escHtml(gp.ms_id)}" onclick="ArchivalCart.addFromCard('${escHtml(gp.ms_id)}', this, '${escHtml(gp.img)}')" class="cart-card-btn">
+                          <i data-lucide="shopping-bag" class="w-3 h-3"></i>
+                          <span data-cart-label>${escHtml(t().cart.addShort)}</span>
+                        </button>
+                      </div>
+                    </div>
                   </div>
                 </article>
               `).join('')}
@@ -634,9 +695,13 @@ function renderManuscriptCard(m) {
           <i data-lucide="building-2" class="w-3.5 h-3.5 text-antiqueGold shrink-0"></i>
           <span class="truncate">${escHtml(loc(m, 'repository'))}</span>
         </span>
-        <div class="flex items-center gap-2 shrink-0">
-          <button type="button" onclick="navigate('folio-room', null, {openMsId:'${escHtml(m.ms_id)}'})" class="px-2.5 py-1 rounded-lg bg-white border border-borderSubtle hover:border-antiqueGold text-emeraldDeep font-semibold transition" title="3D">
-            3D
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="ArchivalCart.openQuickView('${escHtml(m.ms_id)}')" class="cart-quick-eye" title="${escHtml(t().cart.quickBuy)}" aria-label="${escHtml(t().cart.quickBuy)}">
+            <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+          </button>
+          <button type="button" data-cart-ms="${escHtml(m.ms_id)}" onclick="ArchivalCart.addFromCard('${escHtml(m.ms_id)}', this)" class="cart-card-btn">
+            <i data-lucide="shopping-bag" class="w-3 h-3"></i>
+            <span data-cart-label>${escHtml(t().cart.addShort)}</span>
           </button>
           <button onclick="navigate('manuscript-detail', '${escHtml(m.ms_id)}')" class="inline-flex items-center gap-1 font-bold text-emeraldDeep hover:text-antiqueGold transition">
             <span>${u.openDetails}</span>
@@ -913,8 +978,8 @@ function renderManuscriptDetail() {
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 fade-in space-y-8">
       <!-- Back Breadcrumb -->
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <button onclick="navigate('manuscripts')" class="inline-flex items-center gap-2 text-sm font-semibold text-emeraldDeep hover:text-antiqueGold transition">
-          <i data-lucide="arrow-right" class="w-4 h-4 rtl:rotate-0 ltr:rotate-180"></i>
+        <button onclick="goBack('manuscripts')" class="inline-flex items-center gap-2 text-sm font-semibold text-emeraldDeep hover:text-antiqueGold transition group">
+          ${backArrowSvg('w-4 h-4 transition-transform group-hover:-translate-x-0.5 rtl:group-hover:translate-x-0.5')}
           <span>${u.backToCatalog}</span>
         </button>
         <div class="flex items-center gap-2">
@@ -1408,8 +1473,8 @@ function renderScholarDetail() {
 
   return `
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 fade-in space-y-8">
-      <button onclick="navigate('scholars')" class="inline-flex items-center gap-2 text-sm font-semibold text-emeraldDeep hover:text-antiqueGold transition">
-        <i data-lucide="arrow-right" class="w-4 h-4 rtl:rotate-0 ltr:rotate-180"></i>
+      <button onclick="goBack('scholars')" class="inline-flex items-center gap-2 text-sm font-semibold text-emeraldDeep hover:text-antiqueGold transition group">
+        ${backArrowSvg('w-4 h-4 transition-transform group-hover:-translate-x-0.5 rtl:group-hover:translate-x-0.5')}
         <span>${u.backToList}</span>
       </button>
 
@@ -1983,8 +2048,10 @@ function openLightbox(gpId) {
 
 function openImageModal(src, title, caption = '', msId = null) {
   const modal = document.getElementById('lightbox-modal');
+  const card = document.getElementById('lb-card');
+  const img = document.getElementById('lb-img');
   if (!modal) return;
-  document.getElementById('lb-img').src = src;
+  if (img) img.src = src;
   document.getElementById('lb-title').textContent = title || '';
   document.getElementById('lb-caption').textContent = caption || '';
   const actionBtn = document.getElementById('lb-ms-btn');
@@ -2002,17 +2069,69 @@ function openImageModal(src, title, caption = '', msId = null) {
   }
   modal.classList.remove('hidden');
   refreshIcons();
+
+  const rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!rm && modal.animate) {
+    modal.getAnimations().forEach(a => a.cancel());
+    modal.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: 'ease-out', fill: 'both' });
+    if (card) {
+      card.getAnimations().forEach(a => a.cancel());
+      card.animate(
+        [
+          { opacity: 0, transform: 'perspective(1200px) translateY(26px) rotateX(8deg) scale(0.92)' },
+          { opacity: 1, transform: 'perspective(1200px) translateY(0) rotateX(0deg) scale(1)' }
+        ],
+        { duration: 460, easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'both' }
+      );
+    }
+    if (img) {
+      img.getAnimations().forEach(a => a.cancel());
+      img.animate(
+        [
+          { opacity: 0.4, transform: 'scale(1.06)', filter: 'blur(6px)' },
+          { opacity: 1, transform: 'scale(1)', filter: 'blur(0)' }
+        ],
+        { duration: 540, delay: 80, easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'both' }
+      );
+    }
+  }
 }
 
 function closeLightbox() {
-  document.getElementById('lightbox-modal')?.classList.add('hidden');
-  document.getElementById('lb-img')?.removeAttribute('src');
+  const modal = document.getElementById('lightbox-modal');
+  const card = document.getElementById('lb-card');
+  const img = document.getElementById('lb-img');
+  if (!modal || modal.classList.contains('hidden')) return;
+
+  const rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (rm || !modal.animate) {
+    modal.classList.add('hidden');
+    img?.removeAttribute('src');
+    return;
+  }
+  const fade = modal.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'ease-in', fill: 'forwards' });
+  if (card) {
+    card.animate(
+      [
+        { opacity: 1, transform: 'perspective(1200px) translateY(0) rotateX(0deg) scale(1)' },
+        { opacity: 0, transform: 'perspective(1200px) translateY(16px) rotateX(6deg) scale(0.95)' }
+      ],
+      { duration: 200, easing: 'ease-in', fill: 'forwards' }
+    );
+  }
+  fade.onfinish = () => {
+    modal.classList.add('hidden');
+    modal.getAnimations().forEach(a => a.cancel());
+    card?.getAnimations().forEach(a => a.cancel());
+    img?.removeAttribute('src');
+  };
 }
 
 // =========================================================================
 // 15. INITIALIZATION
 // =========================================================================
 function initApp() {
+  if (typeof ArchivalCart !== 'undefined') ArchivalCart.init();
   applyDirectionAndChrome();
   render();
 }

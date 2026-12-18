@@ -1499,6 +1499,29 @@ const UI = {
       rmSubmit: 'إرسال الطلب',
       rmSentToast: 'تم استلام طلبك البحثي بنجاح! سنتواصل معك عبر البريد الإلكتروني قريباً.',
       pdfSim: 'جاري تجهيز ملف المخطوط بصيغة PDF (وضع المعاينة التفاعلية).'
+    },
+    cart: {
+      bagBtn: 'سلة المخطوطات',
+      bagTitle: 'مختاراتك في السلة',
+      addShort: 'أضف للسلة',
+      addedShort: 'في السلة ✓',
+      quickBuy: 'اختر الباقة وأضف',
+      putInBag: 'أضف إلى السلة',
+      inBag: 'في السلة ✓',
+      chooseTier: 'اختر باقة النسخة',
+      tierHint: 'اختر الباقة المناسبة ثم أضفها إلى سلة الطلبات.',
+      codicologySummary: 'المواصفات الكوديكولوجية',
+      coverView: 'صورة الغلاف',
+      folioView: 'ورقة داخلية',
+      empty: 'سلتك فارغة حالياً — أضف أي مخطوط من البطاقات أو المعرض.',
+      subtotal: 'المجموع التقديري',
+      remove: 'إزالة',
+      inspect: 'تصفح المخطوط',
+      checkout: 'إتمام الطلب الآن',
+      open3dRoom: 'عرض في القاعة 3D',
+      addedToast: 'تمت إضافة «{t}» إلى السلة.',
+      removedToast: 'تمت إزالة المخطوط من السلة.',
+      tagNote: 'يدعم طلبك أعمال الرقمنة والصيانة والحفظ العلمي.'
     }
   },
   en: {
@@ -1805,6 +1828,29 @@ const UI = {
       rmSubmit: 'Submit Request',
       rmSentToast: 'Digital copy request received! We will respond via email shortly.',
       pdfSim: 'Preparing manuscript PDF file (interactive preview mode).'
+    },
+    cart: {
+      bagBtn: 'Your Cart',
+      bagTitle: 'Your Archival Picks',
+      addShort: 'Add to Cart',
+      addedShort: 'In Cart ✓',
+      quickBuy: 'Quick Order',
+      putInBag: 'Put in Cart',
+      inBag: 'In Your Cart ✓',
+      chooseTier: 'Select Edition Tier',
+      tierHint: 'Choose a reproduction edition to add to your cart.',
+      codicologySummary: 'Codicology & Provenance',
+      coverView: 'Cover Plate',
+      folioView: 'Sample Folio',
+      empty: 'Your archival cart is empty — add any manuscript from the gallery or catalog.',
+      subtotal: 'Estimated Subtotal',
+      remove: 'Remove',
+      inspect: 'Inspect Codex',
+      checkout: 'Proceed to Order',
+      open3dRoom: 'View in 3D Room',
+      addedToast: '“{t}” added to your cart.',
+      removedToast: 'Removed from your cart.',
+      tagNote: 'Every acquisition directly supports manuscript preservation.'
     }
   }
 };

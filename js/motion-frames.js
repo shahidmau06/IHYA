@@ -20,6 +20,10 @@ const MotionFrames = (() => {
   }
 
   function syncGlobalShelfBadge() {
+    if (typeof ArchivalCart !== 'undefined') {
+      ArchivalCart.syncUI();
+      return;
+    }
     const count = getShelfIds().length;
     const badge = document.getElementById('header-shelf-count');
     if (badge) badge.textContent = String(count);
@@ -66,12 +70,17 @@ const MotionFrames = (() => {
             if (!entry.isIntersecting) return;
             const el = entry.target;
             const idx = parseInt(el.dataset.revealDelay || '0', 10);
-            el.style.transitionDelay = `${Math.min(idx, 8) * 55}ms`;
+            const delayMs = Math.min(idx, 10) * 65;
+            el.style.transitionDelay = `${delayMs}ms`;
+            el.style.animationDelay = `${delayMs}ms`;
             el.classList.add('is-revealed');
+            setTimeout(() => {
+              el.style.transitionDelay = '';
+            }, delayMs + 750);
             observer.unobserve(el);
           });
         },
-        { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+        { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
       );
       reveals.forEach((el, i) => {
         if (!el.dataset.revealDelay) el.dataset.revealDelay = String(i % 6);
