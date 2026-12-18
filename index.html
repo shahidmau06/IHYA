@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>دار إحياء تراث علماء الهند | Institute for Ihya of Indian Ulama Heritage</title>
+  <link rel="icon" type="image/jpeg" href="assets/logo-ihya.jpg" />
 
   <!-- Google Fonts: Amiri & Noto Naskh Arabic for Arabic Heritage, Playfair Display & Inter for English -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -33,7 +34,7 @@
             slateMuted: '#526071'
           },
           fontFamily: {
-            arabicBody: ['"Noto Naskh Arabic"', 'Amiri', 'serif'],
+            arabicBody: ['Amiri', '"Noto Naskh Arabic"', 'serif'],
             arabicHeading: ['Amiri', '"Noto Naskh Arabic"', 'serif'],
             latinBody: ['Inter', 'sans-serif'],
             latinHeading: ['"Playfair Display"', 'Georgia', 'serif']
@@ -53,53 +54,48 @@
   <!-- ===================================================================== -->
   <header class="sticky top-0 z-40 bg-ivoryBg/95 backdrop-blur-md border-b border-borderSubtle shadow-sm">
     <div class="max-w-[1400px] mx-auto px-3 sm:px-5">
-      <div class="flex items-center justify-between h-20 gap-2">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-2">
         <!-- Brand Logo & Bilingual Title -->
-        <button onclick="navigate('home')" class="flex items-center gap-2.5 text-start group focus:outline-none shrink-0">
-          <div class="w-10 h-10 rounded-xl bg-emeraldDeep text-antiqueGoldLight flex items-center justify-center shadow-sm border border-antiqueGold/50 shrink-0 group-hover:scale-105 transition">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 2L4 7v10l8 5 8-5V7l-8-5z" opacity="0.35"></path>
-              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-              <path d="M9 7h6M9 11h6"></path>
-            </svg>
+        <button onclick="navigate('home')" class="flex items-center gap-2 sm:gap-3 text-start group focus:outline-none min-w-0 flex-1 xl:flex-initial xl:shrink">
+          <div class="ihya-logo-badge w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-ivoryBg overflow-hidden flex items-center justify-center shadow-sm border border-antiqueGold/65 shrink-0 p-0.5">
+            <img src="assets/logo-ihya.jpg" alt="دار إحياء تراث علماء الهند" class="ihya-logo-img w-full h-full object-contain rounded-xl" />
           </div>
-          <div class="leading-tight whitespace-nowrap">
-            <div id="brand-title" class="font-heading text-sm sm:text-base font-bold text-emeraldDeep">دار إحياء تراث علماء الهند</div>
-            <div id="brand-subtitle" class="text-[10px] sm:text-[11px] text-slateMuted font-medium">Institute for Ihya of Indian Ulama Heritage</div>
+          <div class="leading-tight min-w-0">
+            <div id="brand-title" class="font-heading text-sm sm:text-base font-bold text-emeraldDeep truncate">دار إحياء تراث علماء الهند</div>
+            <div id="brand-subtitle" class="text-[9.5px] sm:text-[11px] text-slateMuted font-medium truncate">Institute for Ihya of Indian Ulama Heritage</div>
           </div>
         </button>
 
-        <!-- Desktop Navigation Tabs -->
-        <nav class="hidden xl:flex items-center gap-0.5" id="desktop-nav">
-          <button data-nav="home" onclick="navigate('home')" class="nav-btn px-2 py-1.5 rounded-lg text-xs font-medium transition"></button>
-          <button data-nav="folio-room" onclick="navigate('folio-room')" class="nav-btn px-2 py-1.5 rounded-lg text-xs font-medium transition"></button>
-          <button data-nav="manuscripts" onclick="navigate('manuscripts')" class="nav-btn px-2 py-1.5 rounded-lg text-xs font-medium transition"></button>
-          <button data-nav="scholars" onclick="navigate('scholars')" class="nav-btn px-2 py-1.5 rounded-lg text-xs font-medium transition"></button>
-          <button data-nav="repositories" onclick="navigate('repositories')" class="nav-btn px-2 py-1.5 rounded-lg text-xs font-medium transition"></button>
-          <button data-nav="about" onclick="navigate('about')" class="nav-btn px-2 py-1.5 rounded-lg text-xs font-medium transition"></button>
-          <button data-nav="order" onclick="navigate('order')" class="nav-btn px-2 py-1.5 rounded-lg text-xs font-medium transition"></button>
+        <!-- Desktop Navigation Tabs (Framed Dock) -->
+        <nav class="hidden xl:flex items-center shrink-0 nav-3d-dock" id="desktop-nav">
+          <button data-nav="home" onclick="navigate('home')" class="nav-btn nav-3d-btn"></button>
+          <button data-nav="folio-room" onclick="navigate('folio-room')" class="nav-btn nav-3d-btn"></button>
+          <button data-nav="manuscripts" onclick="navigate('manuscripts')" class="nav-btn nav-3d-btn"></button>
+          <button data-nav="scholars" onclick="navigate('scholars')" class="nav-btn nav-3d-btn"></button>
+          <button data-nav="repositories" onclick="navigate('repositories')" class="nav-btn nav-3d-btn"></button>
+          <button data-nav="about" onclick="navigate('about')" class="nav-btn nav-3d-btn"></button>
+          <button data-nav="order" onclick="navigate('order')" class="nav-btn nav-3d-btn"></button>
         </nav>
 
         <!-- Right Controls: Saved Shelf + JSON Bridge + Bilingual Toggle + Mobile Menu -->
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button onclick="navigate('folio-room')" id="header-shelf-btn" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-antiqueGold/45 bg-white/90 hover:bg-parchment text-emeraldDeep text-xs font-semibold transition" title="3D Shelf / خزانتي">
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button onclick="navigate('folio-room')" id="header-shelf-btn" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl nav-3d-btn nav-3d-parchment text-emeraldDeep text-xs font-semibold" title="3D Shelf / خزانتي">
             <i data-lucide="bookmark" class="w-3.5 h-3.5 text-antiqueGold"></i>
             <span id="header-shelf-label" class="hidden 2xl:inline">خزانتي</span>
             <span id="header-shelf-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-emeraldDeep text-antiqueGoldLight text-[11px] font-bold">0</span>
           </button>
 
-          <button onclick="openJsonModal()" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-borderSubtle bg-parchment/80 hover:bg-parchment text-emeraldDeep text-xs font-semibold transition" title="Import / Export Data (JSON)">
+          <button onclick="openJsonModal()" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl nav-3d-btn nav-3d-parchment text-emeraldDeep text-xs font-semibold" title="Import / Export Data (JSON)">
             <i data-lucide="database" class="w-4 h-4 text-antiqueGold"></i>
             <span id="header-json-label" class="hidden 2xl:inline">استيراد البيانات</span>
           </button>
 
-          <button onclick="toggleLanguage()" id="lang-toggle-btn" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-emeraldDeep hover:bg-emeraldForest text-white text-xs font-semibold shadow-sm transition">
-            <i data-lucide="languages" class="w-4 h-4 text-antiqueGoldLight"></i>
+          <button onclick="toggleLanguage()" id="lang-toggle-btn" class="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl nav-3d-btn is-active text-white text-[11px] sm:text-xs font-semibold">
+            <i data-lucide="languages" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-antiqueGoldLight"></i>
             <span id="lang-toggle-label">English</span>
           </button>
 
-          <button onclick="toggleMobileMenu()" class="xl:hidden p-2 rounded-xl border border-borderSubtle bg-white text-emeraldDeep hover:bg-parchment transition" aria-label="Toggle Menu">
+          <button onclick="toggleMobileMenu()" class="xl:hidden p-1.5 sm:p-2 rounded-xl border border-borderSubtle bg-white text-emeraldDeep hover:bg-parchment transition" aria-label="Toggle Menu">
             <i data-lucide="menu" class="w-5 h-5"></i>
           </button>
         </div>
@@ -130,86 +126,115 @@
   <!-- ===================================================================== -->
   <!-- STANDARD INSTITUTIONAL HERITAGE FOOTER                                -->
   <!-- ===================================================================== -->
-  <footer class="portal-footer text-ivoryBg mt-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-8">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 pb-10">
+  <footer class="portal-footer text-slateDeep mt-10 sm:mt-16">
+    <div class="portal-footer-top-trim" aria-hidden="true"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-6 sm:pb-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-5 sm:gap-6 pb-8 sm:pb-10">
         <!-- Column 1: Brand & Mission -->
-        <div class="lg:col-span-4 space-y-4">
-          <div class="flex items-center gap-3">
-            <div class="w-11 h-11 rounded-xl bg-white/10 border border-antiqueGold/60 text-antiqueGoldLight flex items-center justify-center shrink-0">
-              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-                <path d="M9 7h6M9 11h6"></path>
-              </svg>
+        <div class="lg:col-span-4 footer-editorial-frame tint-emerald p-6 space-y-4">
+          <div class="flex items-center gap-3.5">
+            <div class="ihya-logo-badge w-20 h-20 rounded-2xl bg-ivoryBg border-2 border-antiqueGold/75 overflow-hidden flex items-center justify-center shrink-0 shadow-sm p-1">
+              <img src="assets/logo-ihya.jpg" alt="Institute for Ihya of Indian Ulama Heritage" class="ihya-logo-img w-full h-full object-contain rounded-xl" />
             </div>
             <div>
-              <h3 id="footer-brand-title" class="font-heading text-xl sm:text-2xl font-bold text-white">دار إحياء تراث علماء الهند</h3>
-              <div class="text-[11px] text-antiqueGoldLight/90 font-medium">Institute for Ihya of Indian Ulama Heritage</div>
+              <h3 id="footer-brand-title" class="font-heading text-xl sm:text-2xl font-bold text-emeraldDeep">دار إحياء تراث علماء الهند</h3>
+              <div class="text-[11px] text-antiqueGold font-semibold">Institute for Ihya of Indian Ulama Heritage</div>
             </div>
           </div>
-          <p id="footer-brand-desc" class="text-sm text-ivoryBg/80 leading-relaxed"></p>
-          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-antiqueGold/40 text-xs text-antiqueGoldLight font-semibold">
-            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+          <p id="footer-brand-desc" class="text-sm text-slateMuted leading-relaxed"></p>
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-xs text-emeraldDeep font-semibold">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emeraldForest"></i>
             <span id="footer-seal-label">أرشيف رقمي موثق للتراث الإسلامي الهندي</span>
           </div>
         </div>
 
         <!-- Column 2: Portal Navigation -->
-        <div class="lg:col-span-3">
-          <h4 id="footer-links-title" class="text-xs uppercase tracking-wider text-antiqueGoldLight font-bold mb-4">أقسام البوابة</h4>
-          <ul class="space-y-2.5 text-sm text-ivoryBg/80">
-            <li><button onclick="navigate('home')" class="hover:text-antiqueGoldLight transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-antiqueGold"></span><span id="footer-link-home">الرئيسية</span></button></li>
-            <li><button onclick="navigate('folio-room')" class="hover:text-antiqueGoldLight transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-antiqueGold"></span><span id="footer-link-room">القاعة التفاعلية 3D</span></button></li>
-            <li><button onclick="navigate('manuscripts')" class="hover:text-antiqueGoldLight transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-antiqueGold"></span><span id="footer-link-ms">فهرس المخطوطات</span></button></li>
-            <li><button onclick="navigate('scholars')" class="hover:text-antiqueGoldLight transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-antiqueGold"></span><span id="footer-link-sch">تراجم العلماء</span></button></li>
-            <li><button onclick="navigate('repositories')" class="hover:text-antiqueGoldLight transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-antiqueGold"></span><span id="footer-link-rep">خزائن المخطوطات</span></button></li>
-            <li><button onclick="navigate('about')" class="hover:text-antiqueGoldLight transition flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-antiqueGold"></span><span id="footer-link-about">عن الدار</span></button></li>
+        <div class="lg:col-span-3 footer-editorial-frame tint-gold p-6">
+          <h4 id="footer-links-title" class="footer-section-heading font-heading text-base sm:text-lg text-antiqueGold font-bold mb-4">أقسام البوابة</h4>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-emeraldDeep font-medium">
+            <li><button onclick="navigate('home')" class="footer-editorial-link w-full justify-start inline-flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-antiqueGold shrink-0"></span><span id="footer-link-home">الرئيسية</span></button></li>
+            <li><button onclick="navigate('folio-room')" class="footer-editorial-link w-full justify-start inline-flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-antiqueGold shrink-0"></span><span id="footer-link-room">القاعة التفاعلية 3D</span></button></li>
+            <li><button onclick="navigate('manuscripts')" class="footer-editorial-link w-full justify-start inline-flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-antiqueGold shrink-0"></span><span id="footer-link-ms">فهرس المخطوطات</span></button></li>
+            <li><button onclick="navigate('scholars')" class="footer-editorial-link w-full justify-start inline-flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-antiqueGold shrink-0"></span><span id="footer-link-sch">تراجم العلماء</span></button></li>
+            <li><button onclick="navigate('repositories')" class="footer-editorial-link w-full justify-start inline-flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-antiqueGold shrink-0"></span><span id="footer-link-rep">خزائن المخطوطات</span></button></li>
+            <li><button onclick="navigate('about')" class="footer-editorial-link w-full justify-start inline-flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-antiqueGold shrink-0"></span><span id="footer-link-about">عن الدار</span></button></li>
           </ul>
         </div>
 
         <!-- Column 3: Services & Key Libraries -->
-        <div class="lg:col-span-2">
-          <h4 id="footer-services-title" class="text-xs uppercase tracking-wider text-antiqueGoldLight font-bold mb-4">خدمات الأرشيف</h4>
-          <ul class="space-y-2.5 text-sm text-ivoryBg/80">
-            <li><button onclick="navigate('order')" class="hover:text-antiqueGoldLight transition" id="footer-link-order">اطلب مخطوطاً</button></li>
-            <li><button onclick="openJsonModal()" class="hover:text-antiqueGoldLight transition" id="footer-link-json">جسر بيانات Excel / JSON</button></li>
-            <li><button onclick="filterByRepository('REP-001')" class="hover:text-antiqueGoldLight transition" id="footer-link-rampur">مكتبة رضا، رامبور</button></li>
-            <li><button onclick="filterByRepository('REP-002')" class="hover:text-antiqueGoldLight transition" id="footer-link-khuda">مكتبة خدا بخش، بتنة</button></li>
-            <li><button onclick="filterByRepository('REP-003')" class="hover:text-antiqueGoldLight transition" id="footer-link-salar">متحف سالار جنك</button></li>
+        <div class="lg:col-span-2 footer-editorial-frame tint-sage p-6">
+          <h4 id="footer-services-title" class="footer-section-heading font-heading text-base sm:text-lg text-antiqueGold font-bold mb-4">خدمات الأرشيف</h4>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-emeraldDeep font-medium">
+            <li><button onclick="navigate('order')" class="footer-editorial-link w-full text-start" id="footer-link-order">اطلب مخطوطاً</button></li>
+            <li><button onclick="openJsonModal()" class="footer-editorial-link w-full text-start" id="footer-link-json">جسر بيانات Excel / JSON</button></li>
+            <li><button onclick="filterByRepository('REP-001')" class="footer-editorial-link w-full text-start" id="footer-link-rampur">مكتبة رضا، رامبور</button></li>
+            <li><button onclick="filterByRepository('REP-002')" class="footer-editorial-link w-full text-start" id="footer-link-khuda">مكتبة خدا بخش، بتنة</button></li>
+            <li><button onclick="filterByRepository('REP-003')" class="footer-editorial-link w-full text-start" id="footer-link-salar">متحف سالار جنك</button></li>
           </ul>
         </div>
 
         <!-- Column 4: Standards, Contact & Top Button -->
-        <div class="lg:col-span-3 space-y-4">
-          <h4 id="footer-standards-title" class="text-xs uppercase tracking-wider text-antiqueGoldLight font-bold">المعايير العلمية والتواصل</h4>
-          <p id="footer-standards-desc" class="text-xs sm:text-sm text-ivoryBg/75 leading-relaxed"></p>
+        <div class="lg:col-span-3 footer-editorial-frame tint-gold p-6 space-y-4">
+          <h4 id="footer-standards-title" class="footer-section-heading font-heading text-base sm:text-lg text-antiqueGold font-bold">المعايير العلمية والتواصل</h4>
+          <p id="footer-standards-desc" class="text-xs sm:text-sm text-slateMuted leading-relaxed"></p>
           <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-1 rounded-md bg-white/10 border border-white/15 text-[11px] font-mono text-antiqueGoldLight">Dublin Core</span>
-            <span class="px-2.5 py-1 rounded-md bg-white/10 border border-white/15 text-[11px] font-mono text-antiqueGoldLight">TEI-MS</span>
-            <span class="px-2.5 py-1 rounded-md bg-white/10 border border-white/15 text-[11px] font-mono text-antiqueGoldLight">1–14 AH</span>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-[11px] font-mono text-emeraldDeep font-semibold">Dublin Core</span>
+            <span class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-[11px] font-mono text-amber-900 font-semibold">TEI-MS</span>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-[11px] font-mono text-emeraldDeep font-semibold">1–14 AH</span>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/10 text-xs text-antiqueGoldLight border border-white/15">
-              <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+            <div class="footer-editorial-chip inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs text-emeraldDeep font-medium">
+              <i data-lucide="mail" class="w-3.5 h-3.5 text-antiqueGold"></i>
               <span dir="ltr">archive@ihya-indianulama.org</span>
             </div>
-            <button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-antiqueGold hover:bg-antiqueGoldLight text-white text-xs font-semibold transition">
-              <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+            <button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-antiqueGold hover:bg-emeraldDeep text-white text-xs font-semibold shadow-xs transition">
+              <i data-lucide="arrow-up" class="w-3.5 h-3.5 text-white"></i>
               <span id="footer-top-btn">للأعلى</span>
             </button>
+          </div>
+
+          <!-- 3D Social Media Icons: Instagram, Facebook, YouTube -->
+          <div class="pt-3 border-t border-antiqueGold/25">
+            <div id="footer-follow-label" class="text-[11px] font-bold text-slateMuted mb-2.5">تواصل معنا عبر المنصات:</div>
+            <div class="social-3d-row" aria-label="Social media links">
+              <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" class="social-3d-btn social-ig">
+                <span class="social-3d-face">
+                  <svg viewBox="0 0 24 24" class="social-3d-svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"></rect>
+                    <circle cx="12" cy="12" r="4.2"></circle>
+                    <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"></circle>
+                  </svg>
+                </span>
+              </a>
+
+              <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" class="social-3d-btn social-fb">
+                <span class="social-3d-face">
+                  <svg viewBox="0 0 24 24" class="social-3d-svg" fill="currentColor" aria-hidden="true">
+                    <path d="M14.2 20.5v-7.7h2.6l.4-3h-3V7.9c0-.9.2-1.5 1.5-1.5h1.6V3.7c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8.5v3h2.6v7.7h3.1z"></path>
+                  </svg>
+                </span>
+              </a>
+
+              <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube" class="social-3d-btn social-yt">
+                <span class="social-3d-face">
+                  <svg viewBox="0 0 24 24" class="social-3d-svg" fill="currentColor" aria-hidden="true">
+                    <path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5A2.7 2.7 0 0 0 2.4 7.2 28.4 28.4 0 0 0 2 12a28.4 28.4 0 0 0 .4 4.8 2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9A28.4 28.4 0 0 0 22 12a28.4 28.4 0 0 0-.4-4.8zM10 15.2V8.8l5.4 3.2L10 15.2z"></path>
+                  </svg>
+                </span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="portal-footer-rule mb-6"></div>
+      <div class="portal-footer-rule mb-5"></div>
 
-      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-ivoryBg/70">
-        <div id="footer-copyright">© 2026 دار إحياء تراث علماء الهند — جميع الحقوق محفوظة.</div>
+      <div class="footer-editorial-bar px-5 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slateMuted">
+        <div id="footer-copyright" class="font-medium text-emeraldDeep">© 2026 دار إحياء تراث علماء الهند — جميع الحقوق محفوظة.</div>
         <div class="flex items-center gap-3">
-          <button type="button" onclick="toggleLanguage()" class="hover:text-antiqueGoldLight transition font-semibold" id="footer-lang-btn">English / العربية</button>
+          <button type="button" onclick="toggleLanguage()" class="footer-editorial-chip px-3 py-1 rounded-lg text-emeraldDeep hover:text-antiqueGold transition font-semibold" id="footer-lang-btn">English / العربية</button>
           <span>•</span>
-          <span dir="ltr">Institute for Ihya of Indian Ulama Heritage</span>
+          <span dir="ltr" class="font-medium">Institute for Ihya of Indian Ulama Heritage</span>
         </div>
       </div>
     </div>
@@ -218,19 +243,19 @@
   <!-- ===================================================================== -->
   <!-- MODAL 1: JSON DATA MANAGER (EXCEL / JSON BRIDGE)                      -->
   <!-- ===================================================================== -->
-  <div id="json-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl border border-borderSubtle max-w-2xl w-full shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
-      <div class="bg-emeraldDeep text-white px-6 py-4 flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <i data-lucide="database" class="w-5 h-5 text-antiqueGoldLight"></i>
-          <h3 id="jm-title" class="font-heading text-xl font-bold">جسر بيانات Excel / JSON</h3>
+  <div id="json-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
+    <div class="bg-white rounded-2xl border border-borderSubtle max-w-2xl w-full shadow-2xl overflow-hidden max-h-[92dvh] flex flex-col">
+      <div class="bg-emeraldDeep text-white px-4 py-3 sm:px-6 sm:py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2 min-w-0">
+          <i data-lucide="database" class="w-5 h-5 text-antiqueGoldLight shrink-0"></i>
+          <h3 id="jm-title" class="font-heading text-lg sm:text-xl font-bold truncate">جسر بيانات Excel / JSON</h3>
         </div>
-        <button onclick="closeJsonModal()" class="p-1.5 rounded-lg hover:bg-white/10 transition" aria-label="Close">
+        <button onclick="closeJsonModal()" class="p-1.5 rounded-lg hover:bg-white/10 transition shrink-0" aria-label="Close">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
-      <div class="p-6 overflow-y-auto space-y-5">
+      <div class="p-4 sm:p-6 overflow-y-auto space-y-4 sm:space-y-5">
         <p id="jm-desc" class="text-sm text-slateMuted leading-relaxed"></p>
 
         <div class="bg-parchment/70 rounded-xl border border-borderSubtle p-4 space-y-3">
@@ -277,19 +302,19 @@
   <!-- ===================================================================== -->
   <!-- MODAL 2: REQUEST DIGITAL COPY (FOR RESTRICTED MANUSCRIPTS)            -->
   <!-- ===================================================================== -->
-  <div id="request-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl border border-borderSubtle max-w-lg w-full shadow-2xl overflow-hidden">
-      <div class="bg-emeraldDeep text-white px-6 py-4 flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <i data-lucide="mail" class="w-5 h-5 text-antiqueGoldLight"></i>
-          <h3 id="rm-title" class="font-heading text-xl font-bold"></h3>
+  <div id="request-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
+    <div class="bg-white rounded-2xl border border-borderSubtle max-w-lg w-full max-h-[92dvh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="bg-emeraldDeep text-white px-4 py-3 sm:px-6 sm:py-4 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <i data-lucide="mail" class="w-5 h-5 text-antiqueGoldLight shrink-0"></i>
+          <h3 id="rm-title" class="font-heading text-lg sm:text-xl font-bold truncate"></h3>
         </div>
-        <button onclick="closeRequestModal()" class="p-1.5 rounded-lg hover:bg-white/10 transition" aria-label="Close">
+        <button onclick="closeRequestModal()" class="p-1.5 rounded-lg hover:bg-white/10 transition shrink-0" aria-label="Close">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
-      <form onsubmit="submitCopyRequest(event)" class="p-6 space-y-4">
+      <form onsubmit="submitCopyRequest(event)" class="p-4 sm:p-6 space-y-4 overflow-y-auto">
         <div class="bg-parchment/80 px-3.5 py-2.5 rounded-xl border border-antiqueGold/40 text-xs">
           <span id="rm-ms-prefix" class="text-slateMuted"></span>
           <strong id="rm-ms-name" class="text-emeraldDeep ms-1"></strong>
@@ -323,18 +348,18 @@
   <!-- ===================================================================== -->
   <!-- MODAL 3: ARCHIVAL MANUSCRIPT PHOTO LIGHTBOX                           -->
   <!-- ===================================================================== -->
-  <div id="lightbox-modal" onclick="if(event.target===this) closeLightbox()" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-ivoryBg rounded-2xl border-2 border-antiqueGold/60 max-w-3xl w-full max-h-[92vh] overflow-hidden shadow-2xl flex flex-col">
-      <div class="bg-emeraldDeep text-white px-5 py-3.5 flex items-center justify-between gap-3">
-        <h3 id="lb-title" class="font-heading text-lg font-bold truncate"></h3>
-        <button onclick="closeLightbox()" class="p-1.5 rounded-lg hover:bg-white/10 transition" aria-label="Close">
+  <div id="lightbox-modal" onclick="if(event.target===this) closeLightbox()" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
+    <div class="bg-ivoryBg rounded-2xl border-2 border-antiqueGold/60 max-w-3xl w-full max-h-[92dvh] overflow-hidden shadow-2xl flex flex-col">
+      <div class="bg-emeraldDeep text-white px-4 py-3 sm:px-5 sm:py-3.5 flex items-center justify-between gap-3">
+        <h3 id="lb-title" class="font-heading text-base sm:text-lg font-bold truncate"></h3>
+        <button onclick="closeLightbox()" class="p-1.5 rounded-lg hover:bg-white/10 transition shrink-0" aria-label="Close">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
-      <div class="p-4 bg-slate-950 flex-1 overflow-auto flex items-center justify-center">
-        <img id="lb-img" src="" alt="" class="max-h-[65vh] w-auto rounded-lg shadow-2xl border border-antiqueGold/30" />
+      <div class="p-2.5 sm:p-4 bg-slate-950 flex-1 overflow-auto flex items-center justify-center">
+        <img id="lb-img" alt="" class="max-h-[60dvh] sm:max-h-[65vh] w-auto rounded-lg shadow-2xl border border-antiqueGold/30" />
       </div>
-      <div class="px-5 py-3.5 bg-parchment/80 border-t border-borderSubtle flex flex-wrap items-center justify-between gap-3">
+      <div class="px-4 py-3 sm:px-5 sm:py-3.5 bg-parchment/80 border-t border-borderSubtle flex flex-wrap items-center justify-between gap-3">
         <p id="lb-caption" class="text-xs text-slateDeep leading-relaxed"></p>
         <button id="lb-ms-btn" type="button" class="hidden shrink-0 px-4 py-2 rounded-xl bg-emeraldDeep hover:bg-emeraldForest text-white text-xs font-semibold transition"></button>
       </div>
@@ -344,7 +369,7 @@
   <!-- ===================================================================== -->
   <!-- TOAST NOTIFICATION BAR                                                -->
   <!-- ===================================================================== -->
-  <div id="toast" class="fixed bottom-6 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 z-[100] hidden items-center gap-2.5 px-5 py-3 rounded-xl bg-emeraldDeep text-white text-xs sm:text-sm font-semibold shadow-xl border border-antiqueGold/60">
+  <div id="toast" class="fixed bottom-4 sm:bottom-6 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 z-[100] hidden items-center gap-2.5 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-emeraldDeep text-white text-xs sm:text-sm font-semibold shadow-xl border border-antiqueGold/60 max-w-[calc(100vw-2rem)]">
     <i data-lucide="check-circle-2" class="w-4 h-4 text-antiqueGoldLight shrink-0"></i>
     <span id="toast-message"></span>
   </div>
@@ -356,6 +381,7 @@
   <script src="js/catalog-shelf.js"></script>
   <script src="js/repositories-oasis.js"></script>
   <script src="js/scholars-marquee.js"></script>
+  <script src="js/scholars-casebook.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

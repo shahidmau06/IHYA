@@ -79,11 +79,15 @@ const MotionFrames = (() => {
       });
     }
 
-    // Bind 3D pointer tilt & golden lantern highlight on every .motion-frame
+    // Bind 3D pointer tilt & golden lantern highlight on every .motion-frame and .sch-3d-frame
     if (reduce?.matches) return;
-    document.querySelectorAll('.motion-frame').forEach(frame => {
+    document.querySelectorAll('.motion-frame, .sch-3d-frame').forEach(frame => {
       if (frame.dataset.mfBound) return;
       frame.dataset.mfBound = '1';
+      const isCaseFrame = frame.classList.contains('sch-3d-frame');
+      const persp = isCaseFrame ? 1100 : 900;
+      const lift = isCaseFrame ? -5 : -4;
+      const maxTilt = isCaseFrame ? 7.2 : 5.2;
 
       frame.addEventListener('pointermove', e => {
         if (e.pointerType && e.pointerType !== 'mouse') return;
@@ -93,12 +97,12 @@ const MotionFrames = (() => {
         const y = e.clientY - r.top;
         const nx = (x / r.width) - 0.5;
         const ny = (y / r.height) - 0.5;
-        const rx = (-ny * 5.2).toFixed(2);
-        const ry = (nx * 5.2).toFixed(2);
+        const rx = (-ny * maxTilt).toFixed(2);
+        const ry = (nx * maxTilt).toFixed(2);
         frame.style.setProperty('--fx', `${x.toFixed(1)}px`);
         frame.style.setProperty('--fy', `${y.toFixed(1)}px`);
         frame.style.setProperty('--mf-glow', '1');
-        frame.style.transform = `perspective(900px) translateY(-4px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+        frame.style.transform = `perspective(${persp}px) translateY(${lift}px) rotateX(${rx}deg) rotateY(${ry}deg)`;
       });
 
       frame.addEventListener('pointerleave', () => {

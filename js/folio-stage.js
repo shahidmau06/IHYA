@@ -291,13 +291,13 @@ const FolioStage = (() => {
 
       if (focusB) {
         if (b === focusB) {
-          const fs = MOB ? Math.min(1.15, (H * 0.30) / BH) : Math.min(1.52, (H * 0.54) / BH);
+          const fs = MOB ? Math.min(1.04, (H * 0.27) / BH) : Math.min(1.52, (H * 0.54) / BH);
           const fx = MOB
-            ? W / 2 + BW * fs * 0.28
+            ? W / 2 + BW * fs * 0.24
             : Math.max(BW * fs * 1.45 + 24, W * 0.51 - (BW * fs) / 2 - 24);
           Object.assign(tg, {
             x: fx,
-            y: MOB ? H * 0.32 : H * 0.5,
+            y: MOB ? H * 0.29 : H * 0.5,
             z: 120,
             rz: 0,
             rx: (my - 0.5) * -6,
@@ -364,16 +364,16 @@ const FolioStage = (() => {
           open: b.hov ? 0.06 : 0
         });
       } else {
-        const cols = MOB ? 3 : Math.min(6, n);
+        const cols = MOB ? 4 : Math.min(6, n);
         const rows = Math.ceil(n / cols);
-        const sc = MOB ? 0.78 : Math.min(0.76, (H * 0.23) / BH);
-        const gw = BW * sc + (MOB ? 12 : 24);
-        const gh = BH * sc + (MOB ? 16 : 26);
+        const sc = MOB ? Math.min(0.60, (H * 0.155) / BH) : Math.min(0.76, (H * 0.23) / BH);
+        const gw = BW * sc + (MOB ? 10 : 24);
+        const gh = BH * sc + (MOB ? 12 : 26);
         const col = k % cols;
         const row = Math.floor(k / cols);
         const inRow = row === rows - 1 ? n - row * cols : cols;
         const x = cx + (col - (inRow - 1) / 2) * gw + (mx - 0.5) * -12;
-        const y = H * (MOB ? 0.62 : 0.67) + (row - (rows - 1) / 2) * gh + (my - 0.5) * -8;
+        const y = H * (MOB ? 0.65 : 0.67) + (row - (rows - 1) / 2) * gh + (my - 0.5) * -8;
         Object.assign(tg, {
           x,
           y,

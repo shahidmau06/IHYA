@@ -5,7 +5,7 @@ const state = {
   lang: 'ar', // 'ar' (RTL) | 'en' (LTR)
   view: 'home', // 'home' | 'folio-room' | 'about' | 'manuscripts' | 'manuscript-detail' | 'scholars' | 'scholar-detail' | 'repositories' | 'order'
   msViewMode: 'shelf', // 'shelf' | 'cards' | 'table'
-  schViewMode: 'marquee', // 'marquee' | 'grid'
+  schViewMode: 'casebook', // 'casebook' | 'grid' | 'marquee'
   folioViewMode: 'split', // 'photo' | 'split' | 'text'
   activeMsId: null,
   activeScholarId: null,
@@ -187,18 +187,23 @@ function applyDirectionAndChrome() {
     const key = btn.getAttribute('data-nav');
     btn.textContent = navMap[key] || '';
     const isActive = key === activeTab;
+    const isMobile = Boolean(btn.closest('#mobile-menu'));
+    const layoutCls = isMobile
+      ? 'nav-btn nav-3d-btn block w-full text-start px-3.5 py-2.5 rounded-xl text-sm'
+      : 'nav-btn nav-3d-btn whitespace-nowrap px-3 py-1.5 rounded-xl text-xs';
+
     if (key === 'order') {
       btn.className = isActive
-        ? 'nav-btn whitespace-nowrap px-2 py-1.5 rounded-lg text-xs font-semibold transition bg-antiqueGold text-white shadow-sm'
-        : 'nav-btn whitespace-nowrap px-2 py-1.5 rounded-lg text-xs font-semibold transition bg-parchment text-emeraldDeep border border-antiqueGold/50 hover:bg-antiqueGold hover:text-white';
+        ? `${layoutCls} is-order is-active font-semibold`
+        : `${layoutCls} is-order font-semibold`;
     } else if (key === 'folio-room') {
       btn.className = isActive
-        ? 'nav-btn whitespace-nowrap px-2 py-1.5 rounded-lg text-xs font-semibold transition bg-emeraldDeep text-antiqueGoldLight shadow-sm'
-        : 'nav-btn whitespace-nowrap px-2 py-1.5 rounded-lg text-xs font-semibold transition text-emeraldDeep bg-emerald-50/70 hover:bg-emeraldDeep hover:text-white';
+        ? `${layoutCls} is-active font-semibold`
+        : `${layoutCls} is-folio font-semibold`;
     } else {
       btn.className = isActive
-        ? 'nav-btn whitespace-nowrap px-2 py-1.5 rounded-lg text-xs font-semibold transition bg-emeraldDeep text-white shadow-sm'
-        : 'nav-btn whitespace-nowrap px-2 py-1.5 rounded-lg text-xs font-medium transition text-slateDeep hover:bg-parchment hover:text-emeraldDeep';
+        ? `${layoutCls} is-active font-semibold`
+        : `${layoutCls} font-medium`;
     }
   });
 
@@ -222,6 +227,7 @@ function applyDirectionAndChrome() {
   setText('footer-link-salar', u.footer.salar);
   setText('footer-standards-title', u.footer.standardsTitle);
   setText('footer-standards-desc', u.footer.standardsDesc);
+  setText('footer-follow-label', u.footer.followLabel);
   setText('footer-top-btn', u.footer.topBtn);
   setText('footer-copyright', u.footer.copyright);
 
@@ -295,6 +301,7 @@ function render() {
   CatalogShelf.destroy();
   RepositoriesOasis.destroy();
   ScholarsMarquee.destroy();
+  ScholarsCasebook.destroy();
   const app = document.getElementById('app');
   if (!app) return;
 
@@ -344,6 +351,8 @@ function render() {
     RepositoriesOasis.mount();
   } else if (state.view === 'scholars' && state.schViewMode === 'marquee') {
     ScholarsMarquee.mount(getFilteredScholars());
+  } else if (state.view === 'scholars' && state.schViewMode === 'casebook') {
+    ScholarsCasebook.mount(getFilteredScholars());
   }
 
   MotionFrames.bindFrames();
@@ -364,31 +373,31 @@ function renderHome() {
 
       <div id="portal-below-stage">
         <!-- Live KPI Metrics Ribbon -->
-        <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-7 relative z-20">
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="motion-frame p-5 text-center" data-reveal data-reveal-delay="0">
-              <div class="font-heading text-3xl font-bold text-emeraldDeep">${MANUSCRIPTS.length}</div>
-              <div class="text-xs font-semibold text-slateMuted mt-1">${h.statMs}</div>
+        <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 md:-mt-7 relative z-20">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div class="motion-frame p-4 sm:p-5 text-center" data-reveal data-reveal-delay="0">
+              <div class="font-heading text-2xl sm:text-3xl font-bold text-emeraldDeep">${MANUSCRIPTS.length}</div>
+              <div class="text-[11px] sm:text-xs font-semibold text-slateMuted mt-1">${h.statMs}</div>
             </div>
-            <div class="motion-frame p-5 text-center" data-reveal data-reveal-delay="1">
-              <div class="font-heading text-3xl font-bold text-emeraldDeep">${SCHOLARS.length}</div>
-              <div class="text-xs font-semibold text-slateMuted mt-1">${h.statSch}</div>
+            <div class="motion-frame p-4 sm:p-5 text-center" data-reveal data-reveal-delay="1">
+              <div class="font-heading text-2xl sm:text-3xl font-bold text-emeraldDeep">${SCHOLARS.length}</div>
+              <div class="text-[11px] sm:text-xs font-semibold text-slateMuted mt-1">${h.statSch}</div>
             </div>
-            <div class="motion-frame p-5 text-center" data-reveal data-reveal-delay="2">
-              <div class="font-heading text-3xl font-bold text-emeraldDeep">${REPOSITORIES.length}</div>
-              <div class="text-xs font-semibold text-slateMuted mt-1">${h.statRep}</div>
+            <div class="motion-frame p-4 sm:p-5 text-center" data-reveal data-reveal-delay="2">
+              <div class="font-heading text-2xl sm:text-3xl font-bold text-emeraldDeep">${REPOSITORIES.length}</div>
+              <div class="text-[11px] sm:text-xs font-semibold text-slateMuted mt-1">${h.statRep}</div>
             </div>
-            <div class="motion-frame p-5 text-center" data-reveal data-reveal-delay="3">
-              <div class="font-heading text-3xl font-bold text-antiqueGold">${totalFolios.toLocaleString()}</div>
-              <div class="text-xs font-semibold text-slateMuted mt-1">${h.statFolios}</div>
+            <div class="motion-frame p-4 sm:p-5 text-center" data-reveal data-reveal-delay="3">
+              <div class="font-heading text-2xl sm:text-3xl font-bold text-antiqueGold">${totalFolios.toLocaleString()}</div>
+              <div class="text-[11px] sm:text-xs font-semibold text-slateMuted mt-1">${h.statFolios}</div>
             </div>
           </div>
         </section>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10 sm:space-y-16">
           <!-- High-Resolution Arabic Manuscript Photography Gallery -->
-          <section class="bg-parchment/60 rounded-3xl border border-borderSubtle p-6 sm:p-10" data-reveal>
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <section class="bg-parchment/60 rounded-2xl sm:rounded-3xl border border-borderSubtle p-4 sm:p-8" data-reveal>
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
               <div>
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-antiqueGold/40 text-emeraldDeep text-xs font-bold mb-3">
                   <i data-lucide="camera" class="w-3.5 h-3.5 text-antiqueGold"></i>
@@ -403,25 +412,25 @@ function renderHome() {
               </button>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-4 max-w-5xl mx-auto">
               ${GALLERY_PHOTOS.map((gp, idx) => `
                 <article class="motion-frame group overflow-hidden flex flex-col" data-reveal data-reveal-delay="${idx % 4}">
-                  <button type="button" onclick="openLightbox('${escHtml(gp.id)}')" class="relative aspect-[3/4] overflow-hidden bg-slate-900 block w-full text-start">
+                  <button type="button" onclick="openLightbox('${escHtml(gp.id)}')" class="relative aspect-[5/6] overflow-hidden bg-slate-900 block w-full text-start">
                     <img src="${escHtml(gp.img)}" alt="${escHtml(loc(gp, 'title'))}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-80 group-hover:opacity-95 transition"></div>
-                    <div class="absolute top-3 end-3 w-8 h-8 rounded-full bg-white/90 text-emeraldDeep flex items-center justify-center shadow opacity-0 group-hover:opacity-100 transition">
-                      <i data-lucide="zoom-in" class="w-4 h-4"></i>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent opacity-80 group-hover:opacity-95 transition"></div>
+                    <div class="absolute top-2.5 end-2.5 w-7 h-7 rounded-full bg-white/90 text-emeraldDeep flex items-center justify-center shadow opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition">
+                      <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
                     </div>
-                    <div class="absolute bottom-3 inset-x-3 text-white">
-                      <span class="inline-block font-mono text-[10px] px-2 py-0.5 rounded bg-antiqueGold/90 text-white font-bold mb-1">${escHtml(gp.ms_id)}</span>
-                      <h3 class="font-heading text-base font-bold leading-snug line-clamp-2">${escHtml(loc(gp, 'title'))}</h3>
+                    <div class="absolute bottom-2.5 inset-x-2.5 text-white">
+                      <span class="inline-block font-mono text-[9.5px] px-1.5 py-0.5 rounded bg-antiqueGold/90 text-white font-bold mb-1">${escHtml(gp.ms_id)}</span>
+                      <h3 class="font-heading text-xs sm:text-sm font-bold leading-snug line-clamp-2">${escHtml(loc(gp, 'title'))}</h3>
                     </div>
                   </button>
-                  <div class="p-4 flex-1 flex flex-col justify-between gap-3">
-                    <p class="text-xs text-slateMuted leading-relaxed">${escHtml(loc(gp, 'caption'))}</p>
-                    <button type="button" onclick="navigate('manuscript-detail', '${escHtml(gp.ms_id)}')" class="inline-flex items-center gap-1 text-xs font-bold text-emeraldDeep hover:text-antiqueGold transition">
+                  <div class="p-3 sm:p-3.5 flex-1 flex flex-col justify-between gap-2">
+                    <p class="text-[11px] sm:text-xs text-slateMuted leading-relaxed line-clamp-2">${escHtml(loc(gp, 'caption'))}</p>
+                    <button type="button" onclick="navigate('manuscript-detail', '${escHtml(gp.ms_id)}')" class="inline-flex items-center gap-1 text-[11px] sm:text-xs font-bold text-emeraldDeep hover:text-antiqueGold transition">
                       <span>${t().ms.openDetails}</span>
-                      <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                      <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
                     </button>
                   </div>
                 </article>
@@ -829,16 +838,16 @@ function renderManuscriptsCatalog() {
             ${list.length} ${u.foundCount}
           </div>
 
-          <div class="inline-flex rounded-xl border border-borderSubtle bg-white p-1 shadow-xs">
-            <button onclick="setMsViewMode('shelf')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${state.msViewMode === 'shelf' ? 'bg-emeraldDeep text-white' : 'text-slateMuted hover:text-emeraldDeep'}">
+          <div class="inline-flex flex-wrap justify-center w-full sm:w-auto rounded-xl border border-borderSubtle bg-white p-1 shadow-xs">
+            <button onclick="setMsViewMode('shelf')" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition ${state.msViewMode === 'shelf' ? 'bg-emeraldDeep text-white' : 'text-slateMuted hover:text-emeraldDeep'}">
               <i data-lucide="library" class="w-3.5 h-3.5"></i>
               <span>${u.shelfView}</span>
             </button>
-            <button onclick="setMsViewMode('cards')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${state.msViewMode === 'cards' ? 'bg-emeraldDeep text-white' : 'text-slateMuted hover:text-emeraldDeep'}">
+            <button onclick="setMsViewMode('cards')" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition ${state.msViewMode === 'cards' ? 'bg-emeraldDeep text-white' : 'text-slateMuted hover:text-emeraldDeep'}">
               <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
               <span>${u.cardsView}</span>
             </button>
-            <button onclick="setMsViewMode('table')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${state.msViewMode === 'table' ? 'bg-emeraldDeep text-white' : 'text-slateMuted hover:text-emeraldDeep'}">
+            <button onclick="setMsViewMode('table')" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition ${state.msViewMode === 'table' ? 'bg-emeraldDeep text-white' : 'text-slateMuted hover:text-emeraldDeep'}">
               <i data-lucide="table" class="w-3.5 h-3.5"></i>
               <span>${u.tableView}</span>
             </button>
@@ -919,13 +928,13 @@ function renderManuscriptDetail() {
       </div>
 
       <!-- Header Card with Cover Plate -->
-      <div class="motion-frame p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6" data-reveal>
-        <div class="flex items-start gap-5">
-          <button type="button" onclick="openImageModal('${escHtml(coverImg)}', '${escHtml(loc(m, 'title'))}')" class="hidden sm:block w-24 h-32 rounded-xl overflow-hidden border-2 border-antiqueGold/50 shadow-md shrink-0 group relative">
+      <div class="motion-frame p-4 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-6" data-reveal>
+        <div class="flex items-start gap-3.5 sm:gap-5">
+          <button type="button" onclick="openImageModal('${escHtml(coverImg)}', '${escHtml(loc(m, 'title'))}')" class="w-16 h-22 sm:w-24 sm:h-32 rounded-xl overflow-hidden border-2 border-antiqueGold/50 shadow-md shrink-0 group relative">
             <img src="${escHtml(coverImg)}" alt="${escHtml(loc(m, 'title'))}" class="w-full h-full object-cover group-hover:scale-105 transition" />
           </button>
-          <div class="space-y-2">
-            <h1 class="font-heading text-3xl sm:text-4xl font-bold text-emeraldDeep">${escHtml(loc(m, 'title'))}</h1>
+          <div class="space-y-2 min-w-0">
+            <h1 class="font-heading text-2xl sm:text-4xl font-bold text-emeraldDeep leading-snug">${escHtml(loc(m, 'title'))}</h1>
             ${loc(m, 'alt_title') ? `<p class="text-sm text-slateMuted">${escHtml(loc(m, 'alt_title'))}</p>` : ''}
             <div class="flex flex-wrap items-center gap-3 pt-1">
               <span class="text-sm font-semibold text-slateDeep">${escHtml(loc(m, 'author'))}</span>
@@ -947,7 +956,7 @@ function renderManuscriptDetail() {
 
       <!-- Digital Folio Photo & Transcription Viewer -->
       <div class="rounded-2xl overflow-hidden border border-borderSubtle shadow-md bg-slate-900">
-        <div class="bg-emeraldDeep text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 border-b border-white/10">
+        <div class="bg-emeraldDeep text-white px-3.5 sm:px-5 py-3 sm:py-3.5 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 border-b border-white/10">
           <div class="flex items-center gap-2 text-sm font-semibold">
             <i data-lucide="book-open" class="w-4 h-4 text-antiqueGoldLight"></i>
             <span>${u.viewerTitle}</span>
@@ -956,13 +965,15 @@ function renderManuscriptDetail() {
           ${hasFolios ? `
             <div class="flex flex-wrap items-center gap-2 text-xs">
               <div class="inline-flex rounded-lg bg-black/25 p-0.5 border border-white/15">
-                <button onclick="setFolioViewMode('photo')" class="px-2.5 py-1 rounded-md font-semibold transition ${state.folioViewMode === 'photo' ? 'bg-antiqueGold text-white' : 'text-white/80 hover:text-white'}">${u.modePhoto}</button>
-                <button onclick="setFolioViewMode('split')" class="px-2.5 py-1 rounded-md font-semibold transition ${state.folioViewMode === 'split' ? 'bg-antiqueGold text-white' : 'text-white/80 hover:text-white'}">${u.modeSplit}</button>
-                <button onclick="setFolioViewMode('text')" class="px-2.5 py-1 rounded-md font-semibold transition ${state.folioViewMode === 'text' ? 'bg-antiqueGold text-white' : 'text-white/80 hover:text-white'}">${u.modeText}</button>
+                <button onclick="setFolioViewMode('photo')" class="px-2 sm:px-2.5 py-1 rounded-md font-semibold transition ${state.folioViewMode === 'photo' ? 'bg-antiqueGold text-white' : 'text-white/80 hover:text-white'}">${u.modePhoto}</button>
+                <button onclick="setFolioViewMode('split')" class="px-2 sm:px-2.5 py-1 rounded-md font-semibold transition ${state.folioViewMode === 'split' ? 'bg-antiqueGold text-white' : 'text-white/80 hover:text-white'}">${u.modeSplit}</button>
+                <button onclick="setFolioViewMode('text')" class="px-2 sm:px-2.5 py-1 rounded-md font-semibold transition ${state.folioViewMode === 'text' ? 'bg-antiqueGold text-white' : 'text-white/80 hover:text-white'}">${u.modeText}</button>
               </div>
-              <button onclick="changeFolioZoom(-10)" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 transition" title="Zoom Out">-</button>
-              <span class="font-mono px-1">${state.folioZoom}%</span>
-              <button onclick="changeFolioZoom(10)" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 transition" title="Zoom In">+</button>
+              <div class="inline-flex items-center gap-1">
+                <button onclick="changeFolioZoom(-10)" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 transition" title="Zoom Out">-</button>
+                <span class="font-mono px-1">${state.folioZoom}%</span>
+                <button onclick="changeFolioZoom(10)" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 transition" title="Zoom In">+</button>
+              </div>
               <button onclick="triggerPdfDownload()" class="inline-flex items-center gap-1 px-3 py-1 rounded bg-antiqueGold hover:bg-antiqueGoldLight text-white font-semibold transition">
                 <i data-lucide="download" class="w-3.5 h-3.5"></i> ${u.downloadPdf}
               </button>
@@ -974,11 +985,11 @@ function renderManuscriptDetail() {
         </div>
 
         ${hasFolios ? `
-          <div class="p-5 sm:p-8 bg-slate-900/95 flex flex-col items-center">
-            <div class="w-full max-w-6xl ${state.folioViewMode === 'split' ? 'grid grid-cols-1 lg:grid-cols-2 gap-6 items-start' : 'flex justify-center'}">
+          <div class="p-3 sm:p-8 bg-slate-900/95 flex flex-col items-center">
+            <div class="w-full max-w-6xl ${state.folioViewMode === 'split' ? 'grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 items-start' : 'flex justify-center'}">
               ${state.folioViewMode !== 'text' ? `
                 <!-- Real Archival Manuscript Photograph -->
-                <div class="w-full overflow-auto rounded-xl border-2 border-antiqueGold/50 bg-black/50 p-3 flex flex-col items-center">
+                <div class="w-full overflow-auto rounded-xl border-2 border-antiqueGold/50 bg-black/50 p-2 sm:p-3 flex flex-col items-center">
                   <div class="transition-transform origin-top" style="width: ${state.folioZoom}%; max-width: 100%;">
                     <img
                       src="${escHtml(folioImg)}"
@@ -993,8 +1004,8 @@ function renderManuscriptDetail() {
               ${state.folioViewMode !== 'photo' ? `
                 <!-- Parchment Diplomatic Transcription -->
                 <div class="w-full max-w-2xl overflow-auto rounded-xl mx-auto">
-                  <div class="folio-paper rounded-xl border-4 border-antiqueGold/60 p-6 sm:p-9 text-emeraldDeep transition-transform origin-top mx-auto" style="font-size: ${state.folioZoom}%;">
-                    <div class="border-2 border-antiqueGold/45 p-5 sm:p-7 rounded-lg relative" dir="rtl">
+                  <div class="folio-paper rounded-xl border-4 border-antiqueGold/60 p-4 sm:p-9 text-emeraldDeep transition-transform origin-top mx-auto" style="font-size: ${state.folioZoom}%;">
+                    <div class="border-2 border-antiqueGold/45 p-3.5 sm:p-7 rounded-lg relative" dir="rtl">
                       <div class="text-center font-arabicHeading text-lg sm:text-xl font-bold text-red-900 pb-3 mb-4 border-b border-antiqueGold/50">
                         ${escHtml(activeFolio.heading)}
                       </div>
@@ -1173,54 +1184,85 @@ function refreshSchResultsOnly() {
   if (countEl) countEl.textContent = `${list.length} ${t().sch.foundCount}`;
   if (container) {
     ScholarsMarquee.destroy();
+    ScholarsCasebook.destroy();
     container.innerHTML = renderScholarsResultsMarkup(list);
     refreshIcons();
     if (state.schViewMode === 'marquee' && list.length) {
       ScholarsMarquee.mount(list);
+    } else if (state.schViewMode === 'casebook' && list.length) {
+      ScholarsCasebook.mount(list);
     }
     MotionFrames.bindFrames();
   }
 }
 
-function renderScholarCard(s) {
+function renderScholarCard(s, idx = null, opts = {}) {
   const u = t().sch;
-  const linkedCount = MANUSCRIPTS.filter(m => m.scholar_id === s.scholar_id).length;
+  const linkedList = MANUSCRIPTS.filter(m => m.scholar_id === s.scholar_id);
+  const linkedCount = linkedList.length;
+  const thumbMs = linkedList[0] || MANUSCRIPTS[0];
+  const showBookJump = Boolean(opts.showBookJump);
+  const caseIdxAttr = idx !== null ? `data-casebook-idx="${idx}"` : '';
+  const activeCls = showBookJump && idx === 0 ? ' is-casebook-active' : '';
+
+  const revealAttr = showBookJump ? '' : 'data-reveal';
 
   return `
-    <article class="motion-frame p-6 flex flex-col justify-between gap-4" data-reveal>
-      <div class="space-y-3">
-        <div class="flex items-start justify-between gap-2">
-          <div class="w-11 h-11 rounded-xl bg-parchment border border-antiqueGold/40 text-emeraldDeep flex items-center justify-center font-heading font-bold text-lg shrink-0">
-            ${escHtml(loc(s, 'known_as').charAt(0))}
+    <article class="sch-3d-frame${activeCls}" ${caseIdxAttr} ${revealAttr}>
+      <div class="sch-3d-edges" aria-hidden="true"></div>
+      <div class="sch-3d-surface p-6 flex flex-col justify-between gap-4">
+        <div class="sch-3d-lens" aria-hidden="true"></div>
+
+        <div class="relative z-10 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <div class="sch-3d-layer-crest w-11 h-11 rounded-xl bg-parchment border border-antiqueGold/50 text-emeraldDeep flex items-center justify-center font-heading font-bold text-lg shrink-0 shadow-xs">
+                <span class="sch-3d-pin-dot" aria-hidden="true"></span>
+                ${escHtml(loc(s, 'known_as').charAt(0))}
+              </div>
+              ${thumbMs ? `
+                <div class="sch-3d-thumb" title="${escHtml(loc(thumbMs, 'title'))}">
+                  <img src="${escHtml(thumbMs.cover_img)}" alt="" loading="lazy" />
+                </div>
+              ` : ''}
+            </div>
+            <span class="sch-3d-layer-badge px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emeraldDeep text-[11px] font-semibold">
+              ${formatHijriCentury(s.hijri_century)}
+            </span>
           </div>
-          <span class="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emeraldDeep text-[11px] font-semibold">
-            ${formatHijriCentury(s.hijri_century)}
+
+          <div>
+            <h3 class="font-heading text-xl font-bold text-emeraldDeep leading-snug">
+              <button onclick="${showBookJump ? `ScholarsCasebook.jumpToScholar('${escHtml(s.scholar_id)}')` : `navigate('scholar-detail', '${escHtml(s.scholar_id)}')`}" class="text-start hover:text-antiqueGold transition">
+                ${escHtml(loc(s, 'known_as'))}
+              </button>
+            </h3>
+            <div class="text-xs text-slateMuted mt-1">${escHtml(loc(s, 'death'))} • ${escHtml(loc(s, 'region'))}</div>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slateMuted leading-relaxed line-clamp-3">
+            ${escHtml(loc(s, 'bio_short'))}
+          </p>
+        </div>
+
+        <div class="relative z-10 pt-3 border-t border-borderSubtle flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-parchment text-emeraldDeep font-semibold">
+            <i data-lucide="scroll-text" class="w-3.5 h-3.5 text-antiqueGold"></i>
+            ${linkedCount} ${u.linkedMsBadge}
           </span>
-        </div>
-
-        <div>
-          <h3 class="font-heading text-xl font-bold text-emeraldDeep leading-snug">
-            <button onclick="navigate('scholar-detail', '${escHtml(s.scholar_id)}')" class="text-start hover:text-antiqueGold transition">
-              ${escHtml(loc(s, 'known_as'))}
+          <div class="flex items-center gap-3">
+            ${showBookJump ? `
+              <button type="button" onclick="ScholarsCasebook.jumpToScholar('${escHtml(s.scholar_id)}')" class="inline-flex items-center gap-1 font-semibold text-antiqueGold hover:text-emeraldDeep transition">
+                <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+                <span>${u.openInBook}</span>
+              </button>
+            ` : ''}
+            <button onclick="navigate('scholar-detail', '${escHtml(s.scholar_id)}')" class="inline-flex items-center gap-1 font-semibold text-emeraldDeep hover:text-antiqueGold transition">
+              <span>${u.viewBio}</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
             </button>
-          </h3>
-          <div class="text-xs text-slateMuted mt-1">${escHtml(loc(s, 'death'))} • ${escHtml(loc(s, 'region'))}</div>
+          </div>
         </div>
-
-        <p class="text-xs sm:text-sm text-slateMuted leading-relaxed line-clamp-3">
-          ${escHtml(loc(s, 'bio_short'))}
-        </p>
-      </div>
-
-      <div class="pt-3 border-t border-borderSubtle flex items-center justify-between gap-2 text-xs">
-        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-parchment text-emeraldDeep font-semibold">
-          <i data-lucide="scroll-text" class="w-3.5 h-3.5 text-antiqueGold"></i>
-          ${linkedCount} ${u.linkedMsBadge}
-        </span>
-        <button onclick="navigate('scholar-detail', '${escHtml(s.scholar_id)}')" class="inline-flex items-center gap-1 font-semibold text-emeraldDeep hover:text-antiqueGold transition">
-          <span>${u.viewBio}</span>
-          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-        </button>
       </div>
     </article>
   `;
@@ -1245,9 +1287,29 @@ function renderScholarsResultsMarkup(list) {
     return ScholarsMarquee.getMarkup(list);
   }
 
+  if (state.schViewMode === 'casebook') {
+    return `
+      <div class="space-y-8">
+        ${ScholarsCasebook.getMarkup(list)}
+
+        <div class="space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <h2 class="font-heading text-2xl font-bold text-emeraldDeep">${u.casebookListingTitle}</h2>
+              <p class="text-xs sm:text-sm text-slateMuted mt-0.5">${u.casebookListingDesc}</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            ${list.map((s, idx) => renderScholarCard(s, idx, { showBookJump: true })).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
   return `
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      ${list.map(s => renderScholarCard(s)).join('')}
+      ${list.map((s, idx) => renderScholarCard(s, idx)).join('')}
     </div>
   `;
 }
@@ -1270,7 +1332,7 @@ function renderScholarsDirectory() {
 
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
         <div class="bg-white rounded-2xl border border-borderSubtle p-5 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
-          <div class="sm:col-span-2 lg:col-span-5 relative">
+          <div class="sm:col-span-2 lg:col-span-4 relative">
             <i data-lucide="search" class="w-4 h-4 text-antiqueGold absolute top-1/2 -translate-y-1/2 start-3.5"></i>
             <input
               type="text"
@@ -1281,7 +1343,7 @@ function renderScholarsDirectory() {
             />
           </div>
 
-          <select onchange="updateSchFilter('century', this.value)" class="lg:col-span-2 px-3 py-2.5 rounded-xl border-2 border-emerald-200 bg-emerald-50/40 text-emeraldDeep font-semibold text-xs sm:text-sm focus:outline-none focus:border-emeraldDeep">
+          <select onchange="updateSchFilter('century', this.value)" class="lg:col-span-3 px-3 py-2.5 rounded-xl border-2 border-emerald-200 bg-emerald-50/40 text-emeraldDeep font-semibold text-xs sm:text-sm focus:outline-none focus:border-emeraldDeep">
             <option value="">${u.allCenturies}</option>
             ${HIJRI_CENTURIES.map(c => `<option value="${c}" ${String(f.century) === c ? 'selected' : ''}>${formatHijriCentury(c)}</option>`).join('')}
           </select>
@@ -1312,14 +1374,18 @@ function renderScholarsDirectory() {
             ${list.length} ${u.foundCount}
           </div>
 
-          <div class="inline-flex rounded-xl border border-borderSubtle bg-white p-1 shadow-xs">
-            <button onclick="setSchViewMode('marquee')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${state.schViewMode === 'marquee' ? 'bg-emeraldDeep text-white' : 'text-slateMuted hover:text-emeraldDeep'}">
-              <i data-lucide="gallery-horizontal" class="w-3.5 h-3.5"></i>
-              <span>${u.marqueeView}</span>
+          <div class="inline-flex flex-wrap justify-center w-full sm:w-auto rounded-xl border border-borderSubtle bg-white p-1 shadow-xs">
+            <button onclick="setSchViewMode('casebook')" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition ${state.schViewMode === 'casebook' ? 'bg-emeraldDeep text-white' : 'text-slateMuted hover:text-emeraldDeep'}">
+              <i data-lucide="book-open-check" class="w-3.5 h-3.5"></i>
+              <span>${u.casebookView}</span>
             </button>
-            <button onclick="setSchViewMode('grid')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${state.schViewMode === 'grid' ? 'bg-emeraldDeep text-white' : 'text-slateMuted hover:text-emeraldDeep'}">
+            <button onclick="setSchViewMode('grid')" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition ${state.schViewMode === 'grid' ? 'bg-emeraldDeep text-white' : 'text-slateMuted hover:text-emeraldDeep'}">
               <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
               <span>${u.gridView}</span>
+            </button>
+            <button onclick="setSchViewMode('marquee')" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition ${state.schViewMode === 'marquee' ? 'bg-emeraldDeep text-white' : 'text-slateMuted hover:text-emeraldDeep'}">
+              <i data-lucide="gallery-horizontal" class="w-3.5 h-3.5"></i>
+              <span>${u.marqueeView}</span>
             </button>
           </div>
         </div>
@@ -1347,7 +1413,7 @@ function renderScholarDetail() {
         <span>${u.backToList}</span>
       </button>
 
-      <div class="bg-emeraldDeep text-white rounded-3xl p-7 sm:p-10 border-b-4 border-antiqueGold shadow-md">
+      <div class="bg-emeraldDeep text-white rounded-2xl sm:rounded-3xl p-5 sm:p-10 border-b-4 border-antiqueGold shadow-md">
         <div class="flex flex-wrap items-center gap-2 mb-3">
           <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-white/10 text-antiqueGoldLight">${escHtml(s.scholar_id)}</span>
           <span class="text-xs font-semibold px-3 py-1 rounded-lg bg-antiqueGold/25 border border-antiqueGold/50 text-antiqueGoldLight">
@@ -1440,6 +1506,9 @@ function renderAboutPage() {
     <div class="fade-in">
       <section class="heritage-pattern text-white border-b-4 border-antiqueGold/70 py-14 sm:py-16">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div class="ihya-logo-badge w-32 h-32 sm:w-36 sm:h-36 mx-auto mb-5 rounded-3xl bg-ivoryBg p-1.5 border-2 border-antiqueGold/80 shadow-xl overflow-hidden">
+            <img src="assets/logo-ihya.jpg" alt="Dar Ihya Logo" class="ihya-logo-img w-full h-full object-contain rounded-2xl" />
+          </div>
           <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-antiqueGold/50 text-antiqueGoldLight text-xs font-semibold mb-4">
             <i data-lucide="landmark" class="w-3.5 h-3.5"></i>
             ${u.badge}
@@ -1609,8 +1678,8 @@ function renderOrderManuscriptPage() {
           <h1 class="font-heading text-3xl font-bold text-emeraldDeep">${o.successTitle}</h1>
           <p class="text-sm text-slateMuted max-w-xl mx-auto leading-relaxed">${o.successDesc}</p>
 
-          <div class="bg-parchment/80 rounded-xl border border-antiqueGold/40 p-5 text-start space-y-2.5 text-sm">
-            <div class="flex justify-between gap-3 border-b border-borderSubtle pb-2">
+          <div class="bg-parchment/80 rounded-xl border border-antiqueGold/40 p-4 sm:p-5 text-start space-y-2.5 text-sm">
+            <div class="flex flex-wrap justify-between gap-2 sm:gap-3 border-b border-borderSubtle pb-2">
               <span class="text-slateMuted font-medium">${o.refLabel}:</span>
               <span class="font-mono font-bold text-emeraldDeep">${escHtml(sub.ref)}</span>
             </div>
@@ -1937,6 +2006,7 @@ function openImageModal(src, title, caption = '', msId = null) {
 
 function closeLightbox() {
   document.getElementById('lightbox-modal')?.classList.add('hidden');
+  document.getElementById('lb-img')?.removeAttribute('src');
 }
 
 // =========================================================================
